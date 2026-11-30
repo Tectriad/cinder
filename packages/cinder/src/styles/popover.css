@@ -6,44 +6,48 @@
 @keyframes cinderPopoverScaleTop {
   from {
     opacity: 0;
-    transform: translate(-50%, calc(-100% + 6px)) scale(0.96);
+    transform: translateY(6px) scale(0.97);
   }
+
   to {
     opacity: 1;
-    transform: translate(-50%, -100%) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes cinderPopoverScaleBottom {
   from {
     opacity: 0;
-    transform: translate(-50%, -6px) scale(0.96);
+    transform: translateY(-6px) scale(0.97);
   }
+
   to {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes cinderPopoverScaleLeft {
   from {
     opacity: 0;
-    transform: translate(calc(-100% + 6px), -50%) scale(0.96);
+    transform: translateX(6px) scale(0.97);
   }
+
   to {
     opacity: 1;
-    transform: translate(-100%, -50%) scale(1);
+    transform: translateX(0) scale(1);
   }
 }
 
 @keyframes cinderPopoverScaleRight {
   from {
     opacity: 0;
-    transform: translate(-6px, -50%) scale(0.96);
+    transform: translateX(-6px) scale(0.97);
   }
+
   to {
     opacity: 1;
-    transform: translate(0, -50%) scale(1);
+    transform: translateX(0) scale(1);
   }
 }
 
@@ -54,40 +58,41 @@
   position: absolute;
   z-index: 1050;
   box-sizing: border-box;
-  font-family: inherit;
+  font-family: var(--cinder-font-sans, inherit);
   font-size: 13px;
   line-height: 1.5;
+  max-width: calc(100vw - 24px);
 }
 
 /* Placements */
 .cinder-popover-placement-top {
-  transform: translate(-50%, -100%);
-  animation: cinderPopoverScaleTop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cinderPopoverScaleTop 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .cinder-popover-placement-bottom {
-  transform: translate(-50%, 0);
-  animation: cinderPopoverScaleBottom 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cinderPopoverScaleBottom 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .cinder-popover-placement-left {
-  transform: translate(-100%, -50%);
-  animation: cinderPopoverScaleLeft 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cinderPopoverScaleLeft 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .cinder-popover-placement-right {
-  transform: translate(0, -50%);
-  animation: cinderPopoverScaleRight 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cinderPopoverScaleRight 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Inner Card */
 .cinder-popover-inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   background-color: var(--cinder-surface);
   border: 1px solid var(--cinder-border);
   border-radius: var(--cinder-radius-lg, 10px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
   min-width: 180px;
-  max-width: 340px;
+  max-width: min(400px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
   overflow: hidden;
   color: var(--cinder-text);
 }
@@ -99,6 +104,8 @@
 
 /* Header Title */
 .cinder-popover-title {
+  box-sizing: border-box;
+  flex-shrink: 0;
   font-weight: 600;
   font-size: 13px;
   padding: 12px 14px 10px;
@@ -109,8 +116,13 @@
 
 /* Body Content */
 .cinder-popover-content {
+  box-sizing: border-box;
   padding: 12px 14px;
   color: var(--cinder-text);
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 /* Arrow */
@@ -119,11 +131,12 @@
   width: 0;
   height: 0;
   border-style: solid;
+  pointer-events: none;
 }
 
 .cinder-popover-placement-top .cinder-popover-arrow {
   bottom: -6px;
-  left: 50%;
+  left: var(--cinder-popover-arrow-x, 50%);
   transform: translateX(-50%);
   border-width: 6px 6px 0 6px;
   border-color: var(--cinder-border) transparent transparent transparent;
@@ -131,7 +144,7 @@
 
 .cinder-popover-placement-bottom .cinder-popover-arrow {
   top: -6px;
-  left: 50%;
+  left: var(--cinder-popover-arrow-x, 50%);
   transform: translateX(-50%);
   border-width: 0 6px 6px 6px;
   border-color: transparent transparent var(--cinder-border) transparent;
@@ -139,7 +152,7 @@
 
 .cinder-popover-placement-left .cinder-popover-arrow {
   right: -6px;
-  top: 50%;
+  top: var(--cinder-popover-arrow-y, 50%);
   transform: translateY(-50%);
   border-width: 6px 0 6px 6px;
   border-color: transparent transparent transparent var(--cinder-border);
@@ -147,7 +160,7 @@
 
 .cinder-popover-placement-right .cinder-popover-arrow {
   left: -6px;
-  top: 50%;
+  top: var(--cinder-popover-arrow-y, 50%);
   transform: translateY(-50%);
   border-width: 6px 6px 6px 0;
   border-color: transparent var(--cinder-border) transparent transparent;
