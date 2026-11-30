@@ -61,6 +61,7 @@ const PhoneInputDocPage = lazy(() => import("./pages/components/PhoneInputDocPag
 const AddressAutocompleteDocPage = lazy(() => import("./pages/components/AddressAutocompleteDocPage").then((m) => ({ default: m.AddressAutocompleteDocPage })));
 const MultiSelectProDocPage = lazy(() => import("./pages/components/MultiSelectProDocPage").then((m) => ({ default: m.MultiSelectProDocPage })));
 const OTPInputDocPage = lazy(() => import("./pages/components/OTPInputDocPage").then((m) => ({ default: m.OTPInputDocPage })));
+const FeedbackDocPage = lazy(() => import("./pages/components/FeedbackDocPage").then((m) => ({ default: m.FeedbackDocPage })));
 
 function RouteLoadingFallback(): ReactElement {
   return (
@@ -189,6 +190,9 @@ export function App(): ReactElement {
               <Route path="address-autocomplete" element={<AddressAutocompleteDocPage />} />
               <Route path="multi-select-pro" element={<MultiSelectProDocPage />} />
               <Route path="otp-input" element={<OTPInputDocPage />} />
+              <Route path="feedback" element={<FeedbackDocPage />} />
+              <Route path="rating" element={<FeedbackDocPage />} />
+              <Route path="sentiment" element={<FeedbackDocPage />} />
               <Route path="chart" element={<ChartDocPage />} />
               <Route path="charts" element={<ChartDocPage />} />
               <Route path="graph" element={<ChartDocPage />} />

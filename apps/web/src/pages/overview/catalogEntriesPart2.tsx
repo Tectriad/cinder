@@ -7,6 +7,8 @@ import {
   Tag,
   Avatar,
   AvatarGroup,
+  CDRating,
+  CDFeedbackReaction,
 } from "@cinder-ui/core";
 import type { CatalogCategory } from "./catalogTypes";
 
@@ -181,6 +183,44 @@ export const PART2_CATEGORIES: CatalogCategory[] = [
   {
     category: "Feedback",
     components: [
+      {
+        name: "CDFeedback",
+        subtitle: "Feedback submission",
+        desc: "Complete user feedback flow combining sentiment expressions, star/NPS ratings, topic tags, comments, and submission states.",
+        path: "/components/feedback",
+        badge: "New",
+        preview: (
+          <div style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "center" }}>
+            <CDRating size="sm" defaultValue={4} readOnly />
+            <span style={{ fontSize: "9px", color: "var(--cinder-muted)" }}>Rating + Comment</span>
+          </div>
+        ),
+      },
+      {
+        name: "CDRating",
+        subtitle: "Star & NPS scale",
+        desc: "Keyboard-accessible star, heart, flame, bolt, half-step, and 0-10 numeric NPS rating control.",
+        path: "/components/rating",
+        badge: "New",
+        preview: <CDRating size="sm" defaultValue={4.5} allowHalf readOnly />,
+      },
+      {
+        name: "CDFeedbackReaction",
+        subtitle: "Sentiment picker",
+        desc: "Expressive vector SVG mood faces and binary helpfulness reactions without emoji dependencies.",
+        path: "/components/sentiment",
+        badge: "New",
+        preview: (
+          <CDFeedbackReaction
+            size="sm"
+            mode="binary"
+            variant="pill"
+            showLabels={false}
+            defaultValue="helpful"
+            readOnly
+          />
+        ),
+      },
       {
         name: "CDAlert",
         subtitle: "Feedback banner",

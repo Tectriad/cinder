@@ -104,6 +104,9 @@ const COMPONENT_CATEGORIES: ComponentCategory[] = [
   {
     title: "Feedback",
     items: [
+      { name: "CDFeedback", subtitle: "Complete feedback form", path: "/components/feedback", badge: "New" },
+      { name: "CDRating", subtitle: "Star & NPS ratings", path: "/components/rating", badge: "New" },
+      { name: "CDFeedbackReaction", subtitle: "Sentiment & thumbs", path: "/components/sentiment", badge: "New" },
       { name: "CDAlert", subtitle: "Notice banner", path: "/components/alert" },
       { name: "CDToast", subtitle: "Floating snackbar", path: "/components/toast" },
       { name: "CDProgressBar", subtitle: "Progress tracker", path: "/components/progress" },

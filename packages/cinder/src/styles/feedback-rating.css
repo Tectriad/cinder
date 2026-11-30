@@ -1,0 +1,298 @@
+/**
+ * Cinder UI - Rating & Sentiment Reaction Stylesheet
+ * Theme: Cinder Slate (Dark Default & Light Modes)
+ */
+
+/* =========================================
+   CDRating PRIMITIVE
+   ========================================= */
+.cinder-rating-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--cinder-font-sans);
+}
+
+.cinder-rating-wrapper.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cinder-rating-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cinder-rating-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  outline: none;
+  border-radius: var(--cinder-radius-md, 8px);
+}
+
+.cinder-rating-group:focus-visible {
+  box-shadow: 0 0 0 3px var(--cinder-focus-ring);
+}
+
+.cinder-rating-group.is-numeric {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cinder-rating-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  border-radius: var(--cinder-radius-sm, 6px);
+  color: var(--cinder-border-strong);
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), color 0.16s ease;
+}
+
+.cinder-rating-wrapper.is-readonly .cinder-rating-item {
+  cursor: default;
+}
+
+.cinder-rating-wrapper:not(.is-readonly) .cinder-rating-item:hover {
+  transform: scale(1.14);
+}
+
+.cinder-rating-wrapper:not(.is-readonly) .cinder-rating-item:active {
+  transform: scale(0.95);
+}
+
+.cinder-rating-icon-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cinder-border-strong);
+}
+
+.cinder-rating-icon-active {
+  position: absolute;
+  inset: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: #fbbf24;
+}
+
+.cinder-rating-item.variant-heart .cinder-rating-icon-active {
+  color: #f43f5e;
+}
+
+.cinder-rating-item.variant-flame .cinder-rating-icon-active {
+  color: #f97316;
+}
+
+.cinder-rating-item.variant-bolt .cinder-rating-icon-active {
+  color: var(--cinder-primary);
+}
+
+.cinder-rating-icon-active.is-half-clip {
+  clip-path: inset(0 50% 0 0);
+}
+
+.cinder-rating-numeric-item {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cinder-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cinder-muted);
+  background-color: var(--cinder-surface);
+  border: 1px solid var(--cinder-border);
+  border-radius: var(--cinder-radius-sm, 6px);
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinder-rating-sm .cinder-rating-numeric-item {
+  min-width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+.cinder-rating-lg .cinder-rating-numeric-item {
+  min-width: 40px;
+  height: 40px;
+  font-size: 14px;
+}
+
+.cinder-rating-numeric-item:hover {
+  border-color: var(--cinder-primary);
+  color: var(--cinder-text);
+  transform: translateY(-1px);
+}
+
+.cinder-rating-numeric-item.is-in-range {
+  background-color: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: var(--cinder-primary);
+}
+
+.cinder-rating-numeric-item.is-selected {
+  background-color: var(--cinder-primary);
+  border-color: var(--cinder-primary);
+  color: var(--cinder-primary-text);
+}
+
+.cinder-rating-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cinder-rating-label-pill {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cinder-text);
+  background-color: var(--cinder-surface-hover);
+  border: 1px solid var(--cinder-border);
+  padding: 2px 8px;
+  border-radius: var(--cinder-radius-full, 9999px);
+}
+
+.cinder-rating-value-text {
+  font-family: var(--cinder-font-mono);
+  font-size: 12px;
+  color: var(--cinder-muted);
+}
+
+/* =========================================
+   CDFeedbackReaction PRIMITIVE
+   ========================================= */
+.cinder-reaction-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--cinder-font-sans);
+}
+
+.cinder-reaction-wrapper.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cinder-reaction-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.cinder-reaction-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  min-height: 40px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cinder-muted);
+  background-color: var(--cinder-surface);
+  border: 1px solid var(--cinder-border);
+  border-radius: var(--cinder-radius-md, 8px);
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.cinder-reaction-sm .cinder-reaction-item {
+  padding: 6px 10px;
+  min-height: 34px;
+  font-size: 12px;
+  gap: 6px;
+}
+
+.cinder-reaction-lg .cinder-reaction-item {
+  padding: 10px 16px;
+  min-height: 48px;
+  font-size: 14px;
+}
+
+.cinder-reaction-item.variant-pill {
+  border-radius: var(--cinder-radius-full, 9999px);
+}
+
+.cinder-reaction-item.variant-card {
+  flex: 1 1 0;
+  min-width: 72px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 8px;
+}
+
+.cinder-reaction-item.variant-minimal {
+  background-color: transparent;
+  border-color: transparent;
+  padding: 6px 8px;
+}
+
+.cinder-reaction-item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--cinder-focus-ring);
+}
+
+.cinder-reaction-wrapper:not(.is-readonly) .cinder-reaction-item:hover {
+  color: var(--cinder-text);
+  border-color: var(--cinder-border-strong);
+  background-color: var(--cinder-surface-hover);
+  transform: translateY(-1px);
+}
+
+.cinder-reaction-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinder-reaction-item.is-selected .cinder-reaction-icon {
+  transform: scale(1.1);
+}
+
+.cinder-reaction-item.is-selected.tone-danger {
+  color: var(--cinder-danger);
+  background-color: var(--cinder-danger-bg);
+  border-color: var(--cinder-danger);
+}
+
+.cinder-reaction-item.is-selected.tone-warning {
+  color: var(--cinder-warning);
+  background-color: var(--cinder-warning-bg);
+  border-color: var(--cinder-warning);
+}
+
+.cinder-reaction-item.is-selected.tone-neutral {
+  color: var(--cinder-text);
+  background-color: var(--cinder-surface-hover);
+  border-color: var(--cinder-border-strong);
+}
+
+.cinder-reaction-item.is-selected.tone-primary {
+  color: var(--cinder-primary);
+  background-color: rgba(59, 130, 246, 0.14);
+  border-color: var(--cinder-primary);
+}
+
+.cinder-reaction-item.is-selected.tone-success {
+  color: var(--cinder-success);
+  background-color: var(--cinder-success-bg);
+  border-color: var(--cinder-success);
+}
+

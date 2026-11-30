@@ -1,0 +1,218 @@
+/**
+ * Cinder UI - Feedback Component Stylesheet
+ * Theme: Cinder Slate (Dark Default & Light Modes)
+ */
+
+.cinder-feedback-card {
+  width: 100%;
+  max-width: 560px;
+}
+
+.cinder-feedback-inline {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--cinder-radius-lg, 12px);
+  background-color: var(--cinder-surface);
+  border: 1px solid var(--cinder-border);
+  box-sizing: border-box;
+  font-family: var(--cinder-font-sans);
+}
+
+.cinder-feedback-trigger-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.cinder-feedback-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cinder-feedback-popover-body {
+  width: min(332px, calc(100vw - 56px));
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.cinder-feedback-popover-body .cinder-feedback-form {
+  gap: 12px;
+}
+
+.cinder-feedback-popover-desc {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: var(--cinder-muted);
+  line-height: 1.45;
+}
+
+.cinder-feedback-header-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cinder-feedback-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cinder-feedback-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cinder-text);
+  letter-spacing: -0.01em;
+}
+
+.cinder-feedback-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cinder-muted);
+  line-height: 1.45;
+}
+
+.cinder-feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: var(--cinder-font-sans);
+}
+
+.cinder-feedback-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cinder-feedback-field-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cinder-text);
+  line-height: 1.4;
+}
+
+.cinder-feedback-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cinder-feedback-required {
+  color: var(--cinder-danger);
+  font-weight: 600;
+}
+
+.cinder-feedback-helper {
+  margin: 0;
+  font-size: 12px;
+  color: var(--cinder-muted);
+  line-height: 1.4;
+}
+
+.cinder-feedback-helper.is-error {
+  color: var(--cinder-danger);
+}
+
+.cinder-feedback-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cinder-feedback-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--cinder-radius-md, 8px);
+  background-color: var(--cinder-bg);
+  border: 1px solid var(--cinder-border);
+}
+
+.cinder-feedback-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cinder-feedback-option-text {
+  font-size: 13px;
+  color: var(--cinder-text);
+}
+
+.cinder-feedback-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* =========================================
+   SUCCESS CONFIRMATION STATE
+   ========================================= */
+.cinder-feedback-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 20px 12px;
+  animation: cinder-feedback-fade-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinder-feedback-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background-color: var(--cinder-success-bg);
+  color: var(--cinder-success);
+}
+
+.cinder-feedback-success-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cinder-text);
+}
+
+.cinder-feedback-success-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cinder-muted);
+  max-width: 380px;
+  line-height: 1.5;
+}
+
+.cinder-feedback-success-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.cinder-feedback-success-actions {
+  margin-top: 6px;
+}
+
+@keyframes cinder-feedback-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

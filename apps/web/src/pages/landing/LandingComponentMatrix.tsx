@@ -43,10 +43,13 @@ const CATEGORIES: readonly ComponentCategory[] = [
   {
     id: "feedback",
     name: "Feedback & Status",
-    description: "Non-intrusive status alerts, toasts, progress, and skeletal loaders.",
+    description: "User feedback collection, ratings, sentiment reactions, alerts, toasts, and loaders.",
     iconName: "BellRing",
-    badgeText: "7 Primitives",
+    badgeText: "10 Primitives",
     components: [
+      { name: "Feedback", href: "/components/feedback", description: "Complete feedback widget with sentiment, ratings, topics, comments, and submission.", status: "new" },
+      { name: "Rating", href: "/components/rating", description: "Half-star, icon, and 0-10 numeric NPS rating control.", status: "new" },
+      { name: "FeedbackReaction", href: "/components/sentiment", description: "Expressive vector SVG mood picker and binary helpfulness selector.", status: "new" },
       { name: "Badge", href: "/components/badge", description: "Status tags, count pills, and live pulsing indicator dots.", status: "stable" },
       { name: "Tag", href: "/components/tag", description: "Dismissible label chips with interactive states.", status: "stable" },
       { name: "Alert", href: "/components/alert", description: "High-contrast informational, warning, and error callouts.", status: "stable" },
