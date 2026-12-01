@@ -18,7 +18,7 @@
 /* Cinder Demo Card */
 .cinder-demo-card {
   border: 1px solid var(--cinder-border);
-  border-radius: var(--cinder-radius-lg);
+  border-radius: var(--cinder-radius-lg, 12px);
   background-color: var(--cinder-surface);
   position: relative;
   overflow: visible;
@@ -58,6 +58,8 @@
   align-items: center;
   justify-content: flex-start;
   border-bottom: 1px solid var(--cinder-border);
+  border-top-left-radius: calc(var(--cinder-radius-lg, 12px) - 1px);
+  border-top-right-radius: calc(var(--cinder-radius-lg, 12px) - 1px);
   position: relative;
   overflow: visible;
 }
@@ -118,6 +120,8 @@
 .cinder-demo-code-wrapper {
   background-color: var(--cinder-surface-hover);
   border-top: 1px solid var(--cinder-border);
+  border-bottom-left-radius: calc(var(--cinder-radius-lg, 12px) - 1px);
+  border-bottom-right-radius: calc(var(--cinder-radius-lg, 12px) - 1px);
   padding: 16px 20px;
   overflow-x: auto;
 }
