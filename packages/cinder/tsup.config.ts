@@ -73,11 +73,14 @@ export default defineConfig({
       "feedback.css",
       "feedback-rating.css",
     ];
-    let bundledCss = "/**\n * Cinder UI - Official Cinder Slate Design System Stylesheet\n */\n";
+    let bundledCss =
+      "/**\n * Cinder UI - Official Cinder Slate Design System Stylesheet\n */\n";
     for (const file of moduleFiles) {
       const filePath = path.join(stylesDir, file);
       if (fs.existsSync(filePath)) {
-        bundledCss += `\n/* --- Module: ${file} --- */\n` + fs.readFileSync(filePath, "utf-8");
+        bundledCss +=
+          `\n/* --- Module: ${file} --- */\n` +
+          fs.readFileSync(filePath, "utf-8");
       }
     }
     fs.writeFileSync(destCss, bundledCss, "utf-8");
