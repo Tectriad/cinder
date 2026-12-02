@@ -9,327 +9,90 @@ export const GENERAL_FEEDBACK_ICONS: IconDefinition[] = [
     aliases: ["warning", "caution"],
     variants: {
       outline: [
-        {
-          tag: "path",
-          attrs: {
-            d: "M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-            strokeLinejoin: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 9,
-            x2: 12,
-            y2: 13,
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "circle",
-          attrs: { cx: 12, cy: 17, r: 1, fill: "currentColor" },
-        },
+        { tag: "path", attrs: { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 9v4", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 17h.01", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       filled: [
-        {
-          tag: "path",
-          attrs: {
-            d: "M12 2.5a2 2 0 0 1 1.73 1l8.47 14.12a2 2 0 0 1-1.73 3H3.53a2 2 0 0 1-1.73-3L10.27 3.5a2 2 0 0 1 1.73-1z",
-            fill: "currentColor",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 8.5,
-            x2: 12,
-            y2: 13,
-            stroke: "#ffffff",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        { tag: "circle", attrs: { cx: 12, cy: 16.5, r: 1, fill: "#ffffff" } },
+        { tag: "path", attrs: { d: "M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3zM12 8.5a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0v-4a1 1 0 0 1 1-1zm0 7.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z", fill: "currentColor", fillRule: "evenodd", clipRule: "evenodd" } },
       ],
       duotone: [
-        {
-          tag: "path",
-          attrs: {
-            d: "M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z",
-            fill: "currentColor",
-            opacity: 0.25,
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 9,
-            x2: 12,
-            y2: 13,
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "circle",
-          attrs: { cx: 12, cy: 17, r: 1, fill: "currentColor" },
-        },
+        { tag: "path", attrs: { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3", fill: "currentColor", opacity: 0.2 } },
+        { tag: "path", attrs: { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 9v4M12 17h.01", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       multicolor: [
-        {
-          tag: "path",
-          attrs: {
-            d: "M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z",
-            fill: "#fef3c7",
-            stroke: "#f59e0b",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 9,
-            x2: 12,
-            y2: 13,
-            stroke: "#b45309",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        { tag: "circle", attrs: { cx: 12, cy: 17, r: 1, fill: "#b45309" } },
+        { tag: "path", attrs: { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3", fill: "#f59e0b", opacity: 0.15, stroke: "#f59e0b", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 9v4M12 17h.01", fill: "none", stroke: "#d97706", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       gradient: [
         {
-          tag: "path",
-          attrs: {
-            d: "M12 2.5a2 2 0 0 1 1.73 1l8.47 14.12a2 2 0 0 1-1.73 3H3.53a2 2 0 0 1-1.73-3L10.27 3.5a2 2 0 0 1 1.73-1z",
-            fill: "url(#icon-grad)",
-          },
+          tag: "defs",
+          attrs: {},
+          children: [
+            {
+              tag: "linearGradient",
+              attrs: { id: "cg-alert-triangle", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+              children: [
+                { tag: "stop", attrs: { offset: "0%", stopColor: "#fbbf24" } },
+                { tag: "stop", attrs: { offset: "100%", stopColor: "#f97316" } },
+              ],
+            },
+          ],
         },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 8.5,
-            x2: 12,
-            y2: 13,
-            stroke: "#ffffff",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        { tag: "circle", attrs: { cx: 12, cy: 16.5, r: 1, fill: "#ffffff" } },
+        { tag: "path", attrs: { d: "M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3zM12 8.5a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0v-4a1 1 0 0 1 1-1zm0 7.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z", fill: "url(#cg-alert-triangle)", fillRule: "evenodd", clipRule: "evenodd" } },
       ],
       rounded: [
-        {
-          tag: "path",
-          attrs: {
-            d: "M10.8 4.3a1.4 1.4 0 0 1 2.4 0l7.8 13.5a1.4 1.4 0 0 1-1.2 2.2H4.2a1.4 1.4 0 0 1-1.2-2.2z",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinejoin: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 9.5,
-            x2: 12,
-            y2: 13.5,
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "circle",
-          attrs: { cx: 12, cy: 16.5, r: 1, fill: "currentColor" },
-        },
+        { tag: "path", attrs: { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3", fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 9v4M12 17h.01", fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
     },
   },
-
-  // 12. Info
   {
     name: "info",
     label: "Info",
     category: "general",
     tags: ["details", "help", "information", "about", "hint"],
-    aliases: ["information", "about"],
+    aliases: ["information", "help"],
     variants: {
       outline: [
-        {
-          tag: "circle",
-          attrs: {
-            cx: 12,
-            cy: 12,
-            r: 10,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-            strokeLinejoin: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 16,
-            x2: 12,
-            y2: 12,
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 8,
-            x2: 12.01,
-            y2: 8,
-            stroke: "currentColor",
-            strokeWidth: 2.5,
-            strokeLinecap: "round",
-          },
-        },
+        { tag: "circle", attrs: { cx: 12, cy: 12, r: 10, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 16v-4", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 8h.01", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       filled: [
-        {
-          tag: "circle",
-          attrs: { cx: 12, cy: 12, r: 10, fill: "currentColor" },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 16,
-            x2: 12,
-            y2: 12,
-            stroke: "#ffffff",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        { tag: "circle", attrs: { cx: 12, cy: 8, r: 1, fill: "#ffffff" } },
+        { tag: "path", attrs: { d: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm0 4.1a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0v-4a1 1 0 0 1 1-1z", fill: "currentColor", fillRule: "evenodd", clipRule: "evenodd" } },
       ],
       duotone: [
-        {
-          tag: "circle",
-          attrs: { cx: 12, cy: 12, r: 10, fill: "currentColor", opacity: 0.25 },
-        },
-        {
-          tag: "circle",
-          attrs: {
-            cx: 12,
-            cy: 12,
-            r: 9,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 16,
-            x2: 12,
-            y2: 12,
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        { tag: "circle", attrs: { cx: 12, cy: 8, r: 1, fill: "currentColor" } },
+        { tag: "circle", attrs: { cx: 12, cy: 12, r: 10, fill: "currentColor", opacity: 0.2 } },
+        { tag: "circle", attrs: { cx: 12, cy: 12, r: 10, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 16v-4M12 8h.01", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       multicolor: [
-        { tag: "circle", attrs: { cx: 12, cy: 12, r: 10, fill: "#e0f2fe" } },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 16,
-            x2: 12,
-            y2: 12,
-            stroke: "#0284c7",
-            strokeWidth: 2.2,
-            strokeLinecap: "round",
-          },
-        },
-        { tag: "circle", attrs: { cx: 12, cy: 8, r: 1.2, fill: "#0284c7" } },
+        { tag: "circle", attrs: { cx: 12, cy: 12, r: 10, fill: "#3b82f6", opacity: 0.15, stroke: "#3b82f6", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 16v-4M12 8h.01", fill: "none", stroke: "#3b82f6", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       gradient: [
         {
-          tag: "circle",
-          attrs: { cx: 12, cy: 12, r: 10, fill: "url(#icon-grad)" },
+          tag: "defs",
+          attrs: {},
+          children: [
+            {
+              tag: "linearGradient",
+              attrs: { id: "cg-info", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+              children: [
+                { tag: "stop", attrs: { offset: "0%", stopColor: "#3b82f6" } },
+                { tag: "stop", attrs: { offset: "100%", stopColor: "#6366f1" } },
+              ],
+            },
+          ],
         },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 16,
-            x2: 12,
-            y2: 12,
-            stroke: "#ffffff",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        { tag: "circle", attrs: { cx: 12, cy: 8, r: 1, fill: "#ffffff" } },
+        { tag: "path", attrs: { d: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm0 4.1a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0v-4a1 1 0 0 1 1-1z", fill: "url(#cg-info)", fillRule: "evenodd", clipRule: "evenodd" } },
       ],
       rounded: [
-        {
-          tag: "circle",
-          attrs: {
-            cx: 12,
-            cy: 12,
-            r: 9,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 12,
-            y1: 16,
-            x2: 12,
-            y2: 12,
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        { tag: "circle", attrs: { cx: 12, cy: 8, r: 1, fill: "currentColor" } },
+        { tag: "circle", attrs: { cx: 12, cy: 12, r: 10, fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 16v-4M12 8h.01", fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
     },
   },
 ];
-

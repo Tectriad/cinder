@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-cocoapods" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <circle cx="12" cy="12" r="8.5" fill="url(#iconforge-grad-cocoapods)" stroke="url(#iconforge-grad-cocoapods)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fillOpacity="0.22" />
+  <circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#iconforge-grad-cocoapods)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M12 3.5v4.3M12 16.2v4.3" fill="none" stroke="url(#iconforge-grad-cocoapods)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

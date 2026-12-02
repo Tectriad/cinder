@@ -5,5 +5,11 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <path d="M9 16.2l-3.5-3.5a1 1 0 0 0-1.4 1.4l4.2 4.2a1 1 0 0 0 1.4 0l11-11a1 1 0 1 0-1.4-1.4L9 16.2z" fill="url(#iconforge-grad-check)" />
+  <defs >
+    <linearGradient id="cg-check" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <path d="M20 6 9 17l-5-5" fill="none" stroke="url(#cg-check)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

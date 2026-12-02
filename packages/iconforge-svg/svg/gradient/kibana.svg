@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-kibana" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M5.5 4.5h13L5.5 19.5V4.5z" fill="url(#iconforge-grad-kibana)" stroke="url(#iconforge-grad-kibana)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fillOpacity="0.22" />
+  <path d="m10.5 14 8 5.5H5.5" fill="none" stroke="url(#iconforge-grad-kibana)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -5,9 +5,25 @@ import type {
   RenderSvgOptions,
 } from "./types";
 
+const SVG_ATTR_MAP: Record<string, string> = {
+  strokeWidth: "stroke-width",
+  strokeLinecap: "stroke-linecap",
+  strokeLinejoin: "stroke-linejoin",
+  strokeDasharray: "stroke-dasharray",
+  strokeDashoffset: "stroke-dashoffset",
+  fillRule: "fill-rule",
+  clipRule: "clip-rule",
+  stopColor: "stop-color",
+  stopOpacity: "stop-opacity",
+};
+
+function toSvgAttrName(attr: string): string {
+  return SVG_ATTR_MAP[attr] || attr;
+}
+
 function nodeToXml(node: IconSvgNode, indent = "  "): string {
   const attrsString = Object.entries(node.attrs)
-    .map(([key, val]) => `${key}="${val}"`)
+    .map(([key, val]: [string, string | number]) => `${toSvgAttrName(key)}="${val}"`)
     .join(" ");
 
   if (!node.children || node.children.length === 0) {

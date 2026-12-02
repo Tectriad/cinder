@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-bookmark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M7 2a3 3 0 0 0-3 3v16a1 1 0 0 0 1.5.87L12 18.15l6.5 3.72A1 1 0 0 0 20 21V5a3 3 0 0 0-3-3H7z" fill="url(#iconforge-grad-bookmark)" />
+</svg>

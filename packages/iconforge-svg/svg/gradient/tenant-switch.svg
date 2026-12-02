@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-tenant-switch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="8" height="8" rx="1.75" fill="url(#iconforge-grad-tenant-switch)" />
+  <rect x="13" y="13" width="8" height="8" rx="1.75" fill="url(#iconforge-grad-tenant-switch)" />
+  <path d="M14 6h5m-2-2 2 2-2 2M10 18H5m2-2-2 2 2 2" fill="none" stroke="url(#iconforge-grad-tenant-switch)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

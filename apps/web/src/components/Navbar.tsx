@@ -1,6 +1,7 @@
 import { useState, useEffect, type ReactElement } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button, Badge, IconButton, useCinderTheme } from "@tec-triad/cinder-ui";
+import { ALL_ICONS } from "@tec-triad/iconforge-core";
 import {
   Sparkles,
   Layers,
@@ -162,7 +163,7 @@ export function Navbar(): ReactElement {
                 </div>
                 <div className="mobile-nav-link-text">
                   <span className="mobile-nav-link-title">IconForge Studio</span>
-                  <span className="mobile-nav-link-sub">1,000+ icons in 6 visual styles</span>
+                  <span className="mobile-nav-link-sub">{ALL_ICONS.length} icons ({ALL_ICONS.length * 6} SVGs) in 6 styles</span>
                 </div>
                 <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
               </Link>

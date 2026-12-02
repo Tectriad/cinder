@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-dependency-audit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M12.5 2.13a1 1 0 0 0-1 0l-3.48 1.99 8.7 4.98 3.63-2.08L12.5 2.13zM6.1 5.27 3.65 6.67 12 11.45l3.08-1.76L6.1 5.27zM3 8.4v7.6a2 2 0 0 0 1 1.73l7 4V12.6L3 8.4zM21 8.4l-8 4.2v8.8l.95-.54a4.5 4.5 0 0 1 7.05-4.7V8.4z" fill="url(#iconforge-grad-dependency-audit)" />
+  <circle cx="17.5" cy="16.5" r="3" fill="none" stroke="url(#iconforge-grad-dependency-audit)" stroke-width="2.25" />
+  <path d="m19.7 18.7 2.3 2.3" fill="none" stroke="url(#iconforge-grad-dependency-audit)" stroke-width="2.25" stroke-linecap="round" />
+</svg>

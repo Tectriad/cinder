@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-data-pipeline" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="5.5" cy="6.5" rx="3.5" ry="1.5" fill="url(#iconforge-grad-data-pipeline)" />
+  <path d="M2 9.25V17c0 .8 1.6 1.5 3.5 1.5S9 17.8 9 17V9.25c-.8.5-2.1.75-3.5.75s-2.7-.25-3.5-.75z" fill="url(#iconforge-grad-data-pipeline)" />
+  <path d="M10.5 12h4m-1.5-2 2 2-2 2" fill="none" stroke="url(#iconforge-grad-data-pipeline)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M17.5 5.5h3A1.5 1.5 0 0 1 22 7v2h-6V7a1.5 1.5 0 0 1 1.5-1.5zM16 10.5h6v3h-6v-3zm0 4.5h6v2a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 16 17v-2z" fill="url(#iconforge-grad-data-pipeline)" />
+</svg>

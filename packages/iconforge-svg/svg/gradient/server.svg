@@ -5,8 +5,12 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="20" height="8" rx="2" fill="url(#iconforge-grad-server)" />
-  <rect x="2" y="14" width="20" height="8" rx="2" fill="url(#iconforge-grad-server)" />
-  <circle cx="6" cy="6" r="1" fill="#ffffff" />
-  <circle cx="6" cy="18" r="1" fill="#ffffff" />
+  <defs >
+    <linearGradient id="cg-server" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <path d="M4 2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm10 0a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2h-2z" fill="url(#cg-server)" fill-rule="evenodd" clip-rule="evenodd" />
+  <path d="M4 14h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zm2 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm10 0a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2h-2z" fill="url(#cg-server)" fill-rule="evenodd" clip-rule="evenodd" />
 </svg>

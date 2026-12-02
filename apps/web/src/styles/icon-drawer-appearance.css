@@ -1,0 +1,94 @@
+/* ==========================================================================
+   IconForge - Filter Drawer Appearance & Style Controls
+   ========================================================================== */
+
+.icon-drawer-variants-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.icon-drawer-variant-btn {
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cinder-border, #27272a);
+  background-color: var(--cinder-bg, #09090b);
+  color: var(--cinder-muted, #a1a1aa);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.icon-drawer-variant-btn:hover {
+  color: var(--cinder-text, #fafafa);
+  border-color: #3f3f46;
+}
+
+.icon-drawer-variant-btn.active {
+  color: #ffffff;
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+:root[data-theme="light"] .icon-drawer-variant-btn {
+  background-color: #fafafa;
+  border-color: #e4e4e7;
+  color: #52525b;
+}
+
+:root[data-theme="light"] .icon-drawer-variant-btn:hover {
+  color: #09090b;
+  background-color: #f4f4f5;
+}
+
+:root[data-theme="light"] .icon-drawer-variant-btn.active {
+  color: #ffffff;
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.icon-drawer-appearance-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--cinder-border, #27272a);
+  background-color: var(--cinder-bg, #09090b);
+}
+
+:root[data-theme="light"] .icon-drawer-appearance-card {
+  background-color: #fafafa;
+  border-color: #e4e4e7;
+}
+
+.icon-drawer-control-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.icon-drawer-control-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.icon-drawer-slider {
+  width: 100%;
+}
+
+.icon-drawer-control-split {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="light"] .icon-drawer-control-split {
+  border-top-color: #e4e4e7;
+}
