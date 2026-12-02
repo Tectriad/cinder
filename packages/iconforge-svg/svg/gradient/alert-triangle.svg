@@ -5,7 +5,11 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <path d="M12 2.5a2 2 0 0 1 1.73 1l8.47 14.12a2 2 0 0 1-1.73 3H3.53a2 2 0 0 1-1.73-3L10.27 3.5a2 2 0 0 1 1.73-1z" fill="url(#iconforge-grad-alert-triangle)" />
-  <line x1="12" y1="8.5" x2="12" y2="13" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
-  <circle cx="12" cy="16.5" r="1" fill="#ffffff" />
+  <defs >
+    <linearGradient id="cg-alert-triangle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+  </defs>
+  <path d="M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3zM12 8.5a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0v-4a1 1 0 0 1 1-1zm0 7.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z" fill="url(#cg-alert-triangle)" fill-rule="evenodd" clip-rule="evenodd" />
 </svg>

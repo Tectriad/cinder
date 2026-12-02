@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-scala" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M5 5.5 19 3v3.5L5 9V5.5z" fill="url(#iconforge-grad-scala)" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M5 11.5 19 9v3.5L5 15v-3.5z" fill="url(#iconforge-grad-scala)" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M5 17.5 19 15v3.5L5 21v-3.5z" fill="url(#iconforge-grad-scala)" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

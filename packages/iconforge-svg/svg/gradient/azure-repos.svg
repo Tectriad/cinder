@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-azure-repos" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M6.5 6.5v10.5M17.5 7.5v8.5" fill="none" stroke="url(#iconforge-grad-azure-repos)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="6.5" cy="19" r="1.8" fill="url(#iconforge-grad-azure-repos)" stroke="url(#iconforge-grad-azure-repos)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fillOpacity="0.22" />
+  <circle cx="6.5" cy="4.8" r="1.8" fill="none" stroke="url(#iconforge-grad-azure-repos)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="17.5" cy="5.5" r="1.8" fill="none" stroke="url(#iconforge-grad-azure-repos)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M6.5 12h8a3 3 0 0 0 3-3" fill="none" stroke="url(#iconforge-grad-azure-repos)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -14,7 +14,8 @@
 @import "./styles/docs-demos.css";
 @import "./styles/tokens-table.css";
 @import "./styles/icon-explorer.css";
+@import "./styles/icon-filter-drawer.css";
+@import "./styles/icon-drawer-appearance.css";
 @import "./styles/icon-toolbar.css";
 @import "./styles/icon-cards.css";
 @import "./styles/icon-modal.css";
-@import "./styles/icon-playground.css";

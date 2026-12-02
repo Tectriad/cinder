@@ -7,7 +7,7 @@
 Cinder is an open-source design engineering monorepo containing two core pillars:
 
 1. **`@tec-triad/cinder-ui`**: A foundational React component library built on headless primitives, strict polymorphic TypeScript typing, and token-driven design.
-2. **IconForge Vector Ecosystem**: Over 1,000 developer-first vector icons rendered across 6 distinct visual styles (Outline, Filled, Duotone, Multicolor, Gradient, and Rounded).
+2. **IconForge Vector Ecosystem**: 433 multi-variant vector icons (2,598 styled SVGs across Outline, Filled, Duotone, Multicolor, Gradient, and Rounded styles) spanning UI primitives, SaaS workflows, developer APIs, cybersecurity, AI engineering, programming languages, frameworks, cloud platforms, DevOps, IaC, databases, Web3, and design tools.
    - **`@tec-triad/iconforge-core`**: Core vector registry, search algorithm, and SVG string generation.
    - **`@tec-triad/iconforge-react`**: Tree-shakable React icon components.
    - **`@tec-triad/iconforge-svg`**: Framework-agnostic raw SVG assets.

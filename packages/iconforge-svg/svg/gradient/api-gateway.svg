@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-api-gateway" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M8 5h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm1 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill="url(#iconforge-grad-api-gateway)" fill-rule="evenodd" clip-rule="evenodd" />
+  <path d="M2 12h4M12 8h4l2-2M12 12h6M12 16h4l2 2" fill="none" stroke="url(#iconforge-grad-api-gateway)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="20" cy="6" r="2" fill="url(#iconforge-grad-api-gateway)" />
+  <circle cx="20" cy="12" r="2" fill="url(#iconforge-grad-api-gateway)" />
+  <circle cx="20" cy="18" r="2" fill="url(#iconforge-grad-api-gateway)" />
+</svg>

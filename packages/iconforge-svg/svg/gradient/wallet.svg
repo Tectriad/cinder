@@ -5,6 +5,13 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" fill="url(#iconforge-grad-wallet)" />
-  <circle cx="17" cy="14" r="1.5" fill="#ffffff" />
+  <defs >
+    <linearGradient id="cg-wallet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+  <path d="M5 3h13a1 1 0 0 1 1 1v2H5a1.5 1.5 0 0 1 0-3z" fill="url(#cg-wallet)" />
+  <path d="M3 6.5A1.5 1.5 0 0 1 4.5 8H20a1 1 0 0 1 1 1v3h-3.5a2 2 0 0 0 0 4H21v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6.5z" fill="url(#cg-wallet)" />
+  <circle cx="18" cy="14" r="1" fill="url(#cg-wallet)" />
 </svg>

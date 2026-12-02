@@ -5,10 +5,12 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <rect x="4" y="8" width="16" height="12" rx="3" fill="url(#iconforge-grad-robot)" />
-  <circle cx="9" cy="13" r="1.5" fill="#ffffff" />
-  <circle cx="15" cy="13" r="1.5" fill="#ffffff" />
-  <line x1="9" y1="17" x2="15" y2="17" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
-  <line x1="12" y1="2" x2="12" y2="8" stroke="url(#iconforge-grad-robot)" strokeWidth="2" />
-  <circle cx="12" cy="2" r="1.5" fill="url(#iconforge-grad-robot)" />
+  <defs >
+    <linearGradient id="cg-robot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <path d="M12 8V4H8M2 14h2M20 14h2" fill="none" stroke="url(#cg-robot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm3 4a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm6 0a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1z" fill="url(#cg-robot)" fill-rule="evenodd" clip-rule="evenodd" />
 </svg>

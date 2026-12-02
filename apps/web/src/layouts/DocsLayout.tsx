@@ -1,6 +1,7 @@
 import { useState, type ReactElement } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { Badge, IconButton, CDIcons, useCinderTheme } from "@cinder-ui/core";
+import { ALL_ICONS } from "@tec-triad/iconforge-core";
 import { CinderLogo } from "../components/CinderLogo";
 
 interface ComponentNavItem {
@@ -30,7 +31,7 @@ const COMPONENT_CATEGORIES: ComponentCategory[] = [
       { name: "CDButton", subtitle: "Action trigger", path: "/components/button" },
       { name: "CDFloatButton", subtitle: "Floating actions", path: "/components/float-button" },
       { name: "CDIcon", subtitle: "Vector iconography", path: "/components/icon" },
-      { name: "CDIconForge", subtitle: "1,000+ Icons in 6 Styles", path: "/icons", badge: "Studio" },
+      { name: "CDIconForge", subtitle: `${ALL_ICONS.length} Icons in 6 Styles`, path: "/icons", badge: "Studio" },
       { name: "CDIconButton", subtitle: "Icon trigger", path: "/components/icon-button" },
       { name: "CDTypography", subtitle: "Text & headings", path: "/components/typography" },
     ],
@@ -226,7 +227,7 @@ export function DocsLayout(): ReactElement {
                     </Badge>
                   </div>
                   <div style={{ fontSize: "11px", color: "var(--cinder-muted)" }}>
-                    1,000+ Icons in 6 Visual Styles
+                    {ALL_ICONS.length} Icons &middot; {ALL_ICONS.length * 6} SVGs in 6 Styles
                   </div>
                 </Link>
               </div>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-warehouse-rack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M11.26 3.3a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35V20a2 2 0 0 1-2 2h-2v-2H6v2H4a2 2 0 0 1-2-2V8.35a2 2 0 0 1 1.26-1.85l8-3.2zM6 10v2.5h12V10H6zm0 4v2.5h12V14H6zm0 4v2h12v-2H6z" fill="url(#iconforge-grad-warehouse-rack)" fill-rule="evenodd" clip-rule="evenodd" />
+</svg>

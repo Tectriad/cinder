@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-delivery-exception" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M4 4h8a2 2 0 0 1 2 2v12h-4a3.5 3.5 0 0 0-6 0H3a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2zm4 3a1 1 0 0 0-1 1v3a1 1 0 1 0 2 0V8a1 1 0 0 0-1-1zm0 6.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" fill="url(#iconforge-grad-delivery-exception)" fill-rule="evenodd" clip-rule="evenodd" />
+  <path d="M14 8h3.52a1 1 0 0 1 .78.376l3.48 4.35a1 1 0 0 1 .22.624V17a1 1 0 0 1-1 1h-1a3.5 3.5 0 0 0-6 0V8z" fill="url(#iconforge-grad-delivery-exception)" />
+  <circle cx="7" cy="18" r="2" fill="url(#iconforge-grad-delivery-exception)" />
+  <circle cx="17" cy="18" r="2" fill="url(#iconforge-grad-delivery-exception)" />
+</svg>

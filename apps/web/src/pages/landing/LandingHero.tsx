@@ -1,6 +1,7 @@
 import { useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { Button, Badge } from "@tec-triad/cinder-ui";
+import { ALL_ICONS } from "@tec-triad/iconforge-core";
 import { Sparkles, ArrowRight, Layers, Copy, Check, Terminal } from "lucide-react";
 
 type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
@@ -50,7 +51,7 @@ export function LandingHero(): ReactElement {
         {/* Hero Subtitle */}
         <p className="hero-subtitle">
           Obsidian slate surfaces, royal blue accents, strict polymorphic TypeScript primitives,
-          and a 1,000+ vector icon ecosystem. Designed for enterprise workflows with zero compromise.
+          and {ALL_ICONS.length} multi-variant vector icons ({ALL_ICONS.length * 6} styled SVGs). Designed for enterprise workflows with zero compromise.
         </p>
 
         {/* Interactive Install Snippet Switcher */}

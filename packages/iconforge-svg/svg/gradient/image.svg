@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-image" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M5 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3H5zm4 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7.5 4.5a2 2 0 0 1 1.41.59L20 14.17V19a1 1 0 0 1-1 1H7.41l7.68-7.91a2 2 0 0 1 1.41-.59z" fill="url(#iconforge-grad-image)" />
+</svg>

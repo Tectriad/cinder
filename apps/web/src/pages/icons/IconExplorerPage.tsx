@@ -4,50 +4,121 @@ import { Sun, Moon } from "lucide-react";
 import { IconButton, useCinderTheme } from "@cinder-ui/core";
 import {
   ALL_ICONS,
+  getCategoryById,
   searchIcons,
   type IconDefinition,
   type IconVariant,
   type IconCategorySlug,
 } from "@tec-triad/iconforge-core";
 import { IconToolbar } from "./IconToolbar";
-import { IconCategorySidebar } from "./IconCategorySidebar";
+import { IconFilterDrawer } from "./IconFilterDrawer";
 import { IconCard } from "./IconCard";
 import { IconDetailModal } from "./IconDetailModal";
 import { IconBatchTray } from "./IconBatchTray";
-import { IconPlayground } from "./IconPlayground";
+import {
+  ICON_COLLECTIONS,
+  getCollectionForCategory,
+  type IconCollectionMeta,
+} from "./collections";
 import type {
   IconExplorerState,
-  IconExplorerTab,
-  IconViewMode,
-  CanvasBackground,
+  IconCollectionId,
 } from "./types";
 
 export function IconExplorerPage(): ReactElement {
   const { resolvedMode, setMode } = useCinderTheme();
+  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState<boolean>(false);
 
   const [state, setState] = useState<IconExplorerState>({
     searchTerm: "",
+    selectedCollection: "all",
     selectedCategory: "all",
     selectedVariant: "outline",
     iconSize: 24,
     strokeWidth: 2,
     primaryColor: "currentColor",
     secondaryColor: "#3b82f6",
-    canvasBg: "canvas",
-    viewMode: "grid",
     selectedIcon: null,
     selectedIconsBatch: [],
     favorites: [],
-    activeTab: "explorer",
   });
 
-  // Filtered icons
+  // Filtered icons across search, collection, category, and favorites
   const filteredIcons = useMemo<IconDefinition[]>(() => {
-    return searchIcons({
+    const baseResults: IconDefinition[] = searchIcons({
       query: state.searchTerm,
       category: state.selectedCategory,
     });
-  }, [state.searchTerm, state.selectedCategory]);
+
+    if (state.selectedCollection === "favorites") {
+      return baseResults.filter((icon: IconDefinition): boolean =>
+        state.favorites.includes(icon.name),
+      );
+    }
+
+    if (state.selectedCollection !== "all" && state.selectedCategory === "all") {
+      const collectionMeta: IconCollectionMeta | undefined = ICON_COLLECTIONS.find(
+        (col: IconCollectionMeta): boolean => col.id === state.selectedCollection,
+      );
+      if (collectionMeta && collectionMeta.categories.length > 0) {
+        return baseResults.filter((icon: IconDefinition): boolean =>
+          collectionMeta.categories.includes(icon.category),
+        );
+      }
+    }
+
+    return baseResults;
+  }, [state.searchTerm, state.selectedCollection, state.selectedCategory, state.favorites]);
+
+  const handleSelectCollection = (collection: IconCollectionId): void => {
+    setState((prev: IconExplorerState) => ({
+      ...prev,
+      selectedCollection: collection,
+      selectedCategory: "all",
+    }));
+  };
+
+  const handleSelectCategory = (category: IconCategorySlug | "all"): void => {
+    setState((prev: IconExplorerState) => ({
+      ...prev,
+      selectedCategory: category,
+      selectedCollection:
+        category === "all"
+          ? prev.selectedCollection === "favorites"
+            ? "all"
+            : prev.selectedCollection
+          : getCollectionForCategory(category),
+    }));
+  };
+
+  const handleResetFilters = (): void => {
+    setState((prev: IconExplorerState) => ({
+      ...prev,
+      searchTerm: "",
+      selectedCollection: "all",
+      selectedCategory: "all",
+      selectedVariant: "outline",
+      iconSize: 24,
+      strokeWidth: 2,
+      primaryColor: "currentColor",
+      secondaryColor: "#3b82f6",
+    }));
+  };
+
+  const activeFilterCount: number =
+    (state.selectedCollection !== "all" || state.selectedCategory !== "all" ? 1 : 0) +
+    (state.selectedVariant !== "outline" ? 1 : 0) +
+    (state.iconSize !== 24 || state.strokeWidth !== 2 ? 1 : 0) +
+    (state.primaryColor !== "currentColor" ? 1 : 0);
+
+  const activeFilterLabel: string =
+    state.selectedCategory !== "all"
+      ? getCategoryById(state.selectedCategory)?.name || state.selectedCategory
+      : state.selectedCollection !== "all"
+        ? ICON_COLLECTIONS.find(
+            (col: IconCollectionMeta): boolean => col.id === state.selectedCollection,
+          )?.shortLabel || "Filters"
+        : "Filters";
 
   const handleToggleBatch = (iconName: string): void => {
     setState((prev: IconExplorerState) => {
@@ -108,28 +179,9 @@ export function IconExplorerPage(): ReactElement {
           </Link>
         </div>
 
-        {/* Studio Center Tabs */}
-        <div className="icon-studio-tabs">
-          {(
-            [
-              { id: "explorer", label: "Icon Explorer" },
-              { id: "playground", label: "Studio Playground" },
-            ] as Array<{ id: IconExplorerTab; label: string }>
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`icon-studio-tab-btn ${state.activeTab === tab.id ? "active" : ""}`}
-              onClick={(): void =>
-                setState((prev: IconExplorerState) => ({
-                  ...prev,
-                  activeTab: tab.id,
-                }))
-              }
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* Centered Title */}
+        <div className="icon-studio-brand-title">
+          <span>IconForge Explorer</span>
         </div>
 
         {/* Nav Right Links & Theme Toggle */}
@@ -158,123 +210,115 @@ export function IconExplorerPage(): ReactElement {
 
       {/* Main Content Area */}
       <main className="icon-studio-main">
-        {state.activeTab === "explorer" && (
-          <div className="icon-explorer-layout">
-            {/* Category Sidebar */}
-            <IconCategorySidebar
-              selectedCategory={state.selectedCategory}
-              onSelectCategory={(cat: IconCategorySlug | "all"): void =>
-                setState((prev: IconExplorerState) => ({
-                  ...prev,
-                  selectedCategory: cat,
-                }))
-              }
-            />
-
-            {/* Explorer Canvas */}
-            <div className={`icon-explorer-content ${state.canvasBg}`}>
+        <div className="icon-explorer-content">
+          <div className="icon-explorer-inner">
+            <div className="icon-explorer-sticky-controls">
               <IconToolbar
-                state={state}
+                searchTerm={state.searchTerm}
                 totalMatches={filteredIcons.length}
+                activeFilterLabel={activeFilterLabel}
+                activeFilterCount={activeFilterCount}
+                onOpenFilters={(): void => setIsFilterDrawerOpen(true)}
+                onResetFilters={handleResetFilters}
                 onSearchChange={(searchTerm: string): void =>
                   setState((prev: IconExplorerState) => ({
                     ...prev,
                     searchTerm,
                   }))
                 }
-                onVariantChange={(selectedVariant: IconVariant): void =>
-                  setState((prev: IconExplorerState) => ({
-                    ...prev,
-                    selectedVariant,
-                  }))
-                }
-                onSizeChange={(iconSize: number): void =>
-                  setState((prev: IconExplorerState) => ({ ...prev, iconSize }))
-                }
-                onStrokeWidthChange={(strokeWidth: number): void =>
-                  setState((prev: IconExplorerState) => ({
-                    ...prev,
-                    strokeWidth,
-                  }))
-                }
-                onPrimaryColorChange={(primaryColor: string): void =>
-                  setState((prev: IconExplorerState) => ({
-                    ...prev,
-                    primaryColor,
-                  }))
-                }
-                onSecondaryColorChange={(secondaryColor: string): void =>
-                  setState((prev: IconExplorerState) => ({
-                    ...prev,
-                    secondaryColor,
-                  }))
-                }
-                onCanvasBgChange={(canvasBg: CanvasBackground): void =>
-                  setState((prev: IconExplorerState) => ({ ...prev, canvasBg }))
-                }
-                onViewModeChange={(viewMode: IconViewMode): void =>
-                  setState((prev: IconExplorerState) => ({ ...prev, viewMode }))
-                }
               />
+            </div>
 
-              {/* Icon Grid / List */}
-              <div
-                className={`icon-cards-container ${state.viewMode === "list" ? "list-layout" : "grid-layout"}`}
-              >
-                {filteredIcons.length === 0 ? (
-                  <div className="icon-empty-state">
-                    <p className="icon-empty-title">No matching icons found</p>
-                    <p className="icon-empty-desc">
-                      Try searching for a different keyword, tag, or reset the
-                      category filter.
-                    </p>
-                    <button
-                      type="button"
-                      className="icon-empty-reset-btn"
-                      onClick={(): void =>
-                        setState((prev: IconExplorerState) => ({
-                          ...prev,
-                          searchTerm: "",
-                          selectedCategory: "all",
-                        }))
-                      }
-                    >
-                      Reset Filters
-                    </button>
-                  </div>
-                ) : (
-                  filteredIcons.map((icon: IconDefinition) => (
-                    <IconCard
-                      key={icon.name}
-                      icon={icon}
-                      variant={state.selectedVariant}
-                      size={state.iconSize}
-                      strokeWidth={state.strokeWidth}
-                      primaryColor={state.primaryColor}
-                      secondaryColor={state.secondaryColor}
-                      viewMode={state.viewMode}
-                      isBatchSelected={state.selectedIconsBatch.includes(
-                        icon.name,
-                      )}
-                      isFavorite={state.favorites.includes(icon.name)}
-                      onSelect={(selectedIcon: IconDefinition): void =>
-                        setState((prev: IconExplorerState) => ({
-                          ...prev,
-                          selectedIcon,
-                        }))
-                      }
-                      onToggleBatch={handleToggleBatch}
-                      onToggleFavorite={handleToggleFavorite}
-                    />
-                  ))
-                )}
-              </div>
+            {/* Icon Grid */}
+            <div className="icon-cards-container grid-layout">
+              {filteredIcons.length === 0 ? (
+                <div className="icon-empty-state">
+                  <p className="icon-empty-title">
+                    {state.selectedCollection === "favorites"
+                      ? "No starred icons yet"
+                      : "No matching icons found"}
+                  </p>
+                  <p className="icon-empty-desc">
+                    {state.selectedCollection === "favorites"
+                      ? "Click the star button on any icon card to bookmark it here for quick access."
+                      : "Try searching for a different keyword, tag, or reset the active collection and category filters."}
+                  </p>
+                  <button
+                    type="button"
+                    className="icon-empty-reset-btn"
+                    onClick={handleResetFilters}
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              ) : (
+                filteredIcons.map((icon: IconDefinition) => (
+                  <IconCard
+                    key={icon.name}
+                    icon={icon}
+                    variant={state.selectedVariant}
+                    size={state.iconSize}
+                    strokeWidth={state.strokeWidth}
+                    primaryColor={state.primaryColor}
+                    secondaryColor={state.secondaryColor}
+                    isBatchSelected={state.selectedIconsBatch.includes(
+                      icon.name,
+                    )}
+                    isFavorite={state.favorites.includes(icon.name)}
+                    onSelect={(selectedIcon: IconDefinition): void =>
+                      setState((prev: IconExplorerState) => ({
+                        ...prev,
+                        selectedIcon,
+                      }))
+                    }
+                    onToggleBatch={handleToggleBatch}
+                    onToggleFavorite={handleToggleFavorite}
+                  />
+                ))
+              )}
             </div>
           </div>
-        )}
-
-        {state.activeTab === "playground" && <IconPlayground />}
+        </div>
       </main>
+
+      {/* Slide-out Filters, Appearance & Categories Drawer */}
+      <IconFilterDrawer
+        open={isFilterDrawerOpen}
+        state={state}
+        totalMatches={filteredIcons.length}
+        hasAnyActiveCustomization={activeFilterCount > 0}
+        onSelectCollection={handleSelectCollection}
+        onSelectCategory={handleSelectCategory}
+        onVariantChange={(selectedVariant: IconVariant): void =>
+          setState((prev: IconExplorerState) => ({
+            ...prev,
+            selectedVariant,
+          }))
+        }
+        onSizeChange={(iconSize: number): void =>
+          setState((prev: IconExplorerState) => ({ ...prev, iconSize }))
+        }
+        onStrokeWidthChange={(strokeWidth: number): void =>
+          setState((prev: IconExplorerState) => ({
+            ...prev,
+            strokeWidth,
+          }))
+        }
+        onPrimaryColorChange={(primaryColor: string): void =>
+          setState((prev: IconExplorerState) => ({
+            ...prev,
+            primaryColor,
+          }))
+        }
+        onSecondaryColorChange={(secondaryColor: string): void =>
+          setState((prev: IconExplorerState) => ({
+            ...prev,
+            secondaryColor,
+          }))
+        }
+        onResetAll={handleResetFilters}
+        onClose={(): void => setIsFilterDrawerOpen(false)}
+      />
 
       {/* Detail Inspection Modal */}
       <IconDetailModal

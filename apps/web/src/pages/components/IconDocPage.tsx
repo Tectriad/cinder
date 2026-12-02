@@ -8,8 +8,10 @@ import {
   ALL_CD_ICONS,
   type CDIconMetadata,
 } from "@cinder-ui/core";
+import { ALL_ICONS } from "@tec-triad/iconforge-core";
 import { DemoCard } from "../../components/DemoCard";
 import { ApiTable } from "../../components/ApiTable";
+import { IconForgeShowcaseCard } from "./IconForgeShowcaseCard";
 
 export function IconDocPage(): ReactElement {
   const [searchTerm, setSearchTerm] = useState<string>("");
@@ -76,14 +78,15 @@ export function IconDocPage(): ReactElement {
       <div className="cinder-doc-header">
         <h1 className="cinder-doc-title">CDIcon / CDIcons</h1>
         <p className="cinder-doc-lead">
-          Stroke-based vector iconography crafted with Hugeicons geometric
-          precision (24x24 coordinate grid, 1.5px stroke width, rounded caps and
-          joins). Includes 40+ essential icons across general, navigation,
-          action, and system categories.
+          Vector iconography engineered for dark and light surfaces on a 24x24
+          coordinate grid with rounded caps and joins. Combines 40+ core{" "}
+          <code>CDIcons</code> (1.5px baseline) with the companion{" "}
+          <strong>IconForge</strong> engine ({ALL_ICONS.length} unique icons,{" "}
+          {ALL_ICONS.length * 6} SVGs across 6 visual styles).
         </p>
 
         <div className="cinder-doc-import">
-          <code>import &#123; CDIcon, CDIcons, CDSparklesIcon, ALL_CD_ICONS &#125; from '@cinder-ui/core';</code>
+          <code>import &#123; CDIcon, CDIcons, CDSparklesIcon &#125; from &apos;@tec-triad/cinder-ui&apos;; import &#123; IconForge &#125; from &apos;@tec-triad/iconforge-react&apos;;</code>
         </div>
 
         {/* IconForge Ecosystem Callout */}
@@ -102,12 +105,12 @@ export function IconDocPage(): ReactElement {
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
               <span style={{ fontWeight: 700, fontSize: "15px", color: "var(--cinder-text, #fafafa)" }}>
-                IconForge Ecosystem Available
+                IconForge Ecosystem ({ALL_ICONS.length} Icons &middot; {ALL_ICONS.length * 6} SVGs)
               </span>
               <CDBadge variant="primary" size="sm">6 Visual Styles</CDBadge>
             </div>
             <p style={{ margin: 0, fontSize: "13px", color: "var(--cinder-muted, #a1a1aa)" }}>
-              Explore 1,000+ icons with Outline, Filled, Duotone, Multicolor, Gradient, and Rounded styles in the interactive Icon Studio.
+              Explore all {ALL_ICONS.length} icons across SaaS, API, Security, AI, Analytics, Finance, Logistics, and Collaboration in Outline, Filled, Duotone, Multicolor, Gradient, and Rounded styles.
             </p>
           </div>
           <Link
@@ -152,6 +155,8 @@ export function IconDocPage(): ReactElement {
         <h2 className="cinder-section-heading">Examples</h2>
 
         <div className="cinder-demos-grid">
+          <IconForgeShowcaseCard />
+
           <DemoCard
             title="Standard Sizes"
             description="Built-in size presets: xs (14px), sm (16px), md (20px), lg (24px), xl (32px), or explicit numerical pixel values."

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-feature-flag" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M4 21V4" fill="none" stroke="url(#iconforge-grad-feature-flag)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M4 4h14l-2 4.5 2 4.5H4V4z" fill="url(#iconforge-grad-feature-flag)" />
+  <path d="M14 15h4a3 3 0 0 1 0 6h-4a3 3 0 0 1 0-6zm4 1.75a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z" fill="url(#iconforge-grad-feature-flag)" fill-rule="evenodd" clip-rule="evenodd" />
+</svg>

@@ -1,0 +1,162 @@
+import type { IconDefinition } from "../types";
+import { createTechIcons, type TechIconSpec } from "./tech-builder";
+
+const IAC_SPECS: readonly TechIconSpec[] = [
+  {
+    name: "pulumi",
+    label: "Pulumi",
+    category: "iac",
+    tags: ["iac", "typescript", "python", "cloud"],
+    aliases: ["pulumi-iac"],
+    brandColor: "#8a3391",
+    secondaryColor: "#eab308",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "m6 19 3.5-8L6 4.5h7.5a4.8 4.8 0 0 1 0 9.5H10L6 19z" } },
+    ],
+  },
+  {
+    name: "cloudformation",
+    label: "CloudFormation",
+    category: "iac",
+    tags: ["aws", "stacks", "yaml", "iac"],
+    aliases: ["cfn", "aws-cloudformation"],
+    brandColor: "#ff4f8b",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M12 3.5 4.5 7.8 12 12l7.5-4.2L12 3.5z" } },
+      { tag: "path", attrs: { d: "m4.5 12 7.5 4.2 7.5-4.2M4.5 16.2 12 20.5l7.5-4.3" } },
+    ],
+  },
+  {
+    name: "cdktf",
+    label: "CDK for Terraform",
+    category: "iac",
+    tags: ["cdktf", "terraform", "cdk", "iac"],
+    aliases: ["cdk-terraform"],
+    brandColor: "#844fba",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M4.5 5.5 10 8.8v6l-5.5-3.3z" } },
+      { tag: "path", attrs: { d: "M11.5 9.5 17 12.8v6l-5.5-3.3z" } },
+      { tag: "path", attrs: { d: "M15 4.5h4.5V9" } },
+    ],
+  },
+  {
+    name: "ansible",
+    label: "Ansible",
+    category: "iac",
+    tags: ["redhat", "playbooks", "yaml", "config-mgmt"],
+    aliases: ["ansible-playbook"],
+    brandColor: "#ee0000",
+    filledMode: "bold",
+    outline: [
+      { tag: "circle", attrs: { cx: 12, cy: 12, r: 8.5 } },
+      { tag: "path", attrs: { d: "M9.6 12.3 16 16l-4-9-4 9" } },
+    ],
+  },
+  {
+    name: "saltstack",
+    label: "Salt",
+    category: "iac",
+    tags: ["salt", "vmware", "states", "automation"],
+    aliases: ["salt"],
+    brandColor: "#00bfb3",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "m12 3 7.5 4.5v9L12 21l-7.5-4.5v-9L12 3z" } },
+      { tag: "path", attrs: { d: "M8.5 10h7l-3.5 6.5L8.5 10z" } },
+    ],
+  },
+  {
+    name: "vagrant",
+    label: "Vagrant",
+    category: "iac",
+    tags: ["hashicorp", "vm", "dev-env", "virtualbox"],
+    aliases: ["hashicorp-vagrant"],
+    brandColor: "#1868f2",
+    outline: [
+      { tag: "path", attrs: { d: "m4.5 5 4.8 14h5.4L19.5 5h-3.8L12 15 8.3 5H4.5z" } },
+    ],
+  },
+  {
+    name: "crossplane",
+    label: "Crossplane",
+    category: "iac",
+    tags: ["kubernetes", "cncf", "control-plane", "iac"],
+    aliases: ["crossplane-io"],
+    brandColor: "#35d0ba",
+    secondaryColor: "#f3807b",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M4.5 9.5h15l-2.8 5H7.3l-2.8-5z" } },
+      { tag: "path", attrs: { d: "M12 3.5v17M8.5 6 12 3.5 15.5 6" } },
+    ],
+  },
+  {
+    name: "gcp-deployment-manager",
+    label: "GCP Deployment Manager",
+    category: "iac",
+    tags: ["gcp", "jinja", "yaml", "iac"],
+    aliases: ["gcp-dm"],
+    brandColor: "#4285f4",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M12 3 19.5 7.5v9L12 21l-7.5-4.5v-9L12 3z" } },
+      { tag: "rect", attrs: { x: 8.5, y: 8.5, width: 7, height: 7, rx: 1.5 } },
+    ],
+  },
+  {
+    name: "terragrunt",
+    label: "Terragrunt",
+    category: "iac",
+    tags: ["gruntwork", "terraform", "dry", "iac"],
+    aliases: ["gruntwork"],
+    brandColor: "#5c4ee5",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M4.5 5.5h15M12 5.5v14M7.5 12h9a3 3 0 0 1 0 6H12" } },
+    ],
+  },
+  {
+    name: "tfsec",
+    label: "tfsec",
+    category: "iac",
+    tags: ["aquasec", "terraform-security", "scanner", "iac"],
+    aliases: ["tf-sec"],
+    brandColor: "#0ea5e9",
+    filledMode: "bold",
+    outline: [
+      { tag: "rect", attrs: { x: 4, y: 10, width: 12, height: 10, rx: 2 } },
+      { tag: "path", attrs: { d: "M7 10V7a3 3 0 0 1 6 0v3M16 14.5h4.5M18.3 12.2v4.6" } },
+    ],
+  },
+  {
+    name: "kustomize",
+    label: "Kustomize",
+    category: "iac",
+    tags: ["kubernetes", "overlays", "yaml", "iac"],
+    aliases: ["kustomize-k8s"],
+    brandColor: "#326ce5",
+    filledMode: "bold",
+    outline: [
+      { tag: "rect", attrs: { x: 4, y: 4, width: 11.5, height: 11.5, rx: 2 } },
+      { tag: "path", attrs: { d: "M8.5 15.5V20H20V8.5h-4.5" } },
+    ],
+  },
+  {
+    name: "cue",
+    label: "CUE",
+    category: "iac",
+    tags: ["cuelang", "constraints", "schema", "iac"],
+    aliases: ["cuelang"],
+    brandColor: "#38bdf8",
+    filledMode: "bold",
+    outline: [
+      { tag: "circle", attrs: { cx: 12, cy: 12, r: 8.5 } },
+      { tag: "path", attrs: { d: "M15 9a4 4 0 1 0 0 6" } },
+    ],
+  },
+];
+
+export const TECH_IAC_ICONS: IconDefinition[] = createTechIcons(IAC_SPECS);
