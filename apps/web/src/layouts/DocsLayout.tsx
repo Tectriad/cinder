@@ -22,6 +22,7 @@ const COMPONENT_CATEGORIES: ComponentCategory[] = [
     items: [
       { name: "Getting Started", subtitle: "Install & Setup", path: "/components/getting-started", badge: "Start" },
       { name: "Component Overview", subtitle: "Catalog & Matrix", path: "/components/overview" },
+      { name: "Release Notes", subtitle: "Changelog & versions", path: "/release-notes", badge: "v0.2.0" },
       { name: "Design Tokens", subtitle: "Cinder Slate Tokens", path: "/tokens" },
     ],
   },
@@ -81,6 +82,7 @@ const COMPONENT_CATEGORIES: ComponentCategory[] = [
       { name: "CDSwitch", subtitle: "Binary toggle", path: "/components/switch" },
       { name: "CDSlider", subtitle: "Value & range slider", path: "/components/slider" },
       { name: "CDTextArea", subtitle: "Multi-line editor", path: "/components/textarea" },
+      { name: "CDPromptInput", subtitle: "AI chat prompt & MCP", path: "/components/prompt-input", badge: "New" },
       { name: "CDDatePicker", subtitle: "Date & range selector", path: "/components/date-picker" },
       { name: "CDTimePicker", subtitle: "Time selector", path: "/components/time-picker" },
       { name: "CDFilePicker", subtitle: "File upload & preview", path: "/components/file-picker" },
@@ -249,6 +251,9 @@ export function DocsLayout(): ReactElement {
             </NavLink>
             <NavLink to="/tokens" className={({ isActive }) => `cinder-nav-link ${isActive ? "active" : ""}`}>
               Design Tokens
+            </NavLink>
+            <NavLink to="/release-notes" className={({ isActive }) => `cinder-nav-link ${isActive ? "active" : ""}`}>
+              Releases
             </NavLink>
           </nav>
 

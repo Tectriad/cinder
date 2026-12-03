@@ -72,6 +72,8 @@ export default defineConfig({
       "form-builder.css",
       "feedback.css",
       "feedback-rating.css",
+      "prompt-input.css",
+      "prompt-input-overlays.css",
     ];
     let bundledCss =
       "/**\n * Cinder UI - Official Cinder Slate Design System Stylesheet\n */\n";

@@ -1,0 +1,414 @@
+/**
+ * Cinder UI - AI Chat Prompt Popovers, Token Meter & MCP Switch Styles
+ * (< 500 lines)
+ */
+
+/* Token Meter Button */
+.cinder-prompt-token-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: var(--cinder-radius-md);
+  border: 1px solid var(--cinder-border);
+  background-color: var(--cinder-bg);
+  color: var(--cinder-muted);
+  font-size: 11.5px;
+  font-family: var(--cinder-font-mono);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.cinder-prompt-token-btn:hover,
+.cinder-prompt-token-btn.is-open {
+  color: var(--cinder-text);
+  border-color: var(--cinder-border-strong);
+  background-color: var(--cinder-surface-hover);
+}
+
+.cinder-prompt-token-btn:focus-visible {
+  outline: 2px solid var(--cinder-primary);
+  outline-offset: 2px;
+}
+
+.cinder-prompt-token-ring {
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.cinder-prompt-token-track {
+  fill: none;
+  stroke: var(--cinder-border-strong);
+}
+
+.cinder-prompt-token-arc {
+  fill: none;
+  stroke: var(--cinder-primary);
+  transition: stroke-dashoffset 0.2s ease, stroke 0.2s ease;
+}
+
+.cinder-prompt-token-btn.is-warning .cinder-prompt-token-arc {
+  stroke: var(--cinder-warning);
+}
+
+.cinder-prompt-token-btn.is-danger .cinder-prompt-token-arc {
+  stroke: var(--cinder-danger);
+}
+
+.cinder-prompt-token-limit {
+  opacity: 0.72;
+}
+
+/* Shared Body-Portaled Popover Shell */
+.cinder-prompt-popover {
+  position: fixed;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--cinder-radius-lg);
+  background-color: var(--cinder-surface);
+  border: 1px solid var(--cinder-border);
+  box-shadow: var(--cinder-shadow-lg);
+  color: var(--cinder-text);
+  font-family: var(--cinder-font-sans);
+  overflow: hidden;
+  animation: cinderPromptPopoverIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cinderPromptPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cinder-prompt-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cinder-border);
+}
+
+.cinder-prompt-popover-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cinder-text);
+}
+
+.cinder-prompt-popover-meta {
+  font-size: 11px;
+  color: var(--cinder-muted);
+}
+
+.cinder-prompt-popover-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--cinder-border);
+  background-color: var(--cinder-bg);
+}
+
+.cinder-prompt-popover-search-icon {
+  color: var(--cinder-muted);
+  flex-shrink: 0;
+}
+
+.cinder-prompt-popover-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--cinder-text);
+  font-size: 12.5px;
+}
+
+.cinder-prompt-popover-list {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cinder-prompt-popover-empty {
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--cinder-muted);
+}
+
+/* Model Selection Options (Two-Row Hierarchy) */
+.cinder-prompt-option {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: var(--cinder-radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.cinder-prompt-option:hover:not(:disabled) {
+  background-color: var(--cinder-surface-hover);
+}
+
+.cinder-prompt-option.is-selected {
+  background-color: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.32);
+}
+
+.cinder-prompt-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cinder-prompt-option-row1,
+.cinder-prompt-option-row2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cinder-prompt-option-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cinder-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cinder-prompt-option-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--cinder-radius-full);
+  background-color: var(--cinder-surface-hover);
+  border: 1px solid var(--cinder-border);
+  color: var(--cinder-muted);
+  flex-shrink: 0;
+}
+
+.cinder-prompt-option-desc {
+  font-size: 11px;
+  color: var(--cinder-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cinder-prompt-option-check {
+  color: var(--cinder-primary);
+  flex-shrink: 0;
+}
+
+/* MCP Connection Rows */
+.cinder-prompt-mcp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--cinder-radius-md);
+  transition: background-color 0.14s ease;
+}
+
+.cinder-prompt-mcp-row:hover {
+  background-color: var(--cinder-surface-hover);
+}
+
+.cinder-prompt-mcp-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cinder-prompt-mcp-row1,
+.cinder-prompt-mcp-row2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cinder-prompt-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--cinder-radius-full);
+  background-color: var(--cinder-surface-hover);
+  color: var(--cinder-muted);
+  flex-shrink: 0;
+}
+
+.cinder-prompt-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.cinder-prompt-status-pill.is-connected {
+  background-color: var(--cinder-success-bg);
+  color: var(--cinder-success);
+}
+
+.cinder-prompt-status-pill.is-connecting {
+  background-color: var(--cinder-warning-bg);
+  color: var(--cinder-warning);
+}
+
+.cinder-prompt-status-pill.is-error {
+  background-color: var(--cinder-danger-bg);
+  color: var(--cinder-danger);
+}
+
+.cinder-prompt-mcp-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cinder-prompt-reconnect-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--cinder-border);
+  background-color: var(--cinder-bg);
+  color: var(--cinder-muted);
+  cursor: pointer;
+}
+
+.cinder-prompt-reconnect-btn:hover {
+  color: var(--cinder-text);
+  border-color: var(--cinder-primary);
+}
+
+.cinder-prompt-switch {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: var(--cinder-radius-full);
+  border: 1px solid var(--cinder-border-strong);
+  background-color: var(--cinder-bg);
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.cinder-prompt-switch.is-on {
+  background-color: var(--cinder-primary);
+  border-color: var(--cinder-primary);
+}
+
+.cinder-prompt-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinder-prompt-switch.is-on .cinder-prompt-switch-thumb {
+  transform: translateX(14px);
+}
+
+/* Token Breakdown Popover */
+.cinder-prompt-token-pct {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--cinder-font-mono);
+  color: var(--cinder-primary);
+}
+
+.cinder-prompt-token-pct.is-warning {
+  color: var(--cinder-warning);
+}
+
+.cinder-prompt-token-pct.is-danger {
+  color: var(--cinder-danger);
+}
+
+.cinder-prompt-token-bar-track {
+  height: 4px;
+  margin: 10px 12px 6px;
+  border-radius: var(--cinder-radius-full);
+  background-color: var(--cinder-border);
+  overflow: hidden;
+}
+
+.cinder-prompt-token-bar-fill {
+  height: 100%;
+  border-radius: var(--cinder-radius-full);
+  background-color: var(--cinder-primary);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.cinder-prompt-token-bar-fill.is-warning {
+  background-color: var(--cinder-warning);
+}
+
+.cinder-prompt-token-bar-fill.is-danger {
+  background-color: var(--cinder-danger);
+}
+
+.cinder-prompt-token-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 12px 12px;
+}
+
+.cinder-prompt-token-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--cinder-muted);
+}
+
+.cinder-prompt-token-row span:last-child {
+  font-family: var(--cinder-font-mono);
+  color: var(--cinder-text);
+  font-weight: 500;
+}
+
+.cinder-prompt-token-row.is-total {
+  padding-top: 6px;
+  border-top: 1px solid var(--cinder-border);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .cinder-prompt-token-btn {
+    height: 36px;
+  }
+}

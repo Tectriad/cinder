@@ -5,6 +5,6 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <path d="M4 5h16l-2.3 14H6.3L4 5z" fill="url(#iconforge-grad-bitbucket)" stroke="url(#iconforge-grad-bitbucket)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fillOpacity="0.22" />
+  <path d="M4 5h16l-2.3 14H6.3L4 5z" fill="url(#iconforge-grad-bitbucket)" stroke="url(#iconforge-grad-bitbucket)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0.22" />
   <path d="M9 10h6l-.8 4.2H9.8L9 10z" fill="none" stroke="url(#iconforge-grad-bitbucket)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

@@ -42,14 +42,15 @@ export const ICON_COLLECTIONS: readonly IconCollectionMeta[] = [
   },
   {
     id: "enterprise",
-    label: "Enterprise & Ops",
-    shortLabel: "Enterprise",
-    description: "SaaS approvals, finance ledgers, payments, commerce, analytics, and logistics.",
+    label: "Enterprise & ERP",
+    shortLabel: "Enterprise & ERP",
+    description: "SaaS approvals, finance ledgers, payments, commerce, academics, analytics, and logistics.",
     categories: [
       "business",
       "finance",
       "banking",
       "ecommerce",
+      "education",
       "analytics",
       "logistics",
     ],

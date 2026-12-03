@@ -12,6 +12,7 @@ const SVG_ATTR_MAP: Record<string, string> = {
   strokeDasharray: "stroke-dasharray",
   strokeDashoffset: "stroke-dashoffset",
   fillRule: "fill-rule",
+  fillOpacity: "fill-opacity",
   clipRule: "clip-rule",
   stopColor: "stop-color",
   stopOpacity: "stop-opacity",

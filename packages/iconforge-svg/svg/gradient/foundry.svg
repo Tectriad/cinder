@@ -5,6 +5,6 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <path d="M4.5 10h15l-2 4h-11l-2-4z" fill="url(#iconforge-grad-foundry)" stroke="url(#iconforge-grad-foundry)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fillOpacity="0.22" />
+  <path d="M4.5 10h15l-2 4h-11l-2-4z" fill="url(#iconforge-grad-foundry)" stroke="url(#iconforge-grad-foundry)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0.22" />
   <path d="M8 14v5h8v-5M12 5.5V10" fill="none" stroke="url(#iconforge-grad-foundry)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

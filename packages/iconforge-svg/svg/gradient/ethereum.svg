@@ -5,6 +5,6 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <polygon points="12 3.5 6 12 12 15.2 18 12" fill="url(#iconforge-grad-ethereum)" stroke="url(#iconforge-grad-ethereum)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fillOpacity="0.22" />
+  <polygon points="12 3.5 6 12 12 15.2 18 12" fill="url(#iconforge-grad-ethereum)" stroke="url(#iconforge-grad-ethereum)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0.22" />
   <polyline points="6 14 12 20.5 18 14" stroke="url(#iconforge-grad-ethereum)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

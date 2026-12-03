@@ -36,6 +36,7 @@ const CATEGORIES: readonly ComponentCategory[] = [
       { name: "Switch", href: "/components/switch", description: "Animated binary state toggle with micro-spring easing.", status: "stable" },
       { name: "Slider", href: "/components/slider", description: "Continuous and discrete numeric range track controls.", status: "stable" },
       { name: "TextArea", href: "/components/textarea", description: "Auto-expanding multi-line text input fields.", status: "stable" },
+      { name: "PromptInput", href: "/components/prompt-input", description: "AI chat composer with attachments, model selector, MCP tools, and token meter.", status: "new" },
       { name: "DatePicker", href: "/components/date-picker", description: "Calendar popover date and time selection.", status: "new" },
       { name: "OTPInput", href: "/components/otp-input", description: "One-time passcode partitioned input cells.", status: "new" },
     ],

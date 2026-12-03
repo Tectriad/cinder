@@ -6,5 +6,5 @@
     </linearGradient>
   </defs>
   <path d="M5 7.5 9.5 17 12 11.2 14.5 17 19 7.5" fill="none" stroke="url(#iconforge-grad-workos)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="12" cy="7" r="1.4" fill="url(#iconforge-grad-workos)" stroke="url(#iconforge-grad-workos)" fillOpacity="0.22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="12" cy="7" r="1.4" fill="url(#iconforge-grad-workos)" stroke="url(#iconforge-grad-workos)" fill-opacity="0.22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
