@@ -11,8 +11,23 @@ const IDE_SPECS: readonly TechIconSpec[] = [
     brandColor: "#007acc",
     filledMode: "bold",
     outline: [
-      { tag: "path", attrs: { d: "M16 3.5 20.5 6.2v11.6L16 20.5 6.2 11.8 3.5 13.8V10.2l2.7 2L16 3.5z" } },
-      { tag: "path", attrs: { d: "m10.5 16.5 4.5-4.5-4.5-4.5" } },
+      {
+        tag: "path",
+        attrs: {
+          d: "M16 3l4.5 2.2v13.6L16 21l-8.7-7.6-3 2.4L3 15l3.1-3L3 9l1.3-.8 3 2.4L16 3z",
+        },
+      },
+      { tag: "path", attrs: { d: "M16 7.5 10.2 12 16 16.5V7.5z" } },
+    ],
+    filled: [
+      {
+        tag: "path",
+        attrs: {
+          d: "M16 3l4.5 2.2v13.6L16 21l-8.7-7.6-3 2.4L3 15l3.1-3L3 9l1.3-.8 3 2.4L16 3zM16 7.5 10.2 12 16 16.5V7.5z",
+          fill: "currentColor",
+          fillRule: "evenodd",
+        },
+      },
     ],
   },
   {
@@ -24,8 +39,22 @@ const IDE_SPECS: readonly TechIconSpec[] = [
     brandColor: "#8661c5",
     filledMode: "bold",
     outline: [
-      { tag: "path", attrs: { d: "M16.5 3.5v17l4-2V5.5l-4-2z" } },
-      { tag: "path", attrs: { d: "M4 8.5 16.5 17M4 15.5 16.5 7M4 8.5l2.8 3.5L4 15.5v-7z" } },
+      {
+        tag: "path",
+        attrs: {
+          d: "M4 8l2 -1l10 13l4 -2v-12l-4 -2l-10 13l-2 -1z",
+        },
+      },
+    ],
+    filled: [
+      {
+        tag: "path",
+        attrs: {
+          d: "M4 8l2 -1l10 13l4 -2v-12l-4 -2l-10 13l-2 -1zM16.2 8.2 11.8 12l4.4 3.8V8.2zM5.8 10v4L8.5 12 5.8 10z",
+          fill: "currentColor",
+          fillRule: "evenodd",
+        },
+      },
     ],
   },
   {

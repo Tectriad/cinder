@@ -51,3 +51,4 @@ export * from "./multi-select-pro";
 export * from "./otp-input";
 export * from "./feedback";
 export * from "./icon-forge";
+export * from "./prompt-input";

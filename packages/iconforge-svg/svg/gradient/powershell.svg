@@ -5,6 +5,6 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <path d="M5 5h16l-2 14H3L5 5z" fill="url(#iconforge-grad-powershell)" stroke="url(#iconforge-grad-powershell)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fillOpacity="0.22" />
+  <path d="M5 5h16l-2 14H3L5 5z" fill="url(#iconforge-grad-powershell)" stroke="url(#iconforge-grad-powershell)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0.22" />
   <path d="m8 9.5 3 2.5-3 2.5M12.5 15H16" fill="none" stroke="url(#iconforge-grad-powershell)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

@@ -37,6 +37,7 @@ export const ALL_ICON_CATEGORIES: IconCategory[] = [
   { id: "productivity", name: "Productivity", description: "Calendars, tasks, timers, and organization" },
   { id: "analytics", name: "Data & Analytics", description: "Charts, lineage, cohorts, funnels, and telemetry" },
   { id: "logistics", name: "Logistics & Freight", description: "Supply chains, warehouses, fulfillment, and tracking" },
+  { id: "education", name: "Academics & Exams", description: "Academic ERP, curricula, exams, grading, attendance, and campus credentials" },
   { id: "weather", name: "Weather & Climate", description: "Atmospheric conditions, temperature, and forecasts" },
   { id: "miscellaneous", name: "Miscellaneous", description: "General multipurpose symbols and utilities" },
 ];

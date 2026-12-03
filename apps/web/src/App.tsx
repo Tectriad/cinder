@@ -62,6 +62,8 @@ const AddressAutocompleteDocPage = lazy(() => import("./pages/components/Address
 const MultiSelectProDocPage = lazy(() => import("./pages/components/MultiSelectProDocPage").then((m) => ({ default: m.MultiSelectProDocPage })));
 const OTPInputDocPage = lazy(() => import("./pages/components/OTPInputDocPage").then((m) => ({ default: m.OTPInputDocPage })));
 const FeedbackDocPage = lazy(() => import("./pages/components/FeedbackDocPage").then((m) => ({ default: m.FeedbackDocPage })));
+const PromptInputDocPage = lazy(() => import("./pages/components/PromptInputDocPage").then((m) => ({ default: m.PromptInputDocPage })));
+const ReleaseNotesPage = lazy(() => import("./pages/releases/ReleaseNotesPage").then((m) => ({ default: m.ReleaseNotesPage })));
 
 function RouteLoadingFallback(): ReactElement {
   return (
@@ -189,6 +191,8 @@ export function App(): ReactElement {
               <Route path="phone-input" element={<PhoneInputDocPage />} />
               <Route path="address-autocomplete" element={<AddressAutocompleteDocPage />} />
               <Route path="multi-select-pro" element={<MultiSelectProDocPage />} />
+              <Route path="prompt-input" element={<PromptInputDocPage />} />
+              <Route path="ai-prompt" element={<PromptInputDocPage />} />
               <Route path="otp-input" element={<OTPInputDocPage />} />
               <Route path="feedback" element={<FeedbackDocPage />} />
               <Route path="rating" element={<FeedbackDocPage />} />
@@ -209,6 +213,14 @@ export function App(): ReactElement {
             {/* Design Tokens Route */}
             <Route path="/tokens" element={<DocsLayout />}>
               <Route index element={<TokensPage />} />
+            </Route>
+
+            {/* Release Notes Routes */}
+            <Route path="/release-notes" element={<DocsLayout />}>
+              <Route index element={<ReleaseNotesPage />} />
+            </Route>
+            <Route path="/changelog" element={<DocsLayout />}>
+              <Route index element={<ReleaseNotesPage />} />
             </Route>
 
             {/* Fallback */}

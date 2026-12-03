@@ -11,6 +11,7 @@ import {
   Menu,
   X,
   ArrowRight,
+  Tag,
 } from "lucide-react";
 import { CinderLogo } from "./CinderLogo";
 
@@ -82,6 +83,13 @@ export function Navbar(): ReactElement {
           >
             <Layers size={15} aria-hidden="true" />
             <span>Tokens</span>
+          </Link>
+          <Link
+            to="/release-notes"
+            className={`nav-link ${location.pathname.startsWith("/release-notes") || location.pathname.startsWith("/changelog") ? "nav-link-active" : ""}`}
+          >
+            <Tag size={15} aria-hidden="true" />
+            <span>Releases</span>
           </Link>
         </nav>
 
@@ -175,6 +183,17 @@ export function Navbar(): ReactElement {
                 <div className="mobile-nav-link-text">
                   <span className="mobile-nav-link-title">Design Tokens</span>
                   <span className="mobile-nav-link-sub">Cinder Slate color and spacing system</span>
+                </div>
+                <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
+              </Link>
+
+              <Link to="/release-notes" className="mobile-nav-link">
+                <div className="mobile-nav-icon-box">
+                  <Tag size={18} color="var(--cinder-primary)" aria-hidden="true" />
+                </div>
+                <div className="mobile-nav-link-text">
+                  <span className="mobile-nav-link-title">Release Notes</span>
+                  <span className="mobile-nav-link-sub">Version history starting at v0.2.0</span>
                 </div>
                 <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
               </Link>

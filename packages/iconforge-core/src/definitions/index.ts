@@ -24,6 +24,7 @@ import { SECURITY_INFRA_ICONS } from "./security-infra";
 import { SECURITY_COMPLIANCE_ICONS } from "./security-compliance";
 import { FINANCE_ACCOUNTING_ICONS } from "./finance-accounting";
 import { LOGISTICS_SUPPLY_ICONS } from "./logistics-supply";
+import { EDUCATION_ERP_ICONS } from "./education-erp";
 import { TECH_LANGUAGES_ICONS } from "./tech-languages";
 import { TECH_FRONTEND_ICONS } from "./tech-frontend";
 import { TECH_STYLING_ICONS } from "./tech-styling";
@@ -75,6 +76,7 @@ export const ALL_ICONS: IconDefinition[] = [
   ...SECURITY_COMPLIANCE_ICONS,
   ...FINANCE_ACCOUNTING_ICONS,
   ...LOGISTICS_SUPPLY_ICONS,
+  ...EDUCATION_ERP_ICONS,
   ...TECH_LANGUAGES_ICONS,
   ...TECH_FRONTEND_ICONS,
   ...TECH_STYLING_ICONS,
@@ -143,6 +145,7 @@ export {
   SECURITY_COMPLIANCE_ICONS,
   FINANCE_ACCOUNTING_ICONS,
   LOGISTICS_SUPPLY_ICONS,
+  EDUCATION_ERP_ICONS,
   TECH_LANGUAGES_ICONS,
   TECH_FRONTEND_ICONS,
   TECH_STYLING_ICONS,

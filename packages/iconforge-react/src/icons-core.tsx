@@ -229,3 +229,21 @@ export const MeetingTranscription = createIcon("meeting-transcription", "Meeting
 export const CollaborativeCursor = createIcon("collaborative-cursor", "CollaborativeCursor");
 export const VersionConflict = createIcon("version-conflict", "VersionConflict");
 export const ScreenAnnotation = createIcon("screen-annotation", "ScreenAnnotation");
+
+// 22. Academics & Exams ERP
+export const Academics = createIcon("academics", "Academics");
+export const CampusBuilding = createIcon("campus-building", "CampusBuilding");
+export const CurriculumBook = createIcon("curriculum-book", "CurriculumBook");
+export const ExamPaper = createIcon("exam-paper", "ExamPaper");
+export const ExamSchedule = createIcon("exam-schedule", "ExamSchedule");
+export const Gradebook = createIcon("gradebook", "Gradebook");
+export const Certificate = createIcon("certificate", "Certificate");
+export const AcademicAward = createIcon("academic-award", "AcademicAward");
+export const ClassroomBoard = createIcon("classroom-board", "ClassroomBoard");
+export const StudentId = createIcon("student-id", "StudentId");
+export const AttendanceCheck = createIcon("attendance-check", "AttendanceCheck");
+export const HomeworkAssignment = createIcon("homework-assignment", "HomeworkAssignment");
+export const CourseCompletion = createIcon("course-completion", "CourseCompletion");
+export const LectureHall = createIcon("lecture-hall", "LectureHall");
+export const GradingRubric = createIcon("grading-rubric", "GradingRubric");
+export const Timetable = createIcon("timetable", "Timetable");

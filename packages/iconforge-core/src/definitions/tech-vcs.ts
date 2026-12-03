@@ -11,11 +11,52 @@ const VCS_SPECS: readonly TechIconSpec[] = [
     brandColor: "#f05032",
     filledMode: "bold",
     outline: [
-      { tag: "path", attrs: { d: "m12 3 9 9-9 9-9-9 9-9z" } },
-      { tag: "circle", attrs: { cx: 12, cy: 10, r: 1.4 } },
-      { tag: "circle", attrs: { cx: 12, cy: 15.5, r: 1.4 } },
-      { tag: "circle", attrs: { cx: 15.8, cy: 13, r: 1.4 } },
-      { tag: "path", attrs: { d: "m9.5 7.5 2.5 2.5M12 11.4v2.7M13.2 10.8l1.6 1.2" } },
+      {
+        tag: "path",
+        attrs: {
+          d: "M13.446 2.6l7.955 7.954a2.045 2.045 0 0 1 0 2.892l-7.955 7.955a2.045 2.045 0 0 1 -2.892 0l-7.955 -7.955a2.045 2.045 0 0 1 0 -2.892l7.955 -7.955a2.045 2.045 0 0 1 2.892 0z",
+        },
+      },
+      { tag: "circle", attrs: { cx: 12, cy: 8, r: 1.4 } },
+      { tag: "circle", attrs: { cx: 12, cy: 16, r: 1.4 } },
+      { tag: "circle", attrs: { cx: 16, cy: 12, r: 1.4 } },
+      { tag: "path", attrs: { d: "M8.6 4.6 11 7M12 9.4v5.2M13 9l2 2" } },
+    ],
+    filled: [
+      {
+        tag: "path",
+        attrs: {
+          d: "M13.446 2.6l7.955 7.954a2.045 2.045 0 0 1 0 2.892l-7.955 7.955a2.045 2.045 0 0 1 -2.892 0l-7.955 -7.955a2.045 2.045 0 0 1 0 -2.892l7.955 -7.955a2.045 2.045 0 0 1 2.892 0z",
+          fill: "currentColor",
+          stroke: "none",
+          opacity: 0.18,
+        },
+      },
+      {
+        tag: "path",
+        attrs: {
+          d: "M13.446 2.6l7.955 7.954a2.045 2.045 0 0 1 0 2.892l-7.955 7.955a2.045 2.045 0 0 1 -2.892 0l-7.955 -7.955a2.045 2.045 0 0 1 0 -2.892l7.955 -7.955a2.045 2.045 0 0 1 2.892 0z",
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: 2.4,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+        },
+      },
+      {
+        tag: "path",
+        attrs: {
+          d: "M8.6 4.6 11.2 7.2M12 9.5v5M12.8 8.8l2.4 2.4",
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: 2.5,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+        },
+      },
+      { tag: "circle", attrs: { cx: 12, cy: 8, r: 2, fill: "currentColor" } },
+      { tag: "circle", attrs: { cx: 12, cy: 16, r: 2, fill: "currentColor" } },
+      { tag: "circle", attrs: { cx: 16, cy: 12, r: 2, fill: "currentColor" } },
     ],
   },
   {

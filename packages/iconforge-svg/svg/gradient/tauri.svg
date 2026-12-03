@@ -6,6 +6,6 @@
     </linearGradient>
   </defs>
   <path d="M16 7.5a5.5 5.5 0 0 0-9.5 3.8M8 16.5a5.5 5.5 0 0 0 9.5-3.8" fill="none" stroke="url(#iconforge-grad-tauri)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="14.2" cy="8.2" r="2" fill="url(#iconforge-grad-tauri)" stroke="url(#iconforge-grad-tauri)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fillOpacity="0.22" />
+  <circle cx="14.2" cy="8.2" r="2" fill="url(#iconforge-grad-tauri)" stroke="url(#iconforge-grad-tauri)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0.22" />
   <circle cx="9.8" cy="15.8" r="2" fill="none" stroke="url(#iconforge-grad-tauri)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

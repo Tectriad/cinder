@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Cinder Docs - Release Notes Timeline & Filter Bar Styles
+   ========================================================================== */
+
+.cinder-releases-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cinder-releases-since {
+  font-size: 12px;
+  font-family: var(--cinder-font-mono, "JetBrains Mono", monospace);
+  color: var(--cinder-muted, #a1a1aa);
+}
+
+.cinder-releases-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 28px;
+  border-radius: 12px;
+  border: 1px solid var(--cinder-border, #27272a);
+  background-color: var(--cinder-surface, #121215);
+}
+
+.cinder-releases-filter-group,
+.cinder-releases-version-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cinder-releases-filter-btn,
+.cinder-releases-version-btn {
+  min-height: 32px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--cinder-muted, #a1a1aa);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinder-releases-filter-btn:hover,
+.cinder-releases-version-btn:hover {
+  color: var(--cinder-text, #fafafa);
+  background-color: var(--cinder-surface-hover, #1a1a1f);
+}
+
+.cinder-releases-filter-btn.active {
+  color: #ffffff;
+  background-color: var(--cinder-primary, #3b82f6);
+}
+
+.cinder-releases-version-btn.active {
+  color: var(--cinder-text, #fafafa);
+  background-color: var(--cinder-bg, #09090b);
+  border-color: var(--cinder-border-strong, #3f3f46);
+  font-weight: 600;
+}
+
+.cinder-releases-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.cinder-release-entry {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.cinder-release-aside {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.cinder-release-version-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cinder-release-version-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--cinder-font-mono, "JetBrains Mono", monospace);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cinder-text, #fafafa);
+}
+
+.cinder-release-date-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--cinder-muted, #a1a1aa);
+}
+
+.cinder-release-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid var(--cinder-border, #27272a);
+  background-color: var(--cinder-surface, #121215);
+}
+
+.cinder-release-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cinder-release-card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cinder-text, #fafafa);
+}
+
+.cinder-release-card-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cinder-muted, #a1a1aa);
+}
+
+.cinder-release-highlights {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cinder-border, #27272a);
+  background-color: var(--cinder-bg, #09090b);
+}
+
+.cinder-release-highlights-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cinder-primary, #3b82f6);
+}
+
+.cinder-release-highlights-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cinder-text, #fafafa);
+}
+
+.cinder-release-changes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cinder-release-change-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--cinder-border, #27272a);
+  background-color: var(--cinder-bg, #09090b);
+}
+
+.cinder-release-change-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cinder-release-change-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cinder-release-change-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cinder-text, #fafafa);
+}
+
+.cinder-release-change-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cinder-primary, #3b82f6);
+  text-decoration: none;
+}
+
+.cinder-release-change-link:hover {
+  text-decoration: underline;
+}
+
+.cinder-release-change-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--cinder-muted, #a1a1aa);
+}
+
+.cinder-release-change-packages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--cinder-muted, #a1a1aa);
+}
+
+.cinder-release-pkg-pill {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--cinder-border, #27272a);
+  background-color: var(--cinder-surface, #121215);
+  color: var(--cinder-muted, #a1a1aa);
+}
+
+.cinder-releases-empty {
+  padding: 36px 20px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid var(--cinder-border, #27272a);
+  background-color: var(--cinder-surface, #121215);
+}
+
+.cinder-releases-empty-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cinder-text, #fafafa);
+}
+
+.cinder-releases-empty-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--cinder-muted, #a1a1aa);
+}
+
+.cinder-releases-reset-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--cinder-border, #27272a);
+  background-color: var(--cinder-bg, #09090b);
+  color: var(--cinder-text, #fafafa);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .cinder-release-entry {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .cinder-release-aside {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cinder-release-card {
+    padding: 16px;
+  }
+}
