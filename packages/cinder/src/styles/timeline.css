@@ -1,0 +1,342 @@
+/**
+ * Cinder UI - Timeline Component Stylesheet
+ * Supports Vertical (left, alternate, right) & Horizontal layouts in Dark/Light Slate
+ */
+
+.cinder-timeline-root {
+  --cd-tl-track-w: 28px;
+  --cd-tl-dot-size: 10px;
+  --cd-tl-icon-size: 26px;
+  --cd-tl-gap-y: 22px;
+  --cd-tl-gap-x: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--cinder-font-sans);
+}
+
+.cinder-timeline-root.is-size-sm {
+  --cd-tl-track-w: 24px;
+  --cd-tl-dot-size: 8px;
+  --cd-tl-icon-size: 22px;
+  --cd-tl-gap-y: 14px;
+  --cd-tl-gap-x: 10px;
+}
+
+.cinder-timeline-root.is-size-lg {
+  --cd-tl-track-w: 34px;
+  --cd-tl-dot-size: 12px;
+  --cd-tl-icon-size: 30px;
+  --cd-tl-gap-y: 28px;
+  --cd-tl-gap-x: 16px;
+}
+
+/* Vertical Item Layouts */
+.cinder-timeline-item {
+  display: grid;
+  column-gap: var(--cd-tl-gap-x);
+  align-items: stretch;
+}
+
+.cinder-timeline-root.is-vertical.is-mode-left .cinder-timeline-item {
+  grid-template-columns: var(--cd-tl-track-w) minmax(0, 1fr);
+}
+
+.cinder-timeline-root.is-vertical.is-mode-right .cinder-timeline-item {
+  grid-template-columns: minmax(0, 1fr) var(--cd-tl-track-w);
+}
+
+.cinder-timeline-root.is-vertical.is-mode-alternate .cinder-timeline-item {
+  grid-template-columns: minmax(0, 1fr) var(--cd-tl-track-w) minmax(0, 1fr);
+}
+
+/* Track & Connector Tail */
+.cinder-timeline-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.cinder-timeline-marker {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-top: 4px;
+  box-sizing: border-box;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease;
+}
+
+.cinder-timeline-marker.is-dot {
+  width: var(--cd-tl-dot-size);
+  height: var(--cd-tl-dot-size);
+  margin-top: 6px;
+}
+
+.cinder-timeline-marker.is-icon {
+  width: var(--cd-tl-icon-size);
+  height: var(--cd-tl-icon-size);
+}
+
+/* Semantic Color Tokens */
+.cinder-timeline-marker.is-color-primary { --cd-tl-c: var(--cinder-primary); --cd-tl-bg: rgba(59, 130, 246, 0.14); }
+.cinder-timeline-marker.is-color-accent { --cd-tl-c: var(--cinder-accent); --cd-tl-bg: rgba(96, 165, 250, 0.14); }
+.cinder-timeline-marker.is-color-success { --cd-tl-c: var(--cinder-success); --cd-tl-bg: var(--cinder-success-bg); }
+.cinder-timeline-marker.is-color-warning { --cd-tl-c: var(--cinder-warning); --cd-tl-bg: var(--cinder-warning-bg); }
+.cinder-timeline-marker.is-color-danger { --cd-tl-c: var(--cinder-danger); --cd-tl-bg: var(--cinder-danger-bg); }
+.cinder-timeline-marker.is-color-muted { --cd-tl-c: var(--cinder-muted); --cd-tl-bg: var(--cinder-surface-hover); }
+.cinder-timeline-marker.is-color-custom {
+  --cd-tl-c: var(--cd-tl-custom-color);
+  --cd-tl-bg: color-mix(in srgb, var(--cd-tl-custom-color) 15%, transparent);
+}
+
+.cinder-timeline-marker.is-variant-solid {
+  background-color: var(--cd-tl-c);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px var(--cinder-bg);
+}
+
+.cinder-timeline-marker.is-variant-outline {
+  background-color: var(--cinder-bg);
+  border: 2px solid var(--cd-tl-c);
+  color: var(--cd-tl-c);
+}
+
+.cinder-timeline-marker.is-variant-soft {
+  background-color: var(--cd-tl-bg);
+  border: 1.5px solid var(--cd-tl-c);
+  color: var(--cd-tl-c);
+}
+
+.cinder-timeline-marker.is-loading {
+  box-shadow: 0 0 0 4px var(--cd-tl-bg);
+}
+
+@keyframes cinderTimelineSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cinder-timeline-spin {
+  animation: cinderTimelineSpin 0.9s linear infinite;
+}
+
+.cinder-timeline-tail {
+  flex: 1;
+  width: 0;
+  min-height: 16px;
+  margin-top: 6px;
+  margin-bottom: 2px;
+  border-left: 2px solid var(--cinder-border);
+}
+
+.cinder-timeline-tail.is-line-dashed {
+  border-left-style: dashed;
+}
+
+.cinder-timeline-tail.is-line-dotted {
+  border-left-style: dotted;
+}
+
+/* Content Area */
+.cinder-timeline-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: var(--cd-tl-gap-y);
+}
+
+.cinder-timeline-item.is-last .cinder-timeline-content {
+  padding-bottom: 0;
+}
+
+.cinder-timeline-root.is-card-surface .cinder-timeline-content {
+  padding: 12px 14px;
+  margin-bottom: calc(var(--cd-tl-gap-y) * 0.65);
+  border-radius: 10px;
+  border: 1px solid var(--cinder-border);
+  background-color: var(--cinder-surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.cinder-timeline-root.is-card-surface .cinder-timeline-item.is-last .cinder-timeline-content {
+  margin-bottom: 0;
+}
+
+.cinder-timeline-content.is-clickable {
+  cursor: pointer;
+}
+
+.cinder-timeline-root.is-card-surface .cinder-timeline-content.is-clickable:hover {
+  border-color: var(--cinder-primary);
+  background-color: var(--cinder-surface-hover);
+}
+
+.cinder-timeline-content.is-clickable:focus-visible {
+  outline: 2px solid var(--cinder-primary);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.cinder-timeline-content.is-align-right {
+  text-align: right;
+}
+
+.cinder-timeline-content.is-align-right .cinder-timeline-row1,
+.cinder-timeline-content.is-align-right .cinder-timeline-meta {
+  justify-content: flex-end;
+}
+
+.cinder-timeline-row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cinder-timeline-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--cinder-text);
+}
+
+.cinder-timeline-root.is-size-sm .cinder-timeline-title {
+  font-size: 13px;
+}
+
+.cinder-timeline-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cinder-timeline-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--cinder-muted);
+}
+
+.cinder-timeline-timestamp {
+  font-family: var(--cinder-font-mono);
+}
+
+.cinder-timeline-label-inline {
+  font-weight: 600;
+  color: var(--cinder-text);
+  opacity: 0.85;
+}
+
+.cinder-timeline-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cinder-muted);
+}
+
+.cinder-timeline-extra {
+  margin-top: 4px;
+}
+
+/* Opposite Column for Alternate Mode */
+.cinder-timeline-opposite {
+  padding-top: 3px;
+  font-size: 12px;
+  font-family: var(--cinder-font-mono);
+  color: var(--cinder-muted);
+}
+
+.cinder-timeline-opposite.is-side-left {
+  text-align: right;
+}
+
+.cinder-timeline-opposite.is-side-right {
+  text-align: left;
+}
+
+/* Horizontal Orientation */
+.cinder-timeline-root.is-horizontal {
+  flex-direction: row;
+  align-items: stretch;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.cinder-timeline-root.is-horizontal .cinder-timeline-item {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 185px;
+  gap: 10px;
+}
+
+.cinder-timeline-root.is-horizontal .cinder-timeline-track {
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+}
+
+.cinder-timeline-root.is-horizontal .cinder-timeline-marker {
+  margin-top: 0;
+}
+
+.cinder-timeline-root.is-horizontal .cinder-timeline-tail {
+  width: auto;
+  height: 0;
+  min-height: 0;
+  min-width: 16px;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: 8px;
+  margin-right: 8px;
+  border-left: none;
+  border-top: 2px solid var(--cinder-border);
+}
+
+.cinder-timeline-root.is-horizontal .cinder-timeline-tail.is-line-dashed {
+  border-top-style: dashed;
+}
+
+.cinder-timeline-root.is-horizontal .cinder-timeline-tail.is-line-dotted {
+  border-top-style: dotted;
+}
+
+.cinder-timeline-root.is-horizontal .cinder-timeline-content {
+  padding-bottom: 0;
+  padding-right: 16px;
+}
+
+/* Mobile Responsive Adaptation: Collapse Alternate Mode cleanly to Left Rail */
+@media (max-width: 640px) {
+  .cinder-timeline-root.is-vertical.is-mode-alternate .cinder-timeline-item {
+    grid-template-columns: var(--cd-tl-track-w) minmax(0, 1fr);
+  }
+
+  .cinder-timeline-root.is-vertical.is-mode-alternate .cinder-timeline-opposite {
+    display: none;
+  }
+
+  .cinder-timeline-root.is-vertical.is-mode-alternate .cinder-timeline-track {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .cinder-timeline-root.is-vertical.is-mode-alternate .cinder-timeline-content {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+  }
+
+  .cinder-timeline-root.is-vertical.is-mode-alternate .cinder-timeline-content .cinder-timeline-row1,
+  .cinder-timeline-root.is-vertical.is-mode-alternate .cinder-timeline-content .cinder-timeline-meta {
+    justify-content: flex-start;
+  }
+}

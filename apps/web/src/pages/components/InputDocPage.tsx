@@ -1,7 +1,7 @@
-import { Input, Button } from "@cinder-ui/core";
+import { Input, Button, CDMailIcon } from "@cinder-ui/core";
+import { Search } from "@tec-triad/iconforge-react";
 import { DemoCard } from "../../components/DemoCard";
 import { ApiTable } from "../../components/ApiTable";
-import { Search, Mail } from "lucide-react";
 
 export function InputDocPage() {
   const inputProps = [
@@ -70,8 +70,8 @@ export default () => (
           <DemoCard
             title="Prefix & Suffix"
             description="Icons or buttons placed inside the input container."
-            code={`import { Input, Button } from '@cinder-ui/core';
-import { Search, Mail } from 'lucide-react';
+            code={`import { Input, Button, CDMailIcon } from '@cinder-ui/core';
+import { Search } from '@tec-triad/iconforge-react';
 
 export default () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%', maxWidth: '360px' }}>
@@ -81,7 +81,7 @@ export default () => (
     />
     <Input
       placeholder="Enter email..."
-      leftElement={<Mail size={14} />}
+      leftElement={<CDMailIcon size={14} />}
       rightElement={<Button size="sm" style={{ height: '26px' }}>Verify</Button>}
     />
   </div>
@@ -94,7 +94,7 @@ export default () => (
               />
               <Input
                 placeholder="Enter email..."
-                leftElement={<Mail size={14} />}
+                leftElement={<CDMailIcon size={14} />}
                 rightElement={<Button size="sm" style={{ height: "26px", padding: "0 8px" }}>Verify</Button>}
               />
             </div>

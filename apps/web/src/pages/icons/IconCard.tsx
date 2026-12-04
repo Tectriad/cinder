@@ -15,7 +15,6 @@ interface IconCardProps {
   strokeWidth: number;
   primaryColor: string;
   secondaryColor: string;
-  viewMode: "grid" | "list";
   isBatchSelected: boolean;
   isFavorite: boolean;
   onSelect: (icon: IconDefinition) => void;
@@ -30,7 +29,6 @@ export function IconCard({
   strokeWidth,
   primaryColor,
   secondaryColor,
-  viewMode,
   isBatchSelected,
   isFavorite,
   onSelect,
@@ -82,7 +80,7 @@ export function IconCard({
 
   return (
     <div
-      className={`icon-card-root ${viewMode === "list" ? "list-mode" : ""} ${isBatchSelected ? "batch-selected" : ""}`}
+      className={`icon-card-root ${isBatchSelected ? "batch-selected" : ""}`}
       onClick={(): void => onSelect(icon)}
       role="button"
       tabIndex={0}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-windows" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M4 6.5 10.8 5.5v5.8H4V6.5z" fill="url(#iconforge-grad-windows)" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="m12.2 5.3 7.8-1v7h-7.8V5.3z" fill="url(#iconforge-grad-windows)" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M4 12.7h6.8v5.8L4 17.5v-4.8z" fill="url(#iconforge-grad-windows)" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M12.2 12.7H20v7l-7.8-1v-6z" fill="url(#iconforge-grad-windows)" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

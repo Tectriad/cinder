@@ -5,7 +5,10 @@ import {
   CDIcons,
   Heading,
   CDText,
+  Badge,
 } from "@cinder-ui/core";
+import { ALL_ICONS } from "@tec-triad/iconforge-core";
+import { IconForge } from "@tec-triad/iconforge-react";
 import type { CatalogCategory } from "./catalogTypes";
 
 export const PART1_CATEGORIES: CatalogCategory[] = [
@@ -59,13 +62,27 @@ export const PART1_CATEGORIES: CatalogCategory[] = [
       {
         name: "CDIcon",
         subtitle: "Vector iconography",
-        desc: "Geometric stroke icons built with Hugeicons precision and customizable sizes.",
+        desc: "Geometric stroke icons with customizable sizes and stroke weights.",
         path: "/components/icon",
         preview: (
           <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
             <CDIcons.Sparkles size="md" color="var(--cinder-primary)" />
             <CDIcons.Flame size="md" color="var(--cinder-primary)" />
             <CDIcons.Shield size="md" color="var(--cinder-muted)" />
+          </div>
+        ),
+      },
+      {
+        name: "CDIconForge",
+        subtitle: `${ALL_ICONS.length} Icons · 6 Styles`,
+        desc: `Companion vector suite (${ALL_ICONS.length * 6} SVGs) covering SaaS, API, security, AI, analytics, finance, and logistics.`,
+        path: "/icons",
+        badge: "Studio",
+        preview: (
+          <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+            <IconForge name="approval-chain" variant="outline" size={20} color="var(--cinder-primary)" />
+            <IconForge name="webhook-delivery" variant="duotone" size={20} color="var(--cinder-primary)" />
+            <IconForge name="agent-orchestration" variant="filled" size={20} color="var(--cinder-muted)" />
           </div>
         ),
       },
@@ -222,6 +239,33 @@ export const PART1_CATEGORIES: CatalogCategory[] = [
           }}>
             <span>Option</span>
             <CDIcons.ChevronDown size={12} color="var(--cinder-muted)" />
+          </div>
+        ),
+      },
+      {
+        name: "CDPromptInput",
+        subtitle: "AI chat prompt",
+        desc: "AI prompt composer with attachments, model picker, MCP servers, and token usage.",
+        path: "/components/prompt-input",
+        badge: "New",
+        preview: (
+          <div style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "6px",
+            padding: "8px",
+            border: "1px solid var(--cinder-border)",
+            borderRadius: "8px",
+            background: "var(--cinder-surface)",
+            width: "145px",
+            fontSize: "10px",
+            color: "var(--cinder-muted)",
+          }}>
+            <span>Ask AI or attach...</span>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <Badge size="sm" variant="accent">MCP 2/4</Badge>
+              <span style={{ color: "var(--cinder-primary)", fontWeight: 600 }}>Send</span>
+            </div>
           </div>
         ),
       },

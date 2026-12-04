@@ -9,244 +9,45 @@ export const DEV_REVIEW_ICONS: IconDefinition[] = [
     aliases: ["pr", "pull-request"],
     variants: {
       outline: [
-        {
-          tag: "circle",
-          attrs: {
-            cx: 18,
-            cy: 18,
-            r: 3,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "circle",
-          attrs: {
-            cx: 6,
-            cy: 6,
-            r: 3,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M13 6h3a2 2 0 0 1 2 2v7",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-            strokeLinejoin: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 6,
-            y1: 9,
-            x2: 6,
-            y2: 21,
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
+        { tag: "circle", attrs: { cx: 18, cy: 18, r: 3, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "circle", attrs: { cx: 6, cy: 6, r: 3, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M13 6h3a2 2 0 0 1 2 2v7", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "line", attrs: { x1: 6, x2: 6, y1: 9, y2: 21, stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       filled: [
-        {
-          tag: "circle",
-          attrs: { cx: 18, cy: 18, r: 3, fill: "currentColor" },
-        },
-        { tag: "circle", attrs: { cx: 6, cy: 6, r: 3, fill: "currentColor" } },
-        {
-          tag: "path",
-          attrs: {
-            d: "M13 6h3a2 2 0 0 1 2 2v7",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2.5,
-            strokeLinecap: "round",
-            strokeLinejoin: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 6,
-            y1: 9,
-            x2: 6,
-            y2: 21,
-            stroke: "currentColor",
-            strokeWidth: 2.5,
-            strokeLinecap: "round",
-          },
-        },
+        { tag: "path", attrs: { d: "M13 6h3a2 2 0 0 1 2 2v7", fill: "none", stroke: "currentColor", strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "line", attrs: { x1: 6, x2: 6, y1: 9, y2: 21, stroke: "currentColor", strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "circle", attrs: { cx: 6, cy: 6, r: 3.5, fill: "currentColor" } },
+        { tag: "circle", attrs: { cx: 18, cy: 18, r: 3.5, fill: "currentColor" } },
       ],
       duotone: [
-        {
-          tag: "circle",
-          attrs: { cx: 18, cy: 18, r: 4, fill: "currentColor", opacity: 0.25 },
-        },
-        {
-          tag: "circle",
-          attrs: { cx: 6, cy: 6, r: 4, fill: "currentColor", opacity: 0.25 },
-        },
-        {
-          tag: "circle",
-          attrs: {
-            cx: 18,
-            cy: 18,
-            r: 3,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "circle",
-          attrs: {
-            cx: 6,
-            cy: 6,
-            r: 3,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M13 6h3a2 2 0 0 1 2 2v7",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 6,
-            y1: 9,
-            x2: 6,
-            y2: 21,
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
+        { tag: "circle", attrs: { cx: 18, cy: 18, r: 3, fill: "currentColor", opacity: 0.2 } },
+        { tag: "circle", attrs: { cx: 6, cy: 6, r: 3, fill: "currentColor", opacity: 0.2 } },
+        { tag: "circle", attrs: { cx: 18, cy: 18, r: 3, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "circle", attrs: { cx: 6, cy: 6, r: 3, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M13 6h3a2 2 0 0 1 2 2v7", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "line", attrs: { x1: 6, x2: 6, y1: 9, y2: 21, stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       multicolor: [
-        { tag: "circle", attrs: { cx: 18, cy: 18, r: 3.5, fill: "#10b981" } },
-        { tag: "circle", attrs: { cx: 6, cy: 6, r: 3.5, fill: "#3b82f6" } },
-        {
-          tag: "path",
-          attrs: {
-            d: "M13 6h3a2 2 0 0 1 2 2v7",
-            fill: "none",
-            stroke: "#10b981",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 6,
-            y1: 9,
-            x2: 6,
-            y2: 21,
-            stroke: "#64748b",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
+        { tag: "line", attrs: { x1: 6, x2: 6, y1: 9, y2: 21, stroke: "#10b981", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "circle", attrs: { cx: 6, cy: 6, r: 3, fill: "none", stroke: "#10b981", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M13 6h3a2 2 0 0 1 2 2v7", fill: "none", stroke: "#8b5cf6", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "circle", attrs: { cx: 18, cy: 18, r: 3, fill: "none", stroke: "#8b5cf6", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       gradient: [
-        {
-          tag: "circle",
-          attrs: { cx: 18, cy: 18, r: 3.5, fill: "url(#icon-grad)" },
-        },
-        {
-          tag: "circle",
-          attrs: { cx: 6, cy: 6, r: 3.5, fill: "url(#icon-grad)" },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M13 6h3a2 2 0 0 1 2 2v7",
-            fill: "none",
-            stroke: "url(#icon-grad)",
-            strokeWidth: 2.5,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 6,
-            y1: 9,
-            x2: 6,
-            y2: 21,
-            stroke: "url(#icon-grad)",
-            strokeWidth: 2.5,
-            strokeLinecap: "round",
-          },
-        },
+        { tag: "path", attrs: { d: "M13 6h3a2 2 0 0 1 2 2v7", fill: "none", stroke: "url(#icon-grad)", strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "line", attrs: { x1: 6, x2: 6, y1: 9, y2: 21, stroke: "url(#icon-grad)", strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "circle", attrs: { cx: 6, cy: 6, r: 3.5, fill: "url(#icon-grad)" } },
+        { tag: "circle", attrs: { cx: 18, cy: 18, r: 3.5, fill: "url(#icon-grad)" } },
       ],
       rounded: [
-        {
-          tag: "circle",
-          attrs: {
-            cx: 18,
-            cy: 18,
-            r: 3,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "circle",
-          attrs: {
-            cx: 6,
-            cy: 6,
-            r: 3,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M13 6h3a2 2 0 0 1 2 2v7",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2.2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "line",
-          attrs: {
-            x1: 6,
-            y1: 9,
-            x2: 6,
-            y2: 20.5,
-            stroke: "currentColor",
-            strokeWidth: 2.2,
-            strokeLinecap: "round",
-          },
-        },
+        { tag: "circle", attrs: { cx: 18, cy: 18, r: 3, fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "circle", attrs: { cx: 6, cy: 6, r: 3, fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M13 6h3a2 2 0 0 1 2 2v7", fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "line", attrs: { x1: 6, x2: 6, y1: 9, y2: 21, stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
     },
   },
-
-  // 28. API,
   {
     name: "bug",
     label: "Bug",
@@ -255,176 +56,30 @@ export const DEV_REVIEW_ICONS: IconDefinition[] = [
     aliases: ["defect", "debug", "issue"],
     variants: {
       outline: [
-        {
-          tag: "rect",
-          attrs: {
-            x: 8,
-            y: 8,
-            width: 8,
-            height: 11,
-            rx: 4,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M6 13H2M22 13h-4M6 9L3 6M21 6l-3 3M6 17l-3 3M21 20l-3-3",
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M9 6a3 3 0 0 1 6 0v2H9V6z",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
+        { tag: "path", attrs: { d: "m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3 3 0 1 1 6 0v1", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6M12 20v-9", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       filled: [
-        {
-          tag: "path",
-          attrs: {
-            d: "M12 2a4 4 0 0 0-4 4v2H7a1 1 0 0 0 0 2h1v1H7a1 1 0 0 0 0 2h1v1H7a1 1 0 0 0 0 2h1v1a4 4 0 0 0 8 0v-1h1a1 1 0 0 0 0-2h-1v-1h1a1 1 0 0 0 0-2h-1V10h1a1 1 0 0 0 0-2h-1V6a4 4 0 0 0-4-4z",
-            fill: "currentColor",
-          },
-        },
+        { tag: "path", attrs: { d: "m8 2 1.88 1.88M14.12 3.88 16 2M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M9 7.13v-1a3 3 0 1 1 6 0v1", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M10 7h4a4 4 0 0 1 3.46 2H6.54A4 4 0 0 1 10 7zm-4 4v3c0 3.2 2.4 5.7 5.25 5.98V11H6zm6.75 0v8.98C15.6 19.7 18 17.2 18 14v-3h-5.25z", fill: "currentColor" } },
       ],
       duotone: [
-        {
-          tag: "rect",
-          attrs: {
-            x: 8,
-            y: 8,
-            width: 8,
-            height: 11,
-            rx: 4,
-            fill: "currentColor",
-            opacity: 0.25,
-          },
-        },
-        {
-          tag: "rect",
-          attrs: {
-            x: 8,
-            y: 8,
-            width: 8,
-            height: 11,
-            rx: 4,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M6 13H2M22 13h-4M6 9L3 6M21 6l-3 3M6 17l-3 3M21 20l-3-3",
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M9 6a3 3 0 0 1 6 0v2H9V6z",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
+        { tag: "path", attrs: { d: "M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6", fill: "currentColor", opacity: 0.2 } },
+        { tag: "path", attrs: { d: "m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3 3 0 1 1 6 0v1M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       multicolor: [
-        {
-          tag: "rect",
-          attrs: { x: 8, y: 8, width: 8, height: 11, rx: 4, fill: "#ef4444" },
-        },
-        {
-          tag: "path",
-          attrs: { d: "M9 6a3 3 0 0 1 6 0v2H9V6z", fill: "#1e293b" },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M6 13H2M22 13h-4M6 9L3 6M21 6l-3 3M6 17l-3 3M21 20l-3-3",
-            stroke: "#64748b",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
+        { tag: "path", attrs: { d: "m8 2 1.88 1.88M14.12 3.88 16 2M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4", fill: "none", stroke: "#64748b", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M9 7.13v-1a3 3 0 1 1 6 0v1M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6M12 20v-9", fill: "none", stroke: "#ef4444", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
       gradient: [
-        {
-          tag: "rect",
-          attrs: {
-            x: 8,
-            y: 8,
-            width: 8,
-            height: 11,
-            rx: 4,
-            fill: "url(#icon-grad)",
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M6 13H2M22 13h-4M6 9L3 6M21 6l-3 3M6 17l-3 3M21 20l-3-3",
-            stroke: "url(#icon-grad)",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M9 6a3 3 0 0 1 6 0v2H9V6z",
-            fill: "none",
-            stroke: "url(#icon-grad)",
-            strokeWidth: 2,
-          },
-        },
+        { tag: "path", attrs: { d: "m8 2 1.88 1.88M14.12 3.88 16 2M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4M9 7.13v-1a3 3 0 1 1 6 0v1", fill: "none", stroke: "url(#icon-grad)", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } },
+        { tag: "path", attrs: { d: "M10 7h4a4 4 0 0 1 3.46 2H6.54A4 4 0 0 1 10 7zm-4 4v3c0 3.2 2.4 5.7 5.25 5.98V11H6zm6.75 0v8.98C15.6 19.7 18 17.2 18 14v-3h-5.25z", fill: "url(#icon-grad)" } },
       ],
       rounded: [
-        {
-          tag: "rect",
-          attrs: {
-            x: 8,
-            y: 8,
-            width: 8,
-            height: 11,
-            rx: 4,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M6 13H3M21 13h-3M6.5 9.5L4 7M20 7l-2.5 2.5M6.5 16.5L4 19M20 19l-2.5-2.5",
-            stroke: "currentColor",
-            strokeWidth: 2,
-            strokeLinecap: "round",
-          },
-        },
-        {
-          tag: "path",
-          attrs: {
-            d: "M9 6a3 3 0 0 1 6 0v2H9V6z",
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 2,
-          },
-        },
+        { tag: "path", attrs: { d: "m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3 3 0 1 1 6 0v1M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4", fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round" } },
       ],
     },
   },
 ];
-

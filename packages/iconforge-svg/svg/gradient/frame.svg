@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <line x1="22" y1="6" x2="2" y2="6" stroke="url(#iconforge-grad-frame)" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="22" y1="18" x2="2" y2="18" stroke="url(#iconforge-grad-frame)" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="6" y1="2" x2="6" y2="22" stroke="url(#iconforge-grad-frame)" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="18" y1="2" x2="18" y2="22" stroke="url(#iconforge-grad-frame)" stroke-width="2.2" stroke-linecap="round" />
+</svg>

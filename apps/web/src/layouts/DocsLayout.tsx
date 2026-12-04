@@ -1,203 +1,150 @@
-import { useState, type ReactElement } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
-import { Badge, IconButton, CDIcons, useCinderTheme } from "@cinder-ui/core";
+import { useState, useEffect, useRef, type ChangeEvent, type ReactElement } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import {
+  Badge,
+  IconButton,
+  CDIcons,
+  useCinderTheme,
+} from "@cinder-ui/core";
+import { ALL_ICONS } from "@tec-triad/iconforge-core";
+import {
+  AISparkle,
+  ArrowRight,
+  Home,
+  Menu,
+  Tag,
+  XClose,
+} from "@tec-triad/iconforge-react";
 import { CinderLogo } from "../components/CinderLogo";
+import {
+  COMPONENT_CATEGORIES,
+  type ComponentCategory,
+  type ComponentNavItem,
+} from "./docsSidebarData";
 
-interface ComponentNavItem {
-  name: string;
-  subtitle: string;
-  path: string;
-  badge?: string;
-}
-
-interface ComponentCategory {
-  title: string;
-  items: ComponentNavItem[];
-}
-
-const COMPONENT_CATEGORIES: ComponentCategory[] = [
-  {
-    title: "Start",
-    items: [
-      { name: "Getting Started", subtitle: "Install & Setup", path: "/components/getting-started", badge: "Start" },
-      { name: "Component Overview", subtitle: "Catalog & Matrix", path: "/components/overview" },
-      { name: "Design Tokens", subtitle: "Cinder Slate Tokens", path: "/tokens" },
-    ],
-  },
-  {
-    title: "General",
-    items: [
-      { name: "CDButton", subtitle: "Action trigger", path: "/components/button" },
-      { name: "CDFloatButton", subtitle: "Floating actions", path: "/components/float-button" },
-      { name: "CDIcon", subtitle: "Vector iconography", path: "/components/icon" },
-      { name: "CDIconForge", subtitle: "1,000+ Icons in 6 Styles", path: "/icons", badge: "Studio" },
-      { name: "CDIconButton", subtitle: "Icon trigger", path: "/components/icon-button" },
-      { name: "CDTypography", subtitle: "Text & headings", path: "/components/typography" },
-    ],
-  },
-  {
-    title: "Layout",
-    items: [
-      { name: "CDBox", subtitle: "Polymorphic wrapper", path: "/components/box" },
-      { name: "CDContainer", subtitle: "Centered max-width", path: "/components/container" },
-      { name: "CDGrid", subtitle: "2D CSS grid", path: "/components/grid" },
-      { name: "CDStack", subtitle: "Flexbox stack", path: "/components/stack" },
-      { name: "CDDivider", subtitle: "Line separator", path: "/components/divider" },
-      { name: "CDSpacer", subtitle: "Spatial distribution", path: "/components/spacer" },
-    ],
-  },
-  {
-    title: "Navigation",
-    items: [
-      { name: "CDNavbar", subtitle: "Header bar", path: "/components/navbar" },
-      { name: "CDSidebar", subtitle: "Side navigation", path: "/components/sidebar" },
-      { name: "CDTabs", subtitle: "Tabbed switching", path: "/components/tabs" },
-      { name: "CDBreadcrumb", subtitle: "Path hierarchy", path: "/components/breadcrumb" },
-      { name: "CDPagination", subtitle: "Page switcher", path: "/components/pagination" },
-      { name: "CDStepper", subtitle: "Step wizard", path: "/components/stepper" },
-      { name: "CDLink", subtitle: "Hyperlink", path: "/components/link" },
-      { name: "CDDropdown", subtitle: "Action menu", path: "/components/dropdown" },
-      { name: "CDButtonDropdown", subtitle: "Split button", path: "/components/button-dropdown" },
-    ],
-  },
-  {
-    title: "Data Entry",
-    items: [
-      { name: "CDEditor", subtitle: "Rich text & mentions", path: "/components/editor", badge: "New" },
-      { name: "CDJSONEditor", subtitle: "JSON tree & code", path: "/components/json-editor", badge: "Pro" },
-      { name: "CDCodeEditor", subtitle: "Syntax highlighting", path: "/components/code-editor", badge: "Pro" },
-      { name: "CDColorPickerPro", subtitle: "Gradients & palettes", path: "/components/color-picker-pro", badge: "Pro" },
-      { name: "CDTimeRangePicker", subtitle: "Multi-interval shifts", path: "/components/time-range-picker", badge: "Pro" },
-      { name: "CDPhoneInput", subtitle: "Country code & masks", path: "/components/phone-input", badge: "Pro" },
-      { name: "CDAddressAutocomplete", subtitle: "Location search", path: "/components/address-autocomplete", badge: "Pro" },
-      { name: "CDMultiSelectPro", subtitle: "Search & async groups", path: "/components/multi-select-pro", badge: "Pro" },
-      { name: "CDOTPInput", subtitle: "Verification code", path: "/components/otp-input", badge: "Pro" },
-      { name: "CDFormBuilder", subtitle: "Dynamic schema form", path: "/components/form-builder" },
-      { name: "CDInput", subtitle: "Form control", path: "/components/input" },
-      { name: "CDSelect", subtitle: "Options select", path: "/components/select" },
-      { name: "CDRadio", subtitle: "Single option selector", path: "/components/radio" },
-      { name: "CDCheckbox", subtitle: "Multi-choice selector", path: "/components/checkbox" },
-      { name: "CDSwitch", subtitle: "Binary toggle", path: "/components/switch" },
-      { name: "CDSlider", subtitle: "Value & range slider", path: "/components/slider" },
-      { name: "CDTextArea", subtitle: "Multi-line editor", path: "/components/textarea" },
-      { name: "CDDatePicker", subtitle: "Date & range selector", path: "/components/date-picker" },
-      { name: "CDTimePicker", subtitle: "Time selector", path: "/components/time-picker" },
-      { name: "CDFilePicker", subtitle: "File upload & preview", path: "/components/file-picker" },
-    ],
-  },
-  {
-    title: "Data Display",
-    items: [
-      { name: "CDCharts", subtitle: "Chart.js visualizations", path: "/components/chart", badge: "New" },
-      { name: "CDTable", subtitle: "Data grid table", path: "/components/table" },
-      { name: "CDCalendar", subtitle: "Event calendar", path: "/components/calendar" },
-      { name: "CDOutlookCalendar", subtitle: "Outlook scheduler", path: "/components/outlook-calendar" },
-      { name: "CDCard", subtitle: "Content container", path: "/components/card" },
-      { name: "CDList", subtitle: "Item sequence", path: "/components/list" },
-      { name: "CDAccordion", subtitle: "Collapsible panels", path: "/components/accordion" },
-      { name: "CDAvatar", subtitle: "User identity", path: "/components/avatar" },
-      { name: "CDTag", subtitle: "Filter chip", path: "/components/tag" },
-      { name: "CDBadge", subtitle: "Status pill", path: "/components/badge" },
-      { name: "CDGlassPanel", subtitle: "Frosted container", path: "/components/glass-panel" },
-    ],
-  },
-  {
-    title: "Feedback",
-    items: [
-      { name: "CDAlert", subtitle: "Notice banner", path: "/components/alert" },
-      { name: "CDToast", subtitle: "Floating snackbar", path: "/components/toast" },
-      { name: "CDProgressBar", subtitle: "Progress tracker", path: "/components/progress" },
-      { name: "CDSpinner", subtitle: "Loading indicator", path: "/components/spinner" },
-      { name: "CDSkeleton", subtitle: "Content placeholder", path: "/components/skeleton" },
-    ],
-  },
-  {
-    title: "Overlay",
-    items: [
-      { name: "CDModal", subtitle: "Dialog overlay", path: "/components/modal" },
-      { name: "CDDrawer", subtitle: "Sliding sheet", path: "/components/drawer" },
-      { name: "CDTooltip", subtitle: "Contextual balloon", path: "/components/tooltip" },
-      { name: "CDPopover", subtitle: "Floating card", path: "/components/popover" },
-      { name: "CDDropdownMenu", subtitle: "Portal menu", path: "/components/dropdown-menu" },
-    ],
-  },
-  {
-    title: "Utility",
-    items: [
-      { name: "CDCopyButton", subtitle: "Clipboard copy", path: "/components/copy-button" },
-      { name: "CDSnippet", subtitle: "Code block", path: "/components/snippet" },
-    ],
-  },
-];
+const MOBILE_MEDIA_QUERY = "(max-width: 960px)";
 
 export function DocsLayout(): ReactElement {
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [activeLibrary, setActiveLibrary] = useState<string>("@cinder-ui/core");
   const [showLibDropdown, setShowLibDropdown] = useState<boolean>(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+
+  const libSwitcherRef = useRef<HTMLDivElement | null>(null);
+  const location = useLocation();
   const { resolvedMode, setMode } = useCinderTheme();
 
-  // Filter categories by search term
+  // Close transient drawers and popovers on route change
+  useEffect((): void => {
+    setIsMobileMenuOpen(false);
+    setIsMobileSidebarOpen(false);
+    setShowLibDropdown(false);
+  }, [location.pathname]);
+
+  // Dismiss menus on Escape or outside click
+  useEffect((): (() => void) => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        setIsMobileSidebarOpen(false);
+        setShowLibDropdown(false);
+      }
+    };
+
+    const handlePointerDown = (event: MouseEvent): void => {
+      if (
+        showLibDropdown &&
+        libSwitcherRef.current &&
+        !libSwitcherRef.current.contains(event.target as Node)
+      ) {
+        setShowLibDropdown(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("mousedown", handlePointerDown);
+    return (): void => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("mousedown", handlePointerDown);
+    };
+  }, [showLibDropdown]);
+
+  const handleToggleSidebar = (): void => {
+    const isMobileViewport: boolean = window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+    if (isMobileViewport) {
+      setIsMobileMenuOpen(false);
+      setIsMobileSidebarOpen((prev: boolean): boolean => !prev);
+      return;
+    }
+    setIsSidebarCollapsed((prev: boolean): boolean => !prev);
+  };
+
+  const handleToggleMobileMenu = (): void => {
+    setIsMobileSidebarOpen(false);
+    setShowLibDropdown(false);
+    setIsMobileMenuOpen((prev: boolean): boolean => !prev);
+  };
+
   const filteredCategories: ComponentCategory[] = COMPONENT_CATEGORIES.map(
-    (cat: ComponentCategory) => ({
+    (cat: ComponentCategory): ComponentCategory => ({
       ...cat,
       items: cat.items.filter(
-        (item: ComponentNavItem) =>
+        (item: ComponentNavItem): boolean =>
           item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
           item.subtitle.toLowerCase().includes(searchTerm.toLowerCase()),
       ),
     }),
-  ).filter((cat: ComponentCategory) => cat.items.length > 0);
+  ).filter((cat: ComponentCategory): boolean => cat.items.length > 0);
 
   return (
     <div className="cinder-docs-layout">
       {/* Top Navigation Bar */}
       <header className="cinder-top-nav">
         <div className="cinder-top-nav-left">
-          {/* Brand */}
-          <Link to="/" className="cinder-brand">
+          <Link to="/" className="cinder-brand" aria-label="Cinder UI Home">
             <div className="cinder-brand-icon">
               <CinderLogo size={32} />
             </div>
             <span className="cinder-brand-title">CINDER UI</span>
           </Link>
 
-          {/* Sidebar Collapse Toggle Button in Header */}
           <button
             type="button"
             className="cinder-docs-sidebar-toggle-btn"
-            onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-            aria-label={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            title={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            onClick={handleToggleSidebar}
+            aria-label="Toggle component navigation sidebar"
+            title="Toggle component navigation sidebar"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
               <line x1="9" y1="3" x2="9" y2="21" />
             </svg>
           </button>
 
           {/* Multiple Component Library Switcher */}
-          <div className="cinder-lib-switcher">
+          <div className="cinder-lib-switcher" ref={libSwitcherRef}>
             <button
               className="cinder-lib-btn"
-              onClick={() => setShowLibDropdown(!showLibDropdown)}
+              onClick={(): void => setShowLibDropdown((prev: boolean): boolean => !prev)}
               aria-expanded={showLibDropdown}
               type="button"
             >
               <span className="cinder-lib-tag">{activeLibrary}</span>
-              <span className="cinder-lib-version">v0.1.0</span>
+              <span className="cinder-lib-version">v0.2.0</span>
               <CDIcons.ChevronDown size={14} color="var(--cinder-muted)" />
             </button>
 
             {showLibDropdown && (
-              <div className="cinder-lib-menu">
+              <div className="cinder-lib-menu" role="menu">
                 <div
                   className={`cinder-lib-menu-item ${activeLibrary === "@cinder-ui/core" ? "active" : ""}`}
-                  onClick={() => {
+                  onClick={(): void => {
                     setActiveLibrary("@cinder-ui/core");
                     setShowLibDropdown(false);
                   }}
-                  role="button"
+                  role="menuitem"
                   tabIndex={0}
                 >
                   <div className="cinder-lib-menu-header">
@@ -214,7 +161,7 @@ export function DocsLayout(): ReactElement {
                   to="/icons"
                   className="cinder-lib-menu-item"
                   style={{ textDecoration: "none", color: "inherit", display: "block" }}
-                  onClick={() => setShowLibDropdown(false)}
+                  onClick={(): void => setShowLibDropdown(false)}
                 >
                   <div className="cinder-lib-menu-header">
                     <span style={{ fontWeight: 600 }}>@tec-triad/iconforge-react</span>
@@ -223,7 +170,7 @@ export function DocsLayout(): ReactElement {
                     </Badge>
                   </div>
                   <div style={{ fontSize: "11px", color: "var(--cinder-muted)" }}>
-                    1,000+ Icons in 6 Visual Styles
+                    {ALL_ICONS.length} Icons &middot; {ALL_ICONS.length * 6} SVGs in 6 Styles
                   </div>
                 </Link>
               </div>
@@ -231,20 +178,23 @@ export function DocsLayout(): ReactElement {
           </div>
         </div>
 
-        {/* Global Search & Nav Links */}
+        {/* Desktop Nav Links + Controls */}
         <div className="cinder-top-nav-right">
-          <nav className="cinder-nav-menu">
-            <NavLink to="/" className={({ isActive }) => `cinder-nav-link ${isActive ? "active" : ""}`}>
+          <nav className="cinder-nav-menu" aria-label="Docs Primary Navigation">
+            <NavLink to="/" className={({ isActive }): string => `cinder-nav-link ${isActive ? "active" : ""}`}>
               Home
             </NavLink>
-            <NavLink to="/components/button" className={({ isActive }) => `cinder-nav-link ${isActive ? "active" : ""}`}>
+            <NavLink to="/components/button" className={({ isActive }): string => `cinder-nav-link ${isActive ? "active" : ""}`}>
               Components
             </NavLink>
-            <NavLink to="/icons" className={({ isActive }) => `cinder-nav-link ${isActive ? "active" : ""}`}>
+            <NavLink to="/icons" className={({ isActive }): string => `cinder-nav-link ${isActive ? "active" : ""}`}>
               Icon Studio
             </NavLink>
-            <NavLink to="/tokens" className={({ isActive }) => `cinder-nav-link ${isActive ? "active" : ""}`}>
+            <NavLink to="/tokens" className={({ isActive }): string => `cinder-nav-link ${isActive ? "active" : ""}`}>
               Design Tokens
+            </NavLink>
+            <NavLink to="/release-notes" className={({ isActive }): string => `cinder-nav-link ${isActive ? "active" : ""}`}>
+              Releases
             </NavLink>
           </nav>
 
@@ -253,60 +203,127 @@ export function DocsLayout(): ReactElement {
             aria-label={`Switch to ${resolvedMode === "dark" ? "light" : "dark"} mode`}
             variant="ghost"
             size="sm"
-            onClick={() => setMode(resolvedMode === "dark" ? "light" : "dark")}
+            onClick={(): void => setMode(resolvedMode === "dark" ? "light" : "dark")}
             title={`Switch to ${resolvedMode === "dark" ? "light" : "dark"} mode`}
           />
+
+          <button
+            type="button"
+            className="cinder-docs-mobile-menu-btn"
+            onClick={handleToggleMobileMenu}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="docs-mobile-nav-drawer"
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {isMobileMenuOpen ? <XClose size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          </button>
         </div>
       </header>
 
+      {/* Mobile Docs Top Nav Drawer */}
+      {isMobileMenuOpen && (
+        <div
+          id="docs-mobile-nav-drawer"
+          className="cinder-docs-mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Documentation Navigation"
+        >
+          <nav className="cinder-docs-mobile-nav-links" aria-label="Mobile Docs Links">
+            <Link to="/" className="cinder-docs-mobile-nav-link">
+              <Home size={16} aria-hidden="true" />
+              <span>Home</span>
+              <ArrowRight size={14} className="cinder-docs-mobile-nav-arrow" aria-hidden="true" />
+            </Link>
+            <Link to="/components/overview" className="cinder-docs-mobile-nav-link">
+              <CDIcons.Box size={16} aria-hidden="true" />
+              <span>Components Overview</span>
+              <ArrowRight size={14} className="cinder-docs-mobile-nav-arrow" aria-hidden="true" />
+            </Link>
+            <Link to="/icons" className="cinder-docs-mobile-nav-link">
+              <AISparkle size={16} color="var(--cinder-primary)" aria-hidden="true" />
+              <span>IconForge Studio ({ALL_ICONS.length} Icons)</span>
+              <ArrowRight size={14} className="cinder-docs-mobile-nav-arrow" aria-hidden="true" />
+            </Link>
+            <Link to="/tokens" className="cinder-docs-mobile-nav-link">
+              <CDIcons.Layers size={16} aria-hidden="true" />
+              <span>Design Tokens</span>
+              <ArrowRight size={14} className="cinder-docs-mobile-nav-arrow" aria-hidden="true" />
+            </Link>
+            <Link to="/release-notes" className="cinder-docs-mobile-nav-link">
+              <Tag size={16} aria-hidden="true" />
+              <span>Release Notes (v0.2.0)</span>
+              <ArrowRight size={14} className="cinder-docs-mobile-nav-arrow" aria-hidden="true" />
+            </Link>
+          </nav>
+
+          <div className="cinder-docs-mobile-nav-actions">
+            <button
+              type="button"
+              className="cinder-docs-mobile-browse-btn"
+              onClick={(): void => {
+                setIsMobileMenuOpen(false);
+                setIsMobileSidebarOpen(true);
+              }}
+            >
+              Browse Component Sidebar
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Main Body: Sidebar + Content */}
       <div className="cinder-body-container">
-        {/* Floating Edge Collapse Toggle */}
+        {isMobileSidebarOpen && (
+          <div
+            className="cinder-docs-sidebar-backdrop"
+            onClick={(): void => setIsMobileSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Desktop Floating Edge Collapse Toggle */}
         <button
           type="button"
           className="cinder-docs-sidebar-edge-toggle"
-          style={{
-            left: isSidebarCollapsed ? "8px" : "268px",
-            width: 24,
-            height: 24,
-            minWidth: 24,
-            minHeight: 24,
-            maxWidth: 24,
-            maxHeight: 24,
-            borderRadius: "50%",
-            padding: 0,
-            boxSizing: "border-box",
-            aspectRatio: "1 / 1",
-            flexShrink: 0,
-          }}
-          onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+          style={{ left: isSidebarCollapsed ? "8px" : "268px" }}
+          onClick={(): void => setIsSidebarCollapsed((prev: boolean): boolean => !prev)}
           aria-label={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           title={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
-          {isSidebarCollapsed ? (
-            <CDIcons.ChevronRight size={14} />
-          ) : (
-            <CDIcons.ChevronLeft size={14} />
-          )}
+          {isSidebarCollapsed ? <CDIcons.ChevronRight size={14} /> : <CDIcons.ChevronLeft size={14} />}
         </button>
 
-        {/* Left Sidebar */}
-        <aside className={`cinder-docs-sidebar ${isSidebarCollapsed ? "collapsed" : ""}`}>
-          {/* Sidebar Header with Quick Filter & Navigation */}
+        {/* Left Sidebar (Sticky on Desktop, Off-canvas Drawer on Mobile) */}
+        <aside
+          className={`cinder-docs-sidebar ${isSidebarCollapsed ? "collapsed" : ""} ${isMobileSidebarOpen ? "mobile-open" : ""}`}
+        >
           <div className="cinder-docs-sidebar-header">
+            <div className="cinder-docs-sidebar-mobile-top">
+              <span className="cinder-docs-sidebar-mobile-label">Components</span>
+              <button
+                type="button"
+                className="cinder-docs-sidebar-mobile-close"
+                onClick={(): void => setIsMobileSidebarOpen(false)}
+                aria-label="Close component sidebar"
+              >
+                <XClose size={15} aria-hidden="true" />
+              </button>
+            </div>
+
             <div className="cinder-docs-sidebar-search">
               <CDIcons.Search size={13} className="cinder-docs-sidebar-search-icon" />
               <input
                 type="text"
                 placeholder="Filter components..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e: ChangeEvent<HTMLInputElement>): void => setSearchTerm(e.target.value)}
                 className="cinder-docs-sidebar-search-input"
               />
               {searchTerm && (
                 <button
                   type="button"
-                  onClick={() => setSearchTerm("")}
+                  onClick={(): void => setSearchTerm("")}
                   className="cinder-docs-sidebar-search-clear"
                   aria-label="Clear filter"
                 >
@@ -318,7 +335,7 @@ export function DocsLayout(): ReactElement {
             <nav className="cinder-docs-sidebar-quick-nav">
               <NavLink
                 to="/components/getting-started"
-                className={({ isActive }) =>
+                className={({ isActive }): string =>
                   `cinder-docs-sidebar-quick-link ${isActive ? "active" : ""}`
                 }
               >
@@ -327,7 +344,7 @@ export function DocsLayout(): ReactElement {
               </NavLink>
               <NavLink
                 to="/components/overview"
-                className={({ isActive }) =>
+                className={({ isActive }): string =>
                   `cinder-docs-sidebar-quick-link ${isActive ? "active" : ""}`
                 }
               >
@@ -336,7 +353,7 @@ export function DocsLayout(): ReactElement {
               </NavLink>
               <NavLink
                 to="/tokens"
-                className={({ isActive }) =>
+                className={({ isActive }): string =>
                   `cinder-docs-sidebar-quick-link ${isActive ? "active" : ""}`
                 }
               >
@@ -346,32 +363,31 @@ export function DocsLayout(): ReactElement {
             </nav>
           </div>
 
-          {/* Categorized Nav Groups */}
           <div className="cinder-docs-sidebar-groups">
             {filteredCategories.length === 0 ? (
               <div className="cinder-docs-sidebar-empty">
                 <span className="cinder-docs-sidebar-empty-text">No components found</span>
                 <button
                   type="button"
-                  onClick={() => setSearchTerm("")}
+                  onClick={(): void => setSearchTerm("")}
                   className="cinder-docs-sidebar-empty-btn"
                 >
                   Clear filter
                 </button>
               </div>
             ) : (
-              filteredCategories.map((cat: ComponentCategory) => (
+              filteredCategories.map((cat: ComponentCategory): ReactElement => (
                 <div key={cat.title} className="cinder-docs-sidebar-group">
                   <div className="cinder-docs-sidebar-group-header">
                     <span className="cinder-docs-sidebar-group-title">{cat.title}</span>
                     <span className="cinder-docs-sidebar-group-count">{cat.items.length}</span>
                   </div>
                   <div className="cinder-docs-sidebar-items">
-                    {cat.items.map((item: ComponentNavItem) => (
+                    {cat.items.map((item: ComponentNavItem): ReactElement => (
                       <NavLink
                         key={item.name}
                         to={item.path}
-                        className={({ isActive }) =>
+                        className={({ isActive }): string =>
                           `cinder-docs-sidebar-item ${isActive ? "active" : ""}`
                         }
                         title={`${item.name} — ${item.subtitle}`}

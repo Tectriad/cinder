@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-step-ca" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M4.5 18.5H9V15h4.5v-3.5H18V7.5M4.5 5.5H9V9h4.5" fill="none" stroke="url(#iconforge-grad-step-ca)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

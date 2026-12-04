@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-pii-detection" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M6 12.5h12" fill="none" stroke="url(#iconforge-grad-pii-detection)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="12" cy="8.5" r="2.5" fill="url(#iconforge-grad-pii-detection)" />
+  <path d="M8 17.5a4 4 0 0 1 8 0v.5a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z" fill="url(#iconforge-grad-pii-detection)" />
+</svg>

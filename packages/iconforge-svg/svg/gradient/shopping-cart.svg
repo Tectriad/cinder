@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-shopping-cart" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M2 1.5a1 1 0 0 0 0 2h1.26l2.48 11.55A2.5 2.5 0 0 0 8.18 17h9.86a2.5 2.5 0 0 0 2.44-1.96l1.55-6.98a1 1 0 0 0-.98-1.22H5.65l-.73-3.4A1.5 1.5 0 0 0 3.45 1.5H2z" fill="url(#iconforge-grad-shopping-cart)" />
+  <circle cx="8" cy="20.5" r="1.5" fill="url(#iconforge-grad-shopping-cart)" />
+  <circle cx="19" cy="20.5" r="1.5" fill="url(#iconforge-grad-shopping-cart)" />
+</svg>

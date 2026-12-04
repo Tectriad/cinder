@@ -56,3 +56,8 @@
 @import "./address-autocomplete.css";
 @import "./multi-select-pro.css";
 @import "./otp-input.css";
+@import "./feedback.css";
+@import "./feedback-rating.css";
+@import "./prompt-input.css";
+@import "./prompt-input-overlays.css";
+@import "./timeline.css";

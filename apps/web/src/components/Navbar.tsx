@@ -1,16 +1,23 @@
 import { useState, useEffect, type ReactElement } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Button, Badge, IconButton, useCinderTheme } from "@tec-triad/cinder-ui";
 import {
-  Sparkles,
-  Layers,
-  Box,
-  Sun,
-  Moon,
+  Button,
+  Badge,
+  IconButton,
+  useCinderTheme,
+  CDLayersIcon,
+  CDBoxIcon,
+  CDSunIcon,
+  CDMoonIcon,
+} from "@tec-triad/cinder-ui";
+import { ALL_ICONS } from "@tec-triad/iconforge-core";
+import {
+  AISparkle,
   Menu,
-  X,
+  XClose,
   ArrowRight,
-} from "lucide-react";
+  Tag,
+} from "@tec-triad/iconforge-react";
 import { CinderLogo } from "./CinderLogo";
 
 export function Navbar(): ReactElement {
@@ -48,7 +55,7 @@ export function Navbar(): ReactElement {
           </div>
           <span className="brand-name">CINDER</span>
           <Badge variant="primary" size="sm" dot pulse>
-            v0.1.2
+            v0.2.0
           </Badge>
         </Link>
 
@@ -58,36 +65,43 @@ export function Navbar(): ReactElement {
             to="/components/getting-started"
             className={`nav-link ${location.pathname === "/components/getting-started" ? "nav-link-active" : ""}`}
           >
-            <Sparkles size={15} aria-hidden="true" />
+            <AISparkle size={15} aria-hidden="true" />
             <span>Docs</span>
           </Link>
           <Link
             to="/components/overview"
             className={`nav-link ${location.pathname.startsWith("/components") && location.pathname !== "/components/getting-started" ? "nav-link-active" : ""}`}
           >
-            <Box size={15} aria-hidden="true" />
+            <CDBoxIcon size={15} aria-hidden="true" />
             <span>Components</span>
           </Link>
           <Link
             to="/icons"
             className={`nav-link ${location.pathname.startsWith("/icons") ? "nav-link-active" : ""}`}
           >
-            <Sparkles size={15} color="var(--cinder-primary)" aria-hidden="true" />
+            <AISparkle size={15} color="var(--cinder-primary)" aria-hidden="true" />
             <span>IconForge</span>
           </Link>
           <Link
             to="/tokens"
             className={`nav-link ${location.pathname.startsWith("/tokens") ? "nav-link-active" : ""}`}
           >
-            <Layers size={15} aria-hidden="true" />
+            <CDLayersIcon size={15} aria-hidden="true" />
             <span>Tokens</span>
+          </Link>
+          <Link
+            to="/release-notes"
+            className={`nav-link ${location.pathname.startsWith("/release-notes") || location.pathname.startsWith("/changelog") ? "nav-link-active" : ""}`}
+          >
+            <Tag size={15} aria-hidden="true" />
+            <span>Releases</span>
           </Link>
         </nav>
 
         {/* Right CTA & Controls */}
         <div className="nav-right-actions">
           <IconButton
-            icon={resolvedMode === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            icon={resolvedMode === "dark" ? <CDSunIcon size={16} /> : <CDMoonIcon size={16} />}
             aria-label={`Switch to ${resolvedMode === "dark" ? "light" : "dark"} mode`}
             variant="ghost"
             size="sm"
@@ -115,7 +129,7 @@ export function Navbar(): ReactElement {
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           >
             {isMobileMenuOpen ? (
-              <X size={20} aria-hidden="true" />
+              <XClose size={20} aria-hidden="true" />
             ) : (
               <Menu size={20} aria-hidden="true" />
             )}
@@ -136,7 +150,7 @@ export function Navbar(): ReactElement {
             <nav className="mobile-nav-links" aria-label="Mobile Menu">
               <Link to="/components/getting-started" className="mobile-nav-link">
                 <div className="mobile-nav-icon-box">
-                  <Sparkles size={18} color="var(--cinder-primary)" aria-hidden="true" />
+                  <AISparkle size={18} color="var(--cinder-primary)" aria-hidden="true" />
                 </div>
                 <div className="mobile-nav-link-text">
                   <span className="mobile-nav-link-title">Getting Started</span>
@@ -147,7 +161,7 @@ export function Navbar(): ReactElement {
 
               <Link to="/components/overview" className="mobile-nav-link">
                 <div className="mobile-nav-icon-box">
-                  <Box size={18} color="var(--cinder-primary)" aria-hidden="true" />
+                  <CDBoxIcon size={18} color="var(--cinder-primary)" aria-hidden="true" />
                 </div>
                 <div className="mobile-nav-link-text">
                   <span className="mobile-nav-link-title">50+ Components</span>
@@ -158,22 +172,33 @@ export function Navbar(): ReactElement {
 
               <Link to="/icons" className="mobile-nav-link">
                 <div className="mobile-nav-icon-box">
-                  <Sparkles size={18} color="var(--cinder-primary)" aria-hidden="true" />
+                  <AISparkle size={18} color="var(--cinder-primary)" aria-hidden="true" />
                 </div>
                 <div className="mobile-nav-link-text">
                   <span className="mobile-nav-link-title">IconForge Studio</span>
-                  <span className="mobile-nav-link-sub">1,000+ icons in 6 visual styles</span>
+                  <span className="mobile-nav-link-sub">{ALL_ICONS.length} icons ({ALL_ICONS.length * 6} SVGs) in 6 styles</span>
                 </div>
                 <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
               </Link>
 
               <Link to="/tokens" className="mobile-nav-link">
                 <div className="mobile-nav-icon-box">
-                  <Layers size={18} color="var(--cinder-primary)" aria-hidden="true" />
+                  <CDLayersIcon size={18} color="var(--cinder-primary)" aria-hidden="true" />
                 </div>
                 <div className="mobile-nav-link-text">
                   <span className="mobile-nav-link-title">Design Tokens</span>
                   <span className="mobile-nav-link-sub">Cinder Slate color and spacing system</span>
+                </div>
+                <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
+              </Link>
+
+              <Link to="/release-notes" className="mobile-nav-link">
+                <div className="mobile-nav-icon-box">
+                  <Tag size={18} color="var(--cinder-primary)" aria-hidden="true" />
+                </div>
+                <div className="mobile-nav-link-text">
+                  <span className="mobile-nav-link-title">Release Notes</span>
+                  <span className="mobile-nav-link-sub">Version history starting at v0.2.0</span>
                 </div>
                 <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
               </Link>
@@ -199,7 +224,7 @@ export function Navbar(): ReactElement {
                 variant="outline"
                 size="sm"
                 onClick={toggleTheme}
-                leftIcon={resolvedMode === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+                leftIcon={resolvedMode === "dark" ? <CDSunIcon size={14} /> : <CDMoonIcon size={14} />}
               >
                 {resolvedMode === "dark" ? "Light Mode" : "Dark Mode"}
               </Button>

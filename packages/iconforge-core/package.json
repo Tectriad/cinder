@@ -1,6 +1,6 @@
 {
   "name": "@tec-triad/iconforge-core",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Core icon definitions, metadata, SVG generation, and search engine for the IconForge ecosystem",
   "type": "module",
   "main": "./dist/index.cjs",

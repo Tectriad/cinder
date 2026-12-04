@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { Card, CardTitle, CardDescription, Badge } from "@tec-triad/cinder-ui";
-import { Zap, ShieldCheck, Cpu, Code2 } from "lucide-react";
+import { Flash, ShieldCheck, Cpu, Code } from "@tec-triad/iconforge-react";
 import type { MetricCardItem } from "./types";
 
 const METRICS: readonly MetricCardItem[] = [
@@ -8,13 +8,13 @@ const METRICS: readonly MetricCardItem[] = [
     title: "Zero Runtime CSS Bloat",
     value: "< 12KB",
     description: "Pure CSS custom properties and atomic classes. Zero CSS-in-JS parsing overhead.",
-    icon: <Zap size={20} color="var(--cinder-primary)" aria-hidden="true" />,
+    icon: <Flash size={20} color="var(--cinder-primary)" aria-hidden="true" />,
   },
   {
     title: "Strict Polymorphic Types",
     value: "100%",
     description: "Full polymorphic `as` support, explicit parameter types, and zero implicit any.",
-    icon: <Code2 size={20} color="var(--cinder-primary)" aria-hidden="true" />,
+    icon: <Code size={20} color="var(--cinder-primary)" aria-hidden="true" />,
   },
   {
     title: "WCAG 2.2 AA Accessible",

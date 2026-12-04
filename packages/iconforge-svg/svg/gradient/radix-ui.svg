@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-radix-ui" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <circle cx="16.5" cy="6.5" r="2.5" fill="url(#iconforge-grad-radix-ui)" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="5.5" y="4" width="5" height="5" rx="1" fill="url(#iconforge-grad-radix-ui)" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M10.5 11.5v9a4.5 4.5 0 0 1 0-9z" fill="url(#iconforge-grad-radix-ui)" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

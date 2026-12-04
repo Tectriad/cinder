@@ -79,3 +79,14 @@ This document specifies the engineering rules and architectural standards govern
   - **Complete Interactive States**: Every interactive element must provide deliberate styling for all states: default, hover, active (pressed), focus-visible (accessible outline ring), disabled, and loading (layout-stable spinners).
   - **Micro-Animations & Motion**: Transitions should use fluid, high-end bezier curves (e.g. `cubic-bezier(0.16, 1, 0.3, 1)`) with durations between 150ms and 200ms for a snappy, cohesive feel.
   - **Accessibility by Default**: Ensure touch/click targets meet minimum 24-44px targets, keyboard focusability, proper ARIA tags (`aria-expanded`, `aria-haspopup`, `aria-disabled`), and dismiss behaviors (Escape key, outside click).
+
+---
+
+### Rule 10: SVG Icon Design & Engineering Standards
+- **Constraint**: Every SVG icon created in this repository must follow consistent vector, React, and accessibility standards:
+  - **Native Vector SVG**: Create clean, scalable SVG icons using native SVG elements and vector paths.
+  - **Grid & Stroke**: Use a consistent `24x24` `viewBox` (`0 0 24 24`), `2px` stroke width, rounded line caps (`round`), and rounded line joins (`round`), kept pixel-perfect and grid-aligned.
+  - **Clean & Minimal Paths**: Ensure paths are minimal and optimized. Avoid unnecessary `<g>` groups, transforms, clipping paths, filters, and embedded raster images.
+  - **Theme & Proportions**: Use `currentColor` for monochrome icons. Maintain uniform visual weight, proportions, spacing, and corner radius.
+  - **Modular & React-Ready**: Every icon must be independently usable and React-compatible.
+  - **Accessibility & Originality**: Follow SVG accessibility best practices (`aria-hidden="true"` for decorative icons, `role="img"` / `aria-label` when standalone) and generate unique icons rather than copying existing icon libraries.

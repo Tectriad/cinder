@@ -160,6 +160,11 @@ export interface CDFormBuilderProps {
   maxWidth?: number | string;
   centered?: boolean;
   columns?: number;
+  /**
+   * When true, left-right multi-column fields and horizontal label/control pairs
+   * automatically wrap into stacked rows on mobile viewports (<= 768px).
+   */
+  wrap?: boolean;
   gap?: number | string;
   actions?: CDFormActionsConfig;
   disabled?: boolean;

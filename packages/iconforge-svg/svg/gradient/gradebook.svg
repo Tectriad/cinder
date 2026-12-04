@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-gradebook" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" fill="url(#iconforge-grad-gradebook)" stroke="url(#iconforge-grad-gradebook)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0.22" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h2m4 0h2m-8 4h2m4 0h2" fill="none" stroke="url(#iconforge-grad-gradebook)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-shared-inbox" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M2 12h6l2 3h4l2-3h6v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z" fill="url(#iconforge-grad-shared-inbox)" />
+  <path d="M5.45 5.11 2 12M22 12l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" fill="none" stroke="url(#iconforge-grad-shared-inbox)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="9.5" cy="8.5" r="1.35" fill="url(#iconforge-grad-shared-inbox)" />
+  <circle cx="14.5" cy="8.5" r="1.35" fill="url(#iconforge-grad-shared-inbox)" />
+</svg>

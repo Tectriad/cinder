@@ -7,7 +7,7 @@
 Cinder is an open-source design engineering monorepo containing two core pillars:
 
 1. **`@tec-triad/cinder-ui`**: A foundational React component library built on headless primitives, strict polymorphic TypeScript typing, and token-driven design.
-2. **IconForge Vector Ecosystem**: Over 1,000 developer-first vector icons rendered across 6 distinct visual styles (Outline, Filled, Duotone, Multicolor, Gradient, and Rounded).
+2. **IconForge Vector Ecosystem**: 449 multi-variant vector icons (2,694 styled SVGs across Outline, Filled, Duotone, Multicolor, Gradient, and Rounded styles) spanning UI primitives, SaaS workflows, Academic & Exam ERPs, developer APIs, cybersecurity, AI engineering, programming languages, frameworks, cloud platforms, DevOps, IaC, databases, Web3, and design tools.
    - **`@tec-triad/iconforge-core`**: Core vector registry, search algorithm, and SVG string generation.
    - **`@tec-triad/iconforge-react`**: Tree-shakable React icon components.
    - **`@tec-triad/iconforge-svg`**: Framework-agnostic raw SVG assets.
@@ -20,10 +20,10 @@ Documentation Portal: [https://tectriad.github.io/cinder/](https://tectriad.gith
 
 | Package | Version | Description |
 | :--- | :--- | :--- |
-| [`@tec-triad/cinder-ui`](packages/cinder) | `0.1.2` | Accessible React UI component library with Cinder Slate tokens |
-| [`@tec-triad/iconforge-core`](packages/iconforge-core) | `0.1.2` | Vector icon registry, geometry generators, and search engine |
-| [`@tec-triad/iconforge-react`](packages/iconforge-react) | `0.1.2` | Tree-shakable React icon components across 6 visual styles |
-| [`@tec-triad/iconforge-svg`](packages/iconforge-svg) | `0.1.2` | Framework-agnostic raw SVG vector icon assets |
+| [`@tec-triad/cinder-ui`](packages/cinder) | `0.2.0` | Accessible React UI component library with Cinder Slate tokens |
+| [`@tec-triad/iconforge-core`](packages/iconforge-core) | `0.2.0` | Vector icon registry, geometry generators, and search engine |
+| [`@tec-triad/iconforge-react`](packages/iconforge-react) | `0.2.0` | Tree-shakable React icon components across 6 visual styles |
+| [`@tec-triad/iconforge-svg`](packages/iconforge-svg) | `0.2.0` | Framework-agnostic raw SVG vector icon assets |
 | [`@cinder-ui/web`](apps/web) | Private | Interactive documentation portal and Icon Explorer studio |
 
 ---

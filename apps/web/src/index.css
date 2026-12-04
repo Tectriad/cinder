@@ -10,11 +10,14 @@
 @import "./styles/landing-theming.css";
 @import "./styles/landing-mobile.css";
 @import "./styles/docs-layout.css";
+@import "./styles/docs-mobile.css";
 @import "./styles/docs-sidebar.css";
 @import "./styles/docs-demos.css";
 @import "./styles/tokens-table.css";
+@import "./styles/release-notes.css";
 @import "./styles/icon-explorer.css";
+@import "./styles/icon-filter-drawer.css";
+@import "./styles/icon-drawer-appearance.css";
 @import "./styles/icon-toolbar.css";
 @import "./styles/icon-cards.css";
 @import "./styles/icon-modal.css";
-@import "./styles/icon-playground.css";

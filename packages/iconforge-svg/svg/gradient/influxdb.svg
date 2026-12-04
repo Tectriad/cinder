@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-influxdb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M12 3.5 4.5 10.5 8 18.5l8 1 3.5-8L12 3.5z" fill="url(#iconforge-grad-influxdb)" stroke="url(#iconforge-grad-influxdb)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0.22" />
+  <path d="M8.8 11.5 12 8.2l3.2 3.3-1.8 4h-2.8l-1.8-4z" fill="none" stroke="url(#iconforge-grad-influxdb)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

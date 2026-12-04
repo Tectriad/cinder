@@ -1,6 +1,6 @@
 import { useState, useMemo, type ReactElement, type ChangeEvent } from "react";
-import { Badge, Snippet, useCinderTheme } from "@cinder-ui/core";
-import { Table, Copy, Check, Search } from "lucide-react";
+import { Badge, Snippet, useCinderTheme, CDLayersIcon, CDCopyIcon } from "@cinder-ui/core";
+import { Check, Search } from "@tec-triad/iconforge-react";
 
 type TokenCategory = "all" | "surface" | "brand" | "typography" | "status";
 
@@ -191,7 +191,7 @@ export function TokensTable(): ReactElement {
           {/* Header Row */}
           <div className="token-table-header">
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <Table size={18} color="var(--cinder-primary)" />
+              <CDLayersIcon size={18} color="var(--cinder-primary)" aria-hidden="true" />
               <div>
                 <span style={{ fontSize: "15px", fontWeight: 700, color: "var(--cinder-text)" }}>
                   Cinder Slate Token Contract
@@ -299,9 +299,9 @@ export function TokensTable(): ReactElement {
                           >
                             <span>{t.token}</span>
                             {isCopied ? (
-                              <Check size={12} color="var(--cinder-success)" />
+                              <Check size={12} color="var(--cinder-success)" aria-hidden="true" />
                             ) : (
-                              <Copy size={12} color="var(--cinder-muted)" />
+                              <CDCopyIcon size={12} color="var(--cinder-muted)" aria-hidden="true" />
                             )}
                           </button>
                         </td>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-approval-chain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="7" height="7" rx="2" fill="url(#iconforge-grad-approval-chain)" />
+  <path d="M6.5 10v4.5A2.5 2.5 0 0 0 9 17h3" fill="none" stroke="url(#iconforge-grad-approval-chain)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M14 12h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2zm5.21 3.29a.75.75 0 0 1 0 1.06l-2.75 2.75a.75.75 0 0 1-1.06 0l-1.25-1.25a.75.75 0 1 1 1.06-1.06l.72.72 2.22-2.22a.75.75 0 0 1 1.06 0z" fill="url(#iconforge-grad-approval-chain)" fill-rule="evenodd" clip-rule="evenodd" />
+</svg>

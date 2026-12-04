@@ -1,9 +1,8 @@
 import { useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { Card, Badge, Button } from "@tec-triad/cinder-ui";
-import { IconForge } from "@tec-triad/iconforge-react";
-import type { IconVariant } from "@tec-triad/iconforge-core";
-import { ArrowRight } from "lucide-react";
+import { IconForge, ArrowRight } from "@tec-triad/iconforge-react";
+import { ALL_ICONS, type IconVariant } from "@tec-triad/iconforge-core";
 
 interface StyleOption {
   readonly id: IconVariant;
@@ -12,32 +11,43 @@ interface StyleOption {
 }
 
 const STYLES: readonly StyleOption[] = [
-  { id: "outline", label: "Outline", description: "Crisp geometric stroke architecture." },
-  { id: "filled", label: "Filled", description: "Solid silhouette with high optical contrast." },
-  { id: "duotone", label: "Duotone", description: "Two-tone layered depth with 20% alpha secondary." },
-  { id: "rounded", label: "Rounded", description: "Softened curvature with ergonomic cap joins." },
+  { id: "outline", label: "Outline", description: "Crisp 2px geometric stroke architecture on a 24x24 grid." },
+  { id: "filled", label: "Filled", description: "Solid silhouette with true even-odd negative-space cutouts." },
+  { id: "duotone", label: "Duotone", description: "Two-tone layered depth with 20% opacity secondary accents." },
+  { id: "multicolor", label: "Multicolor", description: "Semantic multi-hue tokens for status, workflows, and telemetry." },
+  { id: "gradient", label: "Gradient", description: "Smooth vector linear gradients tuned for dark and light surfaces." },
+  { id: "rounded", label: "Rounded", description: "Softened 2.25px curvature with ergonomic cap joins." },
 ];
 
 const SHOWCASE_ICONS: readonly { name: string; label: string }[] = [
-  { name: "home", label: "Home" },
-  { name: "search", label: "Search" },
-  { name: "settings", label: "Settings" },
-  { name: "user", label: "User" },
-  { name: "bell", label: "Bell" },
-  { name: "shield-check", label: "Shield" },
-  { name: "terminal", label: "Terminal" },
-  { name: "code", label: "Code" },
-  { name: "cpu", label: "CPU" },
-  { name: "database", label: "Database" },
-  { name: "server", label: "Server" },
-  { name: "lock", label: "Lock" },
+  { name: "approval-chain", label: "Approval Chain" },
+  { name: "sla-timer", label: "SLA Timer" },
+  { name: "webhook-delivery", label: "Webhook" },
+  { name: "api-gateway", label: "API Gateway" },
+  { name: "rate-limit", label: "Rate Limit" },
+  { name: "circuit-breaker", label: "Circuit Breaker" },
+  { name: "passkey", label: "Passkey" },
+  { name: "pii-detection", label: "PII Detection" },
+  { name: "data-lineage", label: "Data Lineage" },
+  { name: "cohort-analysis", label: "Cohorts" },
+  { name: "agent-orchestration", label: "Orchestration" },
+  { name: "prompt-template", label: "Prompt" },
+  { name: "token-usage", label: "Token Usage" },
+  { name: "payment-reconciliation", label: "Reconcile" },
+  { name: "cash-flow", label: "Cash Flow" },
+  { name: "order-fulfillment", label: "Fulfillment" },
+  { name: "barcode-scanner", label: "Scanner" },
+  { name: "shared-inbox", label: "Shared Inbox" },
 ];
 
 export function LandingIconForgeSection(): ReactElement {
   const [selectedStyle, setSelectedStyle] = useState<IconVariant>("outline");
 
   const activeStyleMeta: StyleOption =
-    STYLES.find((s) => s.id === selectedStyle) || STYLES[0];
+    STYLES.find((s: StyleOption) => s.id === selectedStyle) || STYLES[0];
+
+  const totalIcons: number = ALL_ICONS.length;
+  const totalSvgs: number = totalIcons * 6;
 
   return (
     <section className="section iconforge-section" aria-labelledby="iconforge-heading">
@@ -49,11 +59,11 @@ export function LandingIconForgeSection(): ReactElement {
             </Badge>
           </div>
           <h2 id="iconforge-heading" className="section-title">
-            IconForge: 1,000+ Vector Icons
+            IconForge: {totalIcons} Icons &middot; {totalSvgs} Vector Assets
           </h2>
           <p className="section-desc">
-            One API, zero runtime rasterization. Switch seamlessly between Outline, Filled, Duotone,
-            and Rounded styles across React, Vue, and raw SVG.
+            Pixel-aligned on a 24x24 grid across 6 styles, covering SaaS workflows, API gateways,
+            security compliance, AI engineering, analytics, finance, logistics, and collaboration.
           </p>
         </div>
 
@@ -85,13 +95,13 @@ export function LandingIconForgeSection(): ReactElement {
         {/* Constrained Icon Grid Showcase */}
         <div className="iconforge-container-box">
           <div className="iconforge-grid">
-            {SHOWCASE_ICONS.map((icon) => (
+            {SHOWCASE_ICONS.map((icon: { name: string; label: string }) => (
               <Card key={icon.name} variant="surface" interactive className="iconforge-card">
                 <div className="iconforge-icon-preview">
                   <IconForge
                     name={icon.name}
                     variant={selectedStyle}
-                    size={30}
+                    size={28}
                     color="var(--cinder-primary)"
                     aria-label={`${icon.label} icon in ${selectedStyle} style`}
                   />
@@ -108,8 +118,8 @@ export function LandingIconForgeSection(): ReactElement {
           <div className="iconforge-studio-text">
             <h3 className="iconforge-studio-title">IconForge Interactive Studio</h3>
             <p className="iconforge-studio-desc">
-              Explore the entire 1,000+ vector icon catalog with multi-keyword search, color customization,
-              SVG export, and single-click React component copying.
+              Explore all {totalIcons} unique icons ({totalSvgs} SVGs across 6 visual styles) with multi-keyword search,
+              live stroke and color tuning, SVG export, and one-click React component copying.
             </p>
           </div>
           <Button

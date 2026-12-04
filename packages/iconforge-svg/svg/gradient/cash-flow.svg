@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconforge-grad-cash-flow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M5 4h12m-2-2 2 2-2 2M19 20H7m2-2-2 2 2 2" fill="none" stroke="url(#iconforge-grad-cash-flow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M5.5 7.5h13A1.5 1.5 0 0 1 20 9v6a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 15V9a1.5 1.5 0 0 1 1.5-1.5zm6.5 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" fill="url(#iconforge-grad-cash-flow)" fill-rule="evenodd" clip-rule="evenodd" />
+</svg>

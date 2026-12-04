@@ -99,3 +99,16 @@ This file outlines the mandatory architectural and coding rules for all AI assis
   - **Interactive State Completeness**: Every clickable element must provide complete, polished states: default, hover, active/pressed, focus-visible (accessible focus ring), disabled, and loading (spinners without layout shift).
   - **Micro-Animations & Physics**: All transitions must feel fluid, snappy, and intentional (using cubic-bezier easings like `cubic-bezier(0.16, 1, 0.3, 1)` and 150ms-200ms duration). Avoid abrupt popping or layout shifts.
   - **Accessibility by Default**: Maintain minimum 24-44px click targets, proper ARIA attributes (`aria-expanded`, `aria-haspopup`, `aria-disabled`), and standard keyboard navigation (Escape to dismiss, Enter/Space to select).
+
+---
+
+## 10. SVG Icon Design & Engineering Standards
+Every icon created across Cinder UI and IconForge must strictly adhere to these rules:
+- **Native Scalable SVG**: Create clean, scalable SVG icons using native SVG elements and vector paths.
+- **ViewBox & Stroke**: Use a consistent `24x24` `viewBox` (`viewBox="0 0 24 24"`) and a `2px` stroke width (`strokeWidth="2"`) with rounded line caps (`strokeLinecap="round"`) and rounded joins (`strokeLinejoin="round"`).
+- **Grid Alignment & Optimization**: Keep icons pixel-perfect and aligned to a consistent 24x24 grid. Ensure paths are clean, minimal, and optimized.
+- **Minimal DOM Structure**: Avoid unnecessary `<g>` groups, `transform` attributes, `<clipPath>` elements, `<filter>` effects, and embedded raster images (`<image>`).
+- **Color & Consistency**: Use `currentColor` for monochrome icons. Maintain consistent visual weight, proportions, spacing, and corner radius across the entire icon set.
+- **Independent & React-Compatible**: Every icon must be independently usable and fully compatible with React (camelCase SVG props, TypeScript prop types, forwarding standard SVG attributes).
+- **Accessibility**: Follow SVG accessibility best practices (`aria-hidden="true"` when decorative; appropriate `role="img"`, `aria-label`, or `<title>` when meaningful).
+- **Originality**: Generate unique, original icon designs — never copy geometry directly from existing third-party icon libraries.

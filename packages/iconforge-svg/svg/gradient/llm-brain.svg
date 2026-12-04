@@ -5,5 +5,12 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <path d="M9.5 3A4.5 4.5 0 0 0 5 7.5c0 .4.1.8.2 1.2A5 5 0 0 0 3 13a5 5 0 0 0 1.5 3.5A4.5 4.5 0 0 0 9 20h6a4.5 4.5 0 0 0 4.5-3.5A5 5 0 0 0 21 13a5 5 0 0 0-2.2-4.3c.1-.4.2-.8.2-1.2A4.5 4.5 0 0 0 14.5 3h-5z" fill="url(#iconforge-grad-llm-brain)" />
+  <defs >
+    <linearGradient id="cg-llm-brain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" fill="url(#cg-llm-brain)" />
+  <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" fill="url(#cg-llm-brain)" />
 </svg>

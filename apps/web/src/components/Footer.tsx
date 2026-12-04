@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { Badge } from "@tec-triad/cinder-ui";
 import { CinderLogo } from "./CinderLogo";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink } from "@tec-triad/iconforge-react";
 
 export function Footer(): ReactElement {
   return (
@@ -24,7 +24,7 @@ export function Footer(): ReactElement {
             </p>
             <div className="footer-brand-badges">
               <Badge variant="success" size="sm" dot>
-                v0.1.2 Live
+                v0.2.0 Live
               </Badge>
               <Badge variant="primary" size="sm">
                 MIT Licensed
@@ -52,6 +52,7 @@ export function Footer(): ReactElement {
               <li><Link to="/components/getting-started" className="footer-link">Getting Started Guide</Link></li>
               <li><Link to="/icons" className="footer-link">IconForge Studio</Link></li>
               <li><Link to="/tokens" className="footer-link">Design Tokens</Link></li>
+              <li><Link to="/release-notes" className="footer-link">Release Notes (v0.2.0)</Link></li>
               <li>
                 <a
                   href="https://www.npmjs.com/package/@tec-triad/cinder-ui"

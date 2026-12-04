@@ -70,16 +70,23 @@ export default defineConfig({
       "file-preview.css",
       "layout.css",
       "form-builder.css",
+      "feedback.css",
+      "feedback-rating.css",
+      "prompt-input.css",
+      "prompt-input-overlays.css",
+      "timeline.css",
     ];
-    let bundledCss = "/**\n * Cinder UI - Official Cinder Slate Design System Stylesheet\n */\n";
+    let bundledCss =
+      "/**\n * Cinder UI - Official Cinder Slate Design System Stylesheet\n */\n";
     for (const file of moduleFiles) {
       const filePath = path.join(stylesDir, file);
       if (fs.existsSync(filePath)) {
-        bundledCss += `\n/* --- Module: ${file} --- */\n` + fs.readFileSync(filePath, "utf-8");
+        bundledCss +=
+          `\n/* --- Module: ${file} --- */\n` +
+          fs.readFileSync(filePath, "utf-8");
       }
     }
     fs.writeFileSync(destCss, bundledCss, "utf-8");
     console.log("Bundled modular styles into dist/styles.css");
   },
 });
-

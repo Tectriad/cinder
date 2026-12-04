@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { Button, Badge } from "@tec-triad/cinder-ui";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, AISparkle } from "@tec-triad/iconforge-react";
 
 export function LandingCTASection(): ReactElement {
   return (
@@ -37,7 +37,7 @@ export function LandingCTASection(): ReactElement {
                 to="/icons"
                 variant="glass"
                 size="lg"
-                leftIcon={<Sparkles size={16} color="var(--cinder-primary)" aria-hidden="true" />}
+                leftIcon={<AISparkle size={16} color="var(--cinder-primary)" aria-hidden="true" />}
               >
                 Open IconForge Studio
               </Button>

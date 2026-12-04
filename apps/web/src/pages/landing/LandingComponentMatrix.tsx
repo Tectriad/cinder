@@ -1,7 +1,7 @@
 import { useState, useMemo, type ReactElement, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardTitle, CardDescription, Badge, Input } from "@tec-triad/cinder-ui";
-import { Search, ArrowRight } from "lucide-react";
+import { Search, ArrowRight } from "@tec-triad/iconforge-react";
 import type { ComponentCategory, ComponentMeta } from "./types";
 
 const CATEGORIES: readonly ComponentCategory[] = [
@@ -36,6 +36,7 @@ const CATEGORIES: readonly ComponentCategory[] = [
       { name: "Switch", href: "/components/switch", description: "Animated binary state toggle with micro-spring easing.", status: "stable" },
       { name: "Slider", href: "/components/slider", description: "Continuous and discrete numeric range track controls.", status: "stable" },
       { name: "TextArea", href: "/components/textarea", description: "Auto-expanding multi-line text input fields.", status: "stable" },
+      { name: "PromptInput", href: "/components/prompt-input", description: "AI chat composer with attachments, model selector, MCP tools, and token meter.", status: "new" },
       { name: "DatePicker", href: "/components/date-picker", description: "Calendar popover date and time selection.", status: "new" },
       { name: "OTPInput", href: "/components/otp-input", description: "One-time passcode partitioned input cells.", status: "new" },
     ],
@@ -43,10 +44,13 @@ const CATEGORIES: readonly ComponentCategory[] = [
   {
     id: "feedback",
     name: "Feedback & Status",
-    description: "Non-intrusive status alerts, toasts, progress, and skeletal loaders.",
+    description: "User feedback collection, ratings, sentiment reactions, alerts, toasts, and loaders.",
     iconName: "BellRing",
-    badgeText: "7 Primitives",
+    badgeText: "10 Primitives",
     components: [
+      { name: "Feedback", href: "/components/feedback", description: "Complete feedback widget with sentiment, ratings, topics, comments, and submission.", status: "new" },
+      { name: "Rating", href: "/components/rating", description: "Half-star, icon, and 0-10 numeric NPS rating control.", status: "new" },
+      { name: "FeedbackReaction", href: "/components/sentiment", description: "Expressive vector SVG mood picker and binary helpfulness selector.", status: "new" },
       { name: "Badge", href: "/components/badge", description: "Status tags, count pills, and live pulsing indicator dots.", status: "stable" },
       { name: "Tag", href: "/components/tag", description: "Dismissible label chips with interactive states.", status: "stable" },
       { name: "Alert", href: "/components/alert", description: "High-contrast informational, warning, and error callouts.", status: "stable" },
@@ -83,6 +87,7 @@ const CATEGORIES: readonly ComponentCategory[] = [
     badgeText: "8 Primitives",
     components: [
       { name: "Table", href: "/components/table", description: "Sortable, selectable data grid with sticky headers.", status: "stable" },
+      { name: "Timeline", href: "/components/timeline", description: "Chronological vertical, alternate, and horizontal event rails.", status: "new" },
       { name: "Accordion", href: "/components/accordion", description: "Collapsible content disclosure panels.", status: "stable" },
       { name: "Avatar", href: "/components/avatar", description: "Profile photos, initials fallbacks, and avatar stacks.", status: "stable" },
       { name: "Calendar", href: "/components/calendar", description: "Full month event grid with date range marking.", status: "new" },

@@ -95,10 +95,21 @@
   position: absolute;
   top: 8px;
   right: 8px;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  min-block-size: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  line-height: 0;
   border-radius: 50%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   background-color: var(--cinder-border);
@@ -106,13 +117,17 @@
   color: var(--cinder-muted);
   cursor: pointer;
   outline: none;
-  transition: all 120ms ease;
+  transition: background-color 120ms ease, color 120ms ease;
   z-index: 2;
 }
 
 .cinder-textarea-clear-btn:hover {
   background-color: var(--cinder-primary);
   color: #ffffff;
+}
+
+.cinder-textarea-clear-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--cinder-bg), 0 0 0 4px var(--cinder-primary);
 }
 
 /* Character Counter */

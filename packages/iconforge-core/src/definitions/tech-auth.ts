@@ -1,0 +1,141 @@
+import type { IconDefinition } from "../types";
+import { createTechIcons, type TechIconSpec } from "./tech-builder";
+
+const AUTH_SPECS: readonly TechIconSpec[] = [
+  {
+    name: "auth0",
+    label: "Auth0",
+    category: "cybersecurity",
+    tags: ["okta", "iam", "oauth", "oidc", "sso"],
+    aliases: ["auth-zero"],
+    brandColor: "#eb5424",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M17.2 4H6.8L4.5 11l7.5 9.5L19.5 11 17.2 4z" } },
+      { tag: "path", attrs: { d: "M12 10.5 9.5 14h5L12 10.5zM9 4l3 6.5L15 4" } },
+    ],
+  },
+  {
+    name: "clerk",
+    label: "Clerk",
+    category: "cybersecurity",
+    tags: ["authentication", "user-management", "nextjs", "react"],
+    aliases: ["clerk-dev"],
+    brandColor: "#6c47ff",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M15 6.8a6.8 6.8 0 1 0 0 10.4" } },
+      { tag: "circle", attrs: { cx: 12, cy: 12, r: 2.8 } },
+      { tag: "circle", attrs: { cx: 17.2, cy: 8.5, r: 1.4, fill: "currentColor", stroke: "none" } },
+    ],
+  },
+  {
+    name: "okta",
+    label: "Okta",
+    category: "cybersecurity",
+    tags: ["sso", "identity", "saml", "enterprise"],
+    aliases: ["okta-iam"],
+    brandColor: "#007dc1",
+    filledMode: "bold",
+    outline: [
+      { tag: "circle", attrs: { cx: 12, cy: 12, r: 8.5 } },
+      { tag: "circle", attrs: { cx: 12, cy: 12, r: 3.8 } },
+    ],
+  },
+  {
+    name: "ory",
+    label: "Ory",
+    category: "cybersecurity",
+    tags: ["kratos", "hydra", "keto", "zero-trust"],
+    aliases: ["ory-kratos"],
+    brandColor: "#4f46e5",
+    filledMode: "bold",
+    outline: [
+      { tag: "circle", attrs: { cx: 12, cy: 12, r: 8.5 } },
+      { tag: "path", attrs: { d: "M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4" } },
+    ],
+  },
+  {
+    name: "firebase-auth",
+    label: "Firebase Auth",
+    category: "cybersecurity",
+    tags: ["google", "authentication", "oauth", "firebase"],
+    aliases: ["fb-auth"],
+    brandColor: "#eab308",
+    secondaryColor: "#f59e0b",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M5 17 7.5 4.8l3.8 5.2L15 5l4 12-7 3.8L5 17z" } },
+      { tag: "circle", attrs: { cx: 12, cy: 13.5, r: 2 } },
+    ],
+  },
+  {
+    name: "supabase-auth",
+    label: "Supabase Auth",
+    category: "cybersecurity",
+    tags: ["gotrue", "postgres", "rls", "auth"],
+    aliases: ["gotrue"],
+    brandColor: "#3ecf8e",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M13 3.5 5 13.8h7l-1 6.7 8-10.3h-7l1-6.7z" } },
+      { tag: "circle", attrs: { cx: 17.5, cy: 17.5, r: 2.8 } },
+    ],
+  },
+  {
+    name: "entra-id",
+    label: "Entra",
+    category: "cybersecurity",
+    tags: ["microsoft", "azure-ad", "sso", "identity"],
+    aliases: ["entra", "azure-ad"],
+    brandColor: "#0078d4",
+    secondaryColor: "#38bdf8",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M12 3.5 3.5 14.5 12 20.5l8.5-6L12 3.5z" } },
+      { tag: "path", attrs: { d: "M12 3.5 7.8 14.5 12 20.5M12 3.5l4.2 11L12 20.5" } },
+    ],
+  },
+  {
+    name: "workos",
+    label: "WorkOS",
+    category: "cybersecurity",
+    tags: ["enterprise-sso", "scim", "directory-sync"],
+    aliases: ["work-os"],
+    brandColor: "#6363f1",
+    filledMode: "bold",
+    outline: [
+      { tag: "path", attrs: { d: "M5 7.5 9.5 17 12 11.2 14.5 17 19 7.5" } },
+      { tag: "circle", attrs: { cx: 12, cy: 7, r: 1.4, fill: "currentColor", stroke: "none" } },
+    ],
+  },
+  {
+    name: "descope",
+    label: "Descope",
+    category: "cybersecurity",
+    tags: ["ciam", "auth-flows", "passkeys", "sso"],
+    aliases: ["descope-auth"],
+    brandColor: "#38bdf8",
+    filledMode: "bold",
+    outline: [
+      { tag: "circle", attrs: { cx: 12, cy: 12, r: 8.5 } },
+      { tag: "path", attrs: { d: "M9.2 8.2v7.6h3.3a3.8 3.8 0 0 0 0-7.6H9.2z" } },
+    ],
+  },
+  {
+    name: "opa",
+    label: "OPA",
+    category: "cybersecurity",
+    tags: ["open-policy-agent", "rego", "cncf", "rbac"],
+    aliases: ["open-policy-agent", "rego"],
+    brandColor: "#566366",
+    secondaryColor: "#7d9199",
+    filledMode: "bold",
+    outline: [
+      { tag: "circle", attrs: { cx: 12, cy: 12, r: 8.5 } },
+      { tag: "path", attrs: { d: "M8 10h8M9 14h6M12 6v12" } },
+    ],
+  },
+];
+
+export const TECH_AUTH_ICONS: IconDefinition[] = createTechIcons(AUTH_SPECS);

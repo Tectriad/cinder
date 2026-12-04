@@ -260,3 +260,48 @@
   margin-bottom: 14px;
   line-height: 1.4;
 }
+
+/* ==========================================================================
+   Responsive Mobile Wrapping (Opt-in via wrap={true}) & Card Refinements
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .cinder-form-wrap .cinder-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .cinder-form-wrap .cinder-grid-item {
+    grid-column: 1 / -1 !important;
+  }
+
+  .cinder-form-wrap .cinder-form-layout-horizontal {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .cinder-form-wrap .cinder-form-layout-horizontal .cinder-form-label-row {
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .cinder-form-header-content {
+    padding: 18px 16px;
+  }
+
+  .cinder-form-header-title-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cinder-form-header-title {
+    font-size: 20px;
+  }
+
+  .cinder-form-question-card {
+    padding: 16px;
+  }
+}

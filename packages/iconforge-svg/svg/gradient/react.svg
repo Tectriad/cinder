@@ -5,8 +5,8 @@
       <stop offset="100%" stop-color="#8b5cf6" />
     </linearGradient>
   </defs>
-  <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(30 12 12)" fill="none" stroke="url(#iconforge-grad-react)" strokeWidth="2" />
-  <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(90 12 12)" fill="none" stroke="url(#iconforge-grad-react)" strokeWidth="2" />
-  <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(150 12 12)" fill="none" stroke="url(#iconforge-grad-react)" strokeWidth="2" />
-  <circle cx="12" cy="12" r="2" fill="url(#iconforge-grad-react)" />
+  <ellipse cx="12" cy="12" rx="10" ry="4.2" fill="none" stroke="url(#iconforge-grad-react)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M7 3.34 A10 4.2 60 1 0 17 20.66 A10 4.2 60 1 0 7 3.34 Z" fill="none" stroke="url(#iconforge-grad-react)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M17 3.34 A10 4.2 120 1 0 7 20.66 A10 4.2 120 1 0 17 3.34 Z" fill="none" stroke="url(#iconforge-grad-react)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="12" cy="12" r="2.5" fill="url(#iconforge-grad-react)" />
 </svg>
