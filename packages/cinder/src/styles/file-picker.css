@@ -25,6 +25,7 @@
   justify-content: center;
   gap: 12px;
   width: 100%;
+  box-sizing: border-box;
   padding: 36px 24px;
   border: 1.5px dashed var(--cinder-border);
   border-radius: 8px;
@@ -259,4 +260,45 @@
 .cinder-file-action-btn.cinder-file-remove-btn:hover {
   background-color: rgba(239, 68, 68, 0.15);
   color: #ef4444;
+}
+
+@media (max-width: 640px) {
+  .cinder-file-trigger {
+    max-width: 100%;
+  }
+
+  .cinder-file-dragger {
+    padding: 24px 16px;
+    gap: 10px;
+  }
+
+  .cinder-file-dragger-title {
+    font-size: 14px;
+  }
+
+  .cinder-file-dragger-desc {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .cinder-file-list-item {
+    gap: 10px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+  }
+
+  .cinder-file-item-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cinder-file-item-header {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+
+  .cinder-file-action-btn {
+    width: 28px;
+    height: 28px;
+  }
 }

@@ -74,6 +74,12 @@ export const FORM_PROPS: ApiPropItem[] = [
     default: "12",
   },
   {
+    property: "wrap",
+    description: "When true, left-right multi-column fields and horizontal label/control pairs automatically wrap into stacked rows on mobile viewports (<= 768px)",
+    type: "boolean",
+    default: "false",
+  },
+  {
     property: "gap",
     description: "Spatial gap between form rows and columns",
     type: "number | string",

@@ -1,7 +1,23 @@
-import { useState, useMemo, type ReactElement } from "react";
+import { useState, useEffect, useMemo, type ReactElement } from "react";
 import { Link } from "react-router-dom";
-import { Sun, Moon } from "lucide-react";
-import { IconButton, useCinderTheme } from "@cinder-ui/core";
+import {
+  AISparkle,
+  ArrowLeft,
+  ArrowRight,
+  ExternalLink,
+  Home,
+  Menu,
+  Tag,
+  XClose,
+} from "@tec-triad/iconforge-react";
+import {
+  IconButton,
+  CDSunIcon,
+  CDMoonIcon,
+  CDLayersIcon,
+  CDBoxIcon,
+  useCinderTheme,
+} from "@cinder-ui/core";
 import {
   ALL_ICONS,
   getCategoryById,
@@ -28,6 +44,17 @@ import type {
 export function IconExplorerPage(): ReactElement {
   const { resolvedMode, setMode } = useCinderTheme();
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+
+  useEffect((): (() => void) => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return (): void => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const [state, setState] = useState<IconExplorerState>({
     searchTerm: "",
@@ -164,17 +191,7 @@ export function IconExplorerPage(): ReactElement {
       <header className="icon-studio-navbar">
         <div className="icon-studio-nav-left">
           <Link to="/" className="icon-studio-back-link">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
+            <ArrowLeft size={16} aria-hidden="true" />
             <span>Cinder</span>
           </Link>
         </div>
@@ -187,7 +204,7 @@ export function IconExplorerPage(): ReactElement {
         {/* Nav Right Links & Theme Toggle */}
         <div className="icon-studio-nav-right">
           <IconButton
-            icon={resolvedMode === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            icon={resolvedMode === "dark" ? <CDSunIcon size={16} /> : <CDMoonIcon size={16} />}
             aria-label={`Switch to ${resolvedMode === "dark" ? "light" : "dark"} mode`}
             variant="ghost"
             size="sm"
@@ -198,15 +215,75 @@ export function IconExplorerPage(): ReactElement {
             Cinder Docs
           </Link>
           <a
-            href="https://github.com"
+            href="https://github.com/Tectriad/cinder"
             target="_blank"
             rel="noreferrer"
             className="icon-studio-github-btn"
           >
             GitHub
           </a>
+          <button
+            type="button"
+            className="icon-studio-mobile-menu-btn"
+            onClick={(): void => setIsMobileMenuOpen((prev: boolean): boolean => !prev)}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="icon-studio-mobile-nav-drawer"
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {isMobileMenuOpen ? <XClose size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          </button>
         </div>
       </header>
+
+      {/* Mobile Header Drawer */}
+      {isMobileMenuOpen && (
+        <div
+          id="icon-studio-mobile-nav-drawer"
+          className="icon-studio-mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="IconForge Navigation"
+        >
+          <nav className="icon-studio-mobile-nav-links" aria-label="Mobile IconForge Menu">
+            <Link to="/" className="icon-studio-mobile-nav-link" onClick={(): void => setIsMobileMenuOpen(false)}>
+              <Home size={16} aria-hidden="true" />
+              <span>Home</span>
+              <ArrowRight size={14} className="icon-studio-mobile-nav-arrow" aria-hidden="true" />
+            </Link>
+            <Link to="/components/overview" className="icon-studio-mobile-nav-link" onClick={(): void => setIsMobileMenuOpen(false)}>
+              <CDBoxIcon size={16} aria-hidden="true" />
+              <span>Components Overview</span>
+              <ArrowRight size={14} className="icon-studio-mobile-nav-arrow" aria-hidden="true" />
+            </Link>
+            <Link to="/components/icon" className="icon-studio-mobile-nav-link" onClick={(): void => setIsMobileMenuOpen(false)}>
+              <AISparkle size={16} color="var(--cinder-primary)" aria-hidden="true" />
+              <span>IconForge Documentation</span>
+              <ArrowRight size={14} className="icon-studio-mobile-nav-arrow" aria-hidden="true" />
+            </Link>
+            <Link to="/tokens" className="icon-studio-mobile-nav-link" onClick={(): void => setIsMobileMenuOpen(false)}>
+              <CDLayersIcon size={16} aria-hidden="true" />
+              <span>Design Tokens</span>
+              <ArrowRight size={14} className="icon-studio-mobile-nav-arrow" aria-hidden="true" />
+            </Link>
+            <Link to="/release-notes" className="icon-studio-mobile-nav-link" onClick={(): void => setIsMobileMenuOpen(false)}>
+              <Tag size={16} aria-hidden="true" />
+              <span>Release Notes</span>
+              <ArrowRight size={14} className="icon-studio-mobile-nav-arrow" aria-hidden="true" />
+            </Link>
+            <a
+              href="https://github.com/Tectriad/cinder"
+              target="_blank"
+              rel="noreferrer"
+              className="icon-studio-mobile-nav-link"
+              onClick={(): void => setIsMobileMenuOpen(false)}
+            >
+              <ExternalLink size={16} aria-hidden="true" />
+              <span>GitHub Repository</span>
+              <ArrowRight size={14} className="icon-studio-mobile-nav-arrow" aria-hidden="true" />
+            </a>
+          </nav>
+        </div>
+      )}
 
       {/* Main Content Area */}
       <main className="icon-studio-main">

@@ -22,6 +22,8 @@
   background-color: var(--cinder-surface);
   position: relative;
   overflow: visible;
+  min-width: 0;
+  max-width: 100%;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -276,10 +278,37 @@
   .cinder-sidebar {
     display: none;
   }
-  .cinder-main-content {
-    padding: 24px;
-  }
   .cinder-demos-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cinder-demo-preview {
+    padding: 20px 14px;
+  }
+
+  .cinder-demo-meta {
+    padding: 14px;
+  }
+
+  .cinder-demo-title {
+    padding-right: 68px;
+  }
+
+  .cinder-demo-code-wrapper {
+    padding: 12px 14px;
+  }
+
+  .cinder-api-section {
+    margin-top: 32px;
+  }
+
+  .cinder-api-title {
+    font-size: 18px;
+  }
+
+  .cinder-api-table {
+    font-size: 12px;
   }
 }

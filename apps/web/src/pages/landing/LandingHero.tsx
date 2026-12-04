@@ -1,8 +1,8 @@
 import { useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
-import { Button, Badge } from "@tec-triad/cinder-ui";
+import { Button, Badge, CDLayersIcon, CDCopyIcon } from "@tec-triad/cinder-ui";
 import { ALL_ICONS } from "@tec-triad/iconforge-core";
-import { Sparkles, ArrowRight, Layers, Copy, Check, Terminal } from "lucide-react";
+import { AISparkle, ArrowRight, Check, Terminal } from "@tec-triad/iconforge-react";
 
 type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
 
@@ -38,7 +38,7 @@ export function LandingHero(): ReactElement {
         {/* Pill Badge */}
         <div className="hero-pill-wrapper">
           <Badge variant="accent" size="md" dot pulse>
-            v0.1.2 Released &bull; 50+ Primitives &amp; IconForge
+            v0.2.0 Released &bull; 50+ Primitives &amp; IconForge
           </Badge>
         </div>
 
@@ -94,7 +94,7 @@ export function LandingHero(): ReactElement {
                 </>
               ) : (
                 <>
-                  <Copy size={14} aria-hidden="true" />
+                  <CDCopyIcon size={14} aria-hidden="true" />
                   <span className="hero-copy-label">Copy</span>
                 </>
               )}
@@ -119,7 +119,7 @@ export function LandingHero(): ReactElement {
             to="/icons"
             variant="glass"
             size="lg"
-            leftIcon={<Sparkles size={16} color="var(--cinder-primary)" aria-hidden="true" />}
+            leftIcon={<AISparkle size={16} color="var(--cinder-primary)" aria-hidden="true" />}
           >
             IconForge Studio
           </Button>
@@ -129,7 +129,7 @@ export function LandingHero(): ReactElement {
             to="/tokens"
             variant="outline"
             size="lg"
-            leftIcon={<Layers size={16} color="var(--cinder-muted)" aria-hidden="true" />}
+            leftIcon={<CDLayersIcon size={16} color="var(--cinder-muted)" aria-hidden="true" />}
           >
             Design Tokens
           </Button>

@@ -1,9 +1,8 @@
 import { useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { Card, Badge, Button } from "@tec-triad/cinder-ui";
-import { IconForge } from "@tec-triad/iconforge-react";
+import { IconForge, ArrowRight } from "@tec-triad/iconforge-react";
 import { ALL_ICONS, type IconVariant } from "@tec-triad/iconforge-core";
-import { ArrowRight } from "lucide-react";
 
 interface StyleOption {
   readonly id: IconVariant;

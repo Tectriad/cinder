@@ -11,17 +11,17 @@ import {
   Tag,
   Avatar,
   AvatarGroup,
+  CDRefreshIcon,
 } from "@tec-triad/cinder-ui";
 import {
   ShieldCheck,
-  Zap,
-  RotateCw,
+  Flash,
   Search,
-  CheckCircle2,
-  Sliders,
-  Code2,
+  CheckCircle,
+  SlidersHorizontal,
+  Code,
   Cpu,
-} from "lucide-react";
+} from "@tec-triad/iconforge-react";
 
 export function LandingLivePreview(): ReactElement {
   const [activeTab, setActiveTab] = useState<"preview" | "code">("preview");
@@ -108,7 +108,7 @@ export function LandingLivePreview(): ReactElement {
                   className={`preview-tab-btn ${activeTab === "preview" ? "preview-tab-btn-active" : ""}`}
                   onClick={() => setActiveTab("preview")}
                 >
-                  <Sliders size={13} aria-hidden="true" />
+                  <SlidersHorizontal size={13} aria-hidden="true" />
                   <span>Interactive UI</span>
                 </button>
                 <button
@@ -118,7 +118,7 @@ export function LandingLivePreview(): ReactElement {
                   className={`preview-tab-btn ${activeTab === "code" ? "preview-tab-btn-active" : ""}`}
                   onClick={() => setActiveTab("code")}
                 >
-                  <Code2 size={13} aria-hidden="true" />
+                  <Code size={13} aria-hidden="true" />
                   <span>JSX Source</span>
                 </button>
               </div>
@@ -254,9 +254,9 @@ export function LandingLivePreview(): ReactElement {
                         onClick={handleSimulateDeploy}
                         leftIcon={
                           isSuccess ? (
-                            <CheckCircle2 size={16} color="var(--cinder-success)" aria-hidden="true" />
+                            <CheckCircle size={16} color="var(--cinder-success)" aria-hidden="true" />
                           ) : (
-                            <Zap size={16} aria-hidden="true" />
+                            <Flash size={16} aria-hidden="true" />
                           )
                         }
                       >
@@ -275,7 +275,7 @@ export function LandingLivePreview(): ReactElement {
                           setWafProtection(true);
                           setSearchQuery("production-cluster-01");
                         }}
-                        leftIcon={<RotateCw size={14} aria-hidden="true" />}
+                        leftIcon={<CDRefreshIcon size={14} aria-hidden="true" />}
                       >
                         Reset
                       </Button>

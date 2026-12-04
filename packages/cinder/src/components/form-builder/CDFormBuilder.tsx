@@ -43,6 +43,7 @@ export const CDFormBuilder = forwardRef<CDFormBuilderRef, CDFormBuilderProps>(
       maxWidth,
       centered = false,
       columns = 12,
+      wrap = false,
       gap = 4,
       actions = { enabled: true },
       disabled = false,
@@ -242,6 +243,7 @@ export const CDFormBuilder = forwardRef<CDFormBuilderRef, CDFormBuilderProps>(
           `cinder-form-variant-${variant}`,
           isStraight && "cinder-form-layout-straight",
           (centered || isCardMode) && "cinder-form-builder-centered",
+          wrap && "cinder-form-wrap",
           className
         )}
         style={containerStyle}

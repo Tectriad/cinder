@@ -227,7 +227,7 @@ export default () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ display: 'flex', gap: '8px' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
         <Button size="sm" onClick={() => setFiles([])}>Clear All</Button>
       </div>
 
@@ -244,7 +244,7 @@ export default () => {
 };`}
           >
             <div style={{ display: "flex", flexDirection: "column", gap: "16px", width: "100%", maxWidth: "560px" }}>
-              <div style={{ display: "flex", gap: "8px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                 <Button
                   size="sm"
                   variant="secondary"

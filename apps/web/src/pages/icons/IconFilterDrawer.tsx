@@ -1,6 +1,12 @@
 import { useState, type ChangeEvent, type ReactElement } from "react";
-import { Check, Layers, RotateCcw, Search, Star, X } from "lucide-react";
-import { CDButton, CDDrawer } from "@cinder-ui/core";
+import { Check, Search, XClose } from "@tec-triad/iconforge-react";
+import {
+  CDButton,
+  CDDrawer,
+  CDLayersIcon,
+  CDRefreshIcon,
+  CDStarIcon,
+} from "@cinder-ui/core";
 import {
   ALL_ICONS,
   type IconCategory,
@@ -89,7 +95,7 @@ export function IconFilterDrawer({
               onResetAll();
             }}
           >
-            <RotateCcw size={13} aria-hidden="true" />
+            <CDRefreshIcon size={13} aria-hidden="true" />
             <span>Reset All</span>
           </CDButton>
         )}
@@ -149,9 +155,9 @@ export function IconFilterDrawer({
                 >
                   <span className="icon-drawer-collection-left">
                     {isFav ? (
-                      <Star size={13} className="icon-drawer-star-icon" aria-hidden="true" />
+                      <CDStarIcon size={13} className="icon-drawer-star-icon" aria-hidden="true" />
                     ) : (
-                      <Layers size={13} className="icon-drawer-layer-icon" aria-hidden="true" />
+                      <CDLayersIcon size={13} className="icon-drawer-layer-icon" aria-hidden="true" />
                     )}
                     <span className="icon-drawer-collection-name">{col.shortLabel}</span>
                   </span>
@@ -194,7 +200,7 @@ export function IconFilterDrawer({
                   onClick={(): void => setCategoryQuery("")}
                   aria-label="Clear category search"
                 >
-                  <X size={13} aria-hidden="true" />
+                  <XClose size={13} aria-hidden="true" />
                 </button>
               )}
             </div>

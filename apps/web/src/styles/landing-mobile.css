@@ -9,7 +9,7 @@
   }
 }
 
-:where(button:not(.cinder-switch, .cinder-sidebar-collapse-btn, .cinder-docs-sidebar-edge-toggle, .cinder-icon-btn, .cinder-icon-button, .icon-swatch-circle, .icon-canvas-dot, .icon-batch-checkbox, .icon-fav-btn, .icon-size-pill, .icon-pg-bg-btn, .token-search-clear-btn), .matrix-pill-btn, .hero-install-tab, .mobile-menu-toggle-btn) {
+:where(button:not(.cinder-switch, .cinder-sidebar-collapse-btn, .cinder-docs-sidebar-edge-toggle, .cinder-docs-sidebar-search-clear, .cinder-textarea-clear-btn, .cinder-select-clear-btn, .cinder-datepicker-clear-btn, .cinder-phone-clear-btn, .cinder-address-clear-btn, .cinder-multiselect-clear-btn, .cinder-file-action-btn, .cinder-file-card-action-btn, .cinder-file-preview-btn, .cinder-demo-action-btn, .matrix-pill-btn, .iconforge-style-btn, .cinder-icon-btn, .cinder-icon-button, .icon-swatch-circle, .icon-canvas-dot, .icon-batch-checkbox, .icon-fav-btn, .icon-size-pill, .icon-pg-bg-btn, .icon-search-clear-btn, .icon-filter-trigger-clear, .icon-drawer-search-clear, .token-search-clear-btn), .hero-install-tab, .mobile-menu-toggle-btn) {
   min-block-size: var(--target-size);
 }
 
@@ -425,6 +425,26 @@
   .iconforge-studio-callout .cinder-btn {
     width: 100%;
   }
+  .matrix-pills-row {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .matrix-pill-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+    gap: 6px;
+    min-height: 36px;
+  }
+  .matrix-pill-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+  .iconforge-styles-pills {
+    border-radius: 14px;
+    padding: 6px;
+    gap: 4px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -442,18 +462,28 @@
     gap: 8px;
   }
   .matrix-pills-row {
-    justify-content: flex-start;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 8px;
-    -webkit-overflow-scrolling: touch;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 8px;
+    padding-bottom: 0;
+  }
+  .matrix-pill-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+    gap: 6px;
+    min-height: 36px;
+  }
+  .matrix-pill-badge {
+    font-size: 10px;
+    padding: 2px 6px;
   }
   .iconforge-styles-pills {
-    justify-content: flex-start;
-    overflow-x: auto;
-    flex-wrap: nowrap;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow-x: visible;
     padding: 6px;
     width: 100%;
-    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
   }
 }

@@ -63,6 +63,7 @@ const MultiSelectProDocPage = lazy(() => import("./pages/components/MultiSelectP
 const OTPInputDocPage = lazy(() => import("./pages/components/OTPInputDocPage").then((m) => ({ default: m.OTPInputDocPage })));
 const FeedbackDocPage = lazy(() => import("./pages/components/FeedbackDocPage").then((m) => ({ default: m.FeedbackDocPage })));
 const PromptInputDocPage = lazy(() => import("./pages/components/PromptInputDocPage").then((m) => ({ default: m.PromptInputDocPage })));
+const TimelineDocPage = lazy(() => import("./pages/components/TimelineDocPage").then((m) => ({ default: m.TimelineDocPage })));
 const ReleaseNotesPage = lazy(() => import("./pages/releases/ReleaseNotesPage").then((m) => ({ default: m.ReleaseNotesPage })));
 
 function RouteLoadingFallback(): ReactElement {
@@ -193,6 +194,7 @@ export function App(): ReactElement {
               <Route path="multi-select-pro" element={<MultiSelectProDocPage />} />
               <Route path="prompt-input" element={<PromptInputDocPage />} />
               <Route path="ai-prompt" element={<PromptInputDocPage />} />
+              <Route path="timeline" element={<TimelineDocPage />} />
               <Route path="otp-input" element={<OTPInputDocPage />} />
               <Route path="feedback" element={<FeedbackDocPage />} />
               <Route path="rating" element={<FeedbackDocPage />} />

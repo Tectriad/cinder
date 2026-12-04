@@ -1,5 +1,5 @@
 import type { ChangeEvent, ReactElement } from "react";
-import { SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, XClose } from "@tec-triad/iconforge-react";
 import { ALL_ICONS } from "@tec-triad/iconforge-core";
 
 interface IconToolbarProps {
@@ -27,19 +27,7 @@ export function IconToolbar({
     <div className="icon-toolbar-root icon-toolbar-compact">
       <div className="icon-toolbar-search-row">
         <div className="icon-search-input-wrapper">
-          <svg
-            className="icon-search-icon"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
+          <Search className="icon-search-icon" size={18} aria-hidden="true" />
           <input
             type="text"
             className="icon-search-input"
@@ -54,18 +42,7 @@ export function IconToolbar({
               onClick={(): void => onSearchChange("")}
               aria-label="Clear search"
             >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
+              <XClose size={14} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -91,7 +68,7 @@ export function IconToolbar({
               title="Reset filters and appearance"
               aria-label="Reset filters and appearance"
             >
-              <X size={13} aria-hidden="true" />
+              <XClose size={13} aria-hidden="true" />
             </button>
           )}
         </div>

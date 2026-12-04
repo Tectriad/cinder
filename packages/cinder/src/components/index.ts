@@ -52,3 +52,4 @@ export * from "./otp-input";
 export * from "./feedback";
 export * from "./icon-forge";
 export * from "./prompt-input";
+export * from "./timeline";

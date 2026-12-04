@@ -10,6 +10,7 @@
 @import "./styles/landing-theming.css";
 @import "./styles/landing-mobile.css";
 @import "./styles/docs-layout.css";
+@import "./styles/docs-mobile.css";
 @import "./styles/docs-sidebar.css";
 @import "./styles/docs-demos.css";
 @import "./styles/tokens-table.css";

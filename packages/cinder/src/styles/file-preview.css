@@ -371,3 +371,80 @@
 .cinder-file-preview-download-btn:hover {
   background-color: var(--cinder-hover);
 }
+
+@media (hover: none), (max-width: 640px) {
+  .cinder-file-card-mask {
+    opacity: 1;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.8) 0%,
+      rgba(0, 0, 0, 0.28) 55%,
+      transparent 100%
+    );
+    backdrop-filter: none;
+    align-items: flex-end;
+    padding-bottom: 6px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cinder-file-preview-overlay {
+    padding: 10px;
+  }
+
+  .cinder-file-preview-container {
+    max-height: 94vh;
+    border-radius: 10px;
+  }
+
+  .cinder-file-preview-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .cinder-file-preview-meta {
+    flex: 1 1 100%;
+  }
+
+  .cinder-file-preview-actions {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .cinder-file-preview-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cinder-file-preview-body {
+    min-height: 220px;
+    padding: 12px;
+  }
+
+  .cinder-file-preview-img {
+    max-height: calc(90vh - 160px);
+  }
+}
+
+@media (max-width: 480px) {
+  .cinder-file-list-picture-card {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cinder-file-card-item,
+  .cinder-file-card-upload-btn {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .cinder-file-card-fallback-name {
+    max-width: 100%;
+    padding: 0 4px;
+  }
+}

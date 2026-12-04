@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
-import { Badge } from "@tec-triad/cinder-ui";
-import { ArrowRight, Calendar, Layers, Tag } from "lucide-react";
+import { Badge, CDLayersIcon } from "@tec-triad/cinder-ui";
+import { ArrowRight, Calendar, Tag } from "@tec-triad/iconforge-react";
 import {
   RELEASE_NOTES,
   type ReleaseChangeItem,
@@ -188,7 +188,7 @@ export function ReleaseNotesPage(): ReactElement {
 
                       {change.packages && change.packages.length > 0 && (
                         <div className="cinder-release-change-packages">
-                          <Layers size={12} aria-hidden="true" />
+                          <CDLayersIcon size={12} aria-hidden="true" />
                           {change.packages.map((pkg: string) => (
                             <code key={pkg} className="cinder-release-pkg-pill">
                               {pkg}

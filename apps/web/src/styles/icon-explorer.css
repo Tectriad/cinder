@@ -232,3 +232,111 @@
   background-color: #ffffff;
   color: #09090b;
 }
+
+/* Mobile Header Toggle & Drawer */
+.icon-studio-mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--cinder-border, #27272a);
+  background-color: var(--cinder-surface, #121215);
+  color: var(--cinder-text, #fafafa);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.icon-studio-mobile-menu-btn:hover {
+  border-color: var(--cinder-primary, #3b82f6);
+  background-color: var(--cinder-surface-hover, #1a1a1f);
+}
+
+.icon-studio-mobile-nav-drawer {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  background-color: var(--cinder-surface, #121215);
+  border-bottom: 1px solid var(--cinder-border, #27272a);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+  padding: 14px 16px 20px;
+  z-index: 60;
+}
+
+.icon-studio-mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.icon-studio-mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--cinder-bg, #09090b);
+  border: 1px solid var(--cinder-border, #27272a);
+  color: var(--cinder-text, #fafafa);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 42px;
+  box-sizing: border-box;
+}
+
+.icon-studio-mobile-nav-link:hover {
+  border-color: var(--cinder-primary, #3b82f6);
+  background-color: var(--cinder-surface-hover, #1a1a1f);
+}
+
+.icon-studio-mobile-nav-arrow {
+  margin-left: auto;
+  color: var(--cinder-muted, #a1a1aa);
+}
+
+@media (max-width: 768px) {
+  .icon-studio-navbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .icon-studio-secondary-link,
+  .icon-studio-github-btn {
+    display: none;
+  }
+
+  .icon-studio-mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .icon-studio-brand-title {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 480px) {
+  .icon-studio-navbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .icon-studio-back-link {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+
+  .icon-studio-brand-title {
+    font-size: 13px;
+  }
+
+  .icon-studio-nav-right {
+    gap: 6px;
+  }
+}

@@ -23,6 +23,7 @@
 .matrix-pill-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 8px 16px;
   background-color: var(--cinder-surface);
@@ -31,6 +32,8 @@
   color: var(--cinder-muted);
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: all 0.16s ease;
 }
@@ -51,8 +54,11 @@
   font-size: 11px;
   font-family: var(--cinder-font-mono);
   background: rgba(0, 0, 0, 0.2);
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 9999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.2;
 }
 
 [data-theme="light"] .matrix-pill-badge {
@@ -160,6 +166,8 @@
   color: var(--cinder-muted);
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: all 0.15s ease;
 }

@@ -88,6 +88,25 @@ export const PART2_CATEGORIES: CatalogCategory[] = [
         ),
       },
       {
+        name: "CDTimeline",
+        subtitle: "Chronological rail",
+        desc: "Vertical, alternating, and horizontal event timeline with semantic markers.",
+        path: "/components/timeline",
+        badge: "New",
+        preview: (
+          <div style={{ display: "flex", flexDirection: "column", gap: "5px", width: "110px", fontSize: "9px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "var(--cinder-success, #22c55e)" }} />
+              <span>CI Verified</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "var(--cinder-primary)" }} />
+              <span>Deployed Live</span>
+            </div>
+          </div>
+        ),
+      },
+      {
         name: "CDAccordion",
         subtitle: "Collapsible panels",
         desc: "Collapsible panel stack for organizing dense content and FAQs.",

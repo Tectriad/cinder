@@ -1,7 +1,23 @@
 import { useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
-import { Card, CardTitle, CardDescription, Badge, Button, useCinderTheme } from "@tec-triad/cinder-ui";
-import { ArrowRight, Copy, Check, Sparkles, Layers, Sliders, Server, Zap } from "lucide-react";
+import {
+  Card,
+  CardTitle,
+  CardDescription,
+  Badge,
+  Button,
+  useCinderTheme,
+  CDCopyIcon,
+  CDLayersIcon,
+} from "@tec-triad/cinder-ui";
+import {
+  ArrowRight,
+  Check,
+  AISparkle,
+  SlidersHorizontal,
+  Server,
+  Flash,
+} from "@tec-triad/iconforge-react";
 
 interface ThemePreset {
   readonly id: string;
@@ -222,7 +238,7 @@ export function LandingTokensSection(): ReactElement {
                         color: "#ffffff",
                       }}
                     >
-                      <Zap size={14} aria-hidden="true" />
+                      <Flash size={14} aria-hidden="true" />
                       <span>Deploy Cluster</span>
                     </button>
                     <button
@@ -256,7 +272,7 @@ export function LandingTokensSection(): ReactElement {
                       </>
                     ) : (
                       <>
-                        <Copy size={13} aria-hidden="true" />
+                        <CDCopyIcon size={13} aria-hidden="true" />
                         <span>Copy</span>
                       </>
                     )}
@@ -289,7 +305,7 @@ export function LandingTokensSection(): ReactElement {
           <div className="theme-pillars-grid">
             <Card variant="surface" className="theme-pillar-card">
               <div className="theme-pillar-icon">
-                <Sparkles size={20} color="var(--cinder-primary)" aria-hidden="true" />
+                <AISparkle size={20} color="var(--cinder-primary)" aria-hidden="true" />
               </div>
               <CardTitle className="theme-pillar-title">Zero Runtime Overhead</CardTitle>
               <CardDescription className="theme-pillar-desc">
@@ -299,7 +315,7 @@ export function LandingTokensSection(): ReactElement {
 
             <Card variant="surface" className="theme-pillar-card">
               <div className="theme-pillar-icon">
-                <Layers size={20} color="var(--cinder-primary)" aria-hidden="true" />
+                <CDLayersIcon size={20} color="var(--cinder-primary)" aria-hidden="true" />
               </div>
               <CardTitle className="theme-pillar-title">Dark &amp; Light Duality</CardTitle>
               <CardDescription className="theme-pillar-desc">
@@ -309,7 +325,7 @@ export function LandingTokensSection(): ReactElement {
 
             <Card variant="surface" className="theme-pillar-card">
               <div className="theme-pillar-icon">
-                <Sliders size={20} color="var(--cinder-primary)" aria-hidden="true" />
+                <SlidersHorizontal size={20} color="var(--cinder-primary)" aria-hidden="true" />
               </div>
               <CardTitle className="theme-pillar-title">Enterprise Custom Themes</CardTitle>
               <CardDescription className="theme-pillar-desc">

@@ -1,5 +1,5 @@
 import { useState, type ReactElement } from "react";
-import { CDFormBuilder, FormBuilder } from "@cinder-ui/core";
+import { CDButton, CDFormBuilder, FormBuilder } from "@cinder-ui/core";
 import { DemoCard } from "../../components/DemoCard";
 import { ApiTable } from "../../components/ApiTable";
 import {
@@ -20,6 +20,7 @@ export function FormBuilderDocPage(): ReactElement {
   const [submittedData, setSubmittedData] = useState<string | null>(null);
   const [surveyData, setSurveyData] = useState<string | null>(null);
   const [conditionalData, setConditionalData] = useState<string | null>(null);
+  const [wrapOnMobile, setWrapOnMobile] = useState<boolean>(true);
 
   return (
     <div className="cinder-doc-page">
@@ -145,12 +146,13 @@ export default () => (
           <DemoCard
             fullWidth
             title="Comprehensive Multi-Field Grid Form"
-            description="Complete enterprise deployment form demonstrating Text, Decimal, Select, MultiSelect, Radio, DatePicker, Switch, Slider, and FileUpload controls."
+            description="Complete enterprise deployment form demonstrating left-right two-column grid fields with mobile wrap={true} stacking and full input suite."
             code={`import { FormBuilder } from '@cinder-ui/core';
 
 export default () => (
   <FormBuilder
     fields={fields}
+    wrap
     actions={{
       align: 'between',
       showSubmit: true,
@@ -164,8 +166,22 @@ export default () => (
 );`}
           >
             <div style={{ width: "100%" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", marginBottom: "16px" }}>
+                <CDButton
+                  size="xs"
+                  variant={wrapOnMobile ? "primary" : "secondary"}
+                  onClick={(): void => setWrapOnMobile((prev: boolean): boolean => !prev)}
+                >
+                  wrap: {wrapOnMobile ? "true" : "false"}
+                </CDButton>
+                <span style={{ fontSize: "12px", color: "var(--cinder-muted)" }}>
+                  Stacks left-right <code>colSpan: 6</code> fields on mobile viewports (&le; 768px) when enabled.
+                </span>
+              </div>
+
               <FormBuilder
                 fields={COMPREHENSIVE_FIELDS}
+                wrap={wrapOnMobile}
                 actions={ACTION_BUTTONS_CONFIG}
                 onSubmit={(values) => {
                   setSubmittedData(JSON.stringify(values, null, 2));
@@ -207,6 +223,7 @@ export default () => <CDFormBuilder fields={fields} />;`}
             <div style={{ width: "100%" }}>
               <CDFormBuilder
                 fields={REGEX_VALIDATION_FIELDS}
+                wrap
                 actions={{
                   align: "right",
                   showSubmit: true,
@@ -242,6 +259,7 @@ export default () => <FormBuilder fields={fields} />;`}
             <div style={{ width: "100%" }}>
               <FormBuilder
                 fields={CONDITIONAL_FIELDS}
+                wrap
                 actions={{
                   align: "left",
                   showSubmit: true,

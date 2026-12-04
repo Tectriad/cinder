@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { Code, Check, Copy } from "lucide-react";
+import { CDCopyIcon } from "@cinder-ui/core";
+import { Code, Check } from "@tec-triad/iconforge-react";
 
 export interface DemoCardProps {
   id?: string;
@@ -53,7 +54,7 @@ export function DemoCard({
             title={copied ? "Copied code!" : "Copy code"}
             aria-label="Copy code"
           >
-            {copied ? <Check size={14} color="var(--cinder-success)" /> : <Copy size={14} />}
+            {copied ? <Check size={14} color="var(--cinder-success)" aria-hidden="true" /> : <CDCopyIcon size={14} aria-hidden="true" />}
           </button>
           <button
             type="button"

@@ -25,17 +25,27 @@ export interface ReleaseNoteEntry {
 export const RELEASE_NOTES: readonly ReleaseNoteEntry[] = [
   {
     version: "0.2.0",
-    date: "2026-12-02",
-    title: "AI Prompt Composer & IconForge Explorer Revamp",
+    date: "2026-12-04",
+    title: "AI Prompt Composer, Timeline, Mobile Polish & IconForge Revamp",
     summary:
-      "Introduces the CDPromptInput AI chat composer, a streamlined full-width IconForge Explorer with slide-out filter drawer, and a curated geometric vector icon library.",
+      "Introduces CDPromptInput, CDTimeline, responsive mobile wrapping for FormBuilder and FilePicker, mobile navigation drawers across Docs and IconForge Explorer, and a curated 449-icon vector library.",
     isLatest: true,
     highlights: [
       "New CDPromptInput component with attachments, model picker, MCP connections, and token meter",
-      "Full-width IconForge grid with sticky search and slide-out Filters & Appearance drawer",
-      "449 geometric icons (2,694 SVGs) including 16 new Academic & Exam ERP icons",
+      "New CDTimeline component supporting vertical, alternate, and horizontal event rails",
+      "Mobile-first responsive adaptation for Docs header/sidebar, IconForge Explorer, FilePicker, and FormBuilder wrap",
+      "Full-width IconForge grid with sticky search, slide-out filter drawer, and 449 geometric icons (2,694 SVGs)",
     ],
     changes: [
+      {
+        kind: "feature",
+        title: "CDTimeline Chronological Event Rail",
+        summary:
+          "Added an accessible timeline primitive supporting declarative items array or <CDTimeline.Item> children, left/alternate/right alignments, horizontal milestone strips, solid/outline/soft semantic markers, custom icons, surface cards, and trailing pending indicators.",
+        href: "/components/timeline",
+        linkLabel: "View Timeline Docs",
+        packages: ["@tec-triad/cinder-ui", "@cinder-ui/web"],
+      },
       {
         kind: "feature",
         title: "CDPromptInput AI Chat Composer",
@@ -56,6 +66,24 @@ export const RELEASE_NOTES: readonly ReleaseNoteEntry[] = [
       },
       {
         kind: "improvement",
+        title: "CDFormBuilder Wrap Flag & Mobile Responsive Overhaul",
+        summary:
+          "Added opt-in wrap={true} support to CDFormBuilder so multi-column and horizontal forms stack cleanly on mobile viewports, adapted CDFilePicker dropzones, picture cards, and preview modal for touch devices, added mobile navigation drawers to Docs and IconForge Explorer headers, and dogfooded @tec-triad/iconforge-react icons across all pages.",
+        href: "/components/form-builder",
+        linkLabel: "View FormBuilder Docs",
+        packages: ["@tec-triad/cinder-ui", "@cinder-ui/web"],
+      },
+      {
+        kind: "fix",
+        title: "CDTextArea Circular Clear Button Geometry",
+        summary:
+          "Fixed an issue where coarse-pointer minimum button sizing rules stretched the CDTextArea clear button vertically into an oval shape.",
+        href: "/components/textarea",
+        linkLabel: "View TextArea Docs",
+        packages: ["@tec-triad/cinder-ui", "@cinder-ui/web"],
+      },
+      {
+        kind: "improvement",
         title: "IconForge Explorer Drawer & Sticky Search",
         summary:
           "Replaced the fixed left category sidebar and multi-row toolbar with a sticky single-row search header paired with a slide-out CDDrawer housing style variants, size and stroke sliders, colors, domain collections, and searchable categories in a grid-only layout.",
@@ -69,7 +97,7 @@ export const RELEASE_NOTES: readonly ReleaseNoteEntry[] = [
         summary:
           "Removed complex multi-bezier, mascot, and boxed-monogram tech icons so every remaining icon adheres to crisp 24x24 geometric construction across Outline, Filled, Duotone, Multicolor, Gradient, and Rounded variants.",
         href: "/icons",
-        linkLabel: "Browse 433 Icons",
+        linkLabel: "Browse 449 Icons",
         packages: [
           "@tec-triad/iconforge-core",
           "@tec-triad/iconforge-react",

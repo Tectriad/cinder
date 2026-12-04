@@ -1,7 +1,7 @@
 import { useState, useMemo, type ReactElement, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardTitle, CardDescription, Badge, Input } from "@tec-triad/cinder-ui";
-import { Search, ArrowRight } from "lucide-react";
+import { Search, ArrowRight } from "@tec-triad/iconforge-react";
 import type { ComponentCategory, ComponentMeta } from "./types";
 
 const CATEGORIES: readonly ComponentCategory[] = [
@@ -87,6 +87,7 @@ const CATEGORIES: readonly ComponentCategory[] = [
     badgeText: "8 Primitives",
     components: [
       { name: "Table", href: "/components/table", description: "Sortable, selectable data grid with sticky headers.", status: "stable" },
+      { name: "Timeline", href: "/components/timeline", description: "Chronological vertical, alternate, and horizontal event rails.", status: "new" },
       { name: "Accordion", href: "/components/accordion", description: "Collapsible content disclosure panels.", status: "stable" },
       { name: "Avatar", href: "/components/avatar", description: "Profile photos, initials fallbacks, and avatar stacks.", status: "stable" },
       { name: "Calendar", href: "/components/calendar", description: "Full month event grid with date range marking.", status: "new" },
