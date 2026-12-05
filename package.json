@@ -14,12 +14,22 @@
     "build:packages": "npm run build --workspace=@tec-triad/iconforge-core && npm run build --workspace=@tec-triad/iconforge-svg && npm run build --workspace=@tec-triad/iconforge-react && npm run build --workspace=@tec-triad/cinder-ui",
     "build:lib": "npm run build --workspace=@tec-triad/cinder-ui",
     "build:web": "npm run build --workspace=@cinder-ui/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "coverage:gate": "node scripts/check-coverage-gate.mjs",
     "publish:packages": "npm publish --workspace=@tec-triad/iconforge-core --access public && npm publish --workspace=@tec-triad/iconforge-svg --access public && npm publish --workspace=@tec-triad/iconforge-react --access public && npm publish --workspace=@tec-triad/cinder-ui --access public",
-    "typecheck": "npm run typecheck --workspace=@tec-triad/iconforge-core && npm run typecheck --workspace=@tec-triad/iconforge-react && npm run typecheck --workspace=@tec-triad/cinder-ui && npm run typecheck --workspace=@cinder-ui/web",
+    "typecheck": "npm run typecheck --workspace=@tec-triad/iconforge-core && npm run typecheck --workspace=@tec-triad/iconforge-react && npm run typecheck --workspace=@tec-triad/cinder-ui && npm run typecheck --workspace=@cinder-ui/web && npx tsc -p tests/tsconfig.json --noEmit",
     "clean": "rm -rf node_modules packages/*/dist packages/*/node_modules apps/*/dist apps/*/node_modules"
   },
   "devDependencies": {
-    "typescript": "^5.7.3"
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@vitest/coverage-v8": "^3.2.7",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.7"
   },
   "engines": {
     "node": ">=18.0.0"

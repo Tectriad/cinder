@@ -34,8 +34,8 @@ export const CDFilePicker = forwardRef<HTMLDivElement, CDFilePickerProps>(
     {
       value,
       fileList,
-      defaultValue = [],
-      defaultFileList = [],
+      defaultValue,
+      defaultFileList,
       onChange,
       onPreview,
       onRemove,
@@ -59,7 +59,7 @@ export const CDFilePicker = forwardRef<HTMLDivElement, CDFilePickerProps>(
   ): ReactElement => {
     const isControlled: boolean = value !== undefined || fileList !== undefined;
     const initialFiles: CDFileItem[] =
-      value || fileList || defaultValue || defaultFileList || [];
+      value ?? fileList ?? defaultValue ?? defaultFileList ?? [];
 
     const [internalFileList, setInternalFileList] =
       useState<CDFileItem[]>(initialFiles);
