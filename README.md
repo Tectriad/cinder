@@ -12,7 +12,7 @@ Cinder is an open-source design engineering monorepo containing two core pillars
    - **`@tec-triad/iconforge-react`**: Tree-shakable React icon components.
    - **`@tec-triad/iconforge-svg`**: Framework-agnostic raw SVG assets.
 
-Documentation Portal: [https://tectriad.github.io/cinder/](https://tectriad.github.io/cinder/)
+Documentation Portal: [https://cinderui.tectriad.in/](https://cinderui.tectriad.in/)
 
 ---
 
