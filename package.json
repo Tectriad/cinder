@@ -8,12 +8,12 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "node init && npm run dev --workspace=@cinder-ui/web",
-    "dev:lib": "node init && npm run dev --workspace=@tec-triad/cinder-ui",
-    "build": "node init && npm run build:packages && npm run build:web",
-    "build:packages": "node init && npm run build --workspace=@tec-triad/iconforge-core && npm run build --workspace=@tec-triad/iconforge-svg && npm run build --workspace=@tec-triad/iconforge-react && npm run build --workspace=@tec-triad/cinder-ui",
-    "build:lib": "node init && npm run build --workspace=@tec-triad/cinder-ui",
-    "build:web": "node init && npm run build --workspace=@cinder-ui/web",
+    "dev": "npm run dev --workspace=@cinder-ui/web",
+    "dev:lib": "npm run dev --workspace=@tec-triad/cinder-ui",
+    "build": "npm run build:packages && npm run build:web",
+    "build:packages": "npm run build --workspace=@tec-triad/iconforge-core && npm run build --workspace=@tec-triad/iconforge-svg && npm run build --workspace=@tec-triad/iconforge-react && npm run build --workspace=@tec-triad/cinder-ui",
+    "build:lib": "npm run build --workspace=@tec-triad/cinder-ui",
+    "build:web": "npm run build --workspace=@cinder-ui/web",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -28,7 +28,6 @@
     "@testing-library/user-event": "^14.6.14",
     "@vitest/coverage-v8": "^3.2.7",
     "jsdom": "^26.1.0",
-    "node-fetch": "^3.3.2",
     "typescript": "^5.7.3",
     "vitest": "^3.2.7"
   },
