@@ -133,7 +133,7 @@ export function CinderLogo({
           import("../assets/logo.json"),
         ]);
 
-        if (isCancelled || !containerRef.current) return;
+        if (isCancelled || !containerRef.current || typeof document === "undefined") return;
 
         if (animRef.current) {
           animRef.current.destroy();

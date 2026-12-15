@@ -2,6 +2,20 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 
+// Prevent lottie_light's top-level setInterval(checkReady, 100) from firing after jsdom teardown
+vi.mock("lottie-web/build/player/lottie_light", () => ({
+  default: {
+    loadAnimation: vi.fn(() => ({
+      addEventListener: vi.fn((event: string, cb: () => void) => {
+        if (event === "DOMLoaded") {
+          cb();
+        }
+      }),
+      destroy: vi.fn(),
+    })),
+  },
+}));
+
 // Provide in-memory Storage polyfill for Node + jsdom compatibility
 function createMemoryStorage(): Storage {
   let store: Record<string, string> = {};
