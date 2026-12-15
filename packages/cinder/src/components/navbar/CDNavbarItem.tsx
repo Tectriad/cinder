@@ -7,6 +7,7 @@ import {
   type ButtonHTMLAttributes,
 } from "react";
 import { cn } from "../../utils/cn";
+import { sanitizeHref } from "../../utils/security";
 import type { CDNavbarItemProps } from "./types";
 
 export const CDNavbarItem = forwardRef<HTMLAnchorElement | HTMLButtonElement, CDNavbarItemProps>(
@@ -49,11 +50,13 @@ export const CDNavbarItem = forwardRef<HTMLAnchorElement | HTMLButtonElement, CD
       className
     );
 
+    const safeHref: string | undefined = sanitizeHref(href);
+
     if (href) {
       return (
         <a
           ref={ref as Ref<HTMLAnchorElement>}
-          href={disabled ? undefined : href}
+          href={disabled ? undefined : safeHref}
           aria-current={active ? "page" : undefined}
           aria-disabled={disabled ? "true" : undefined}
           tabIndex={disabled ? -1 : undefined}

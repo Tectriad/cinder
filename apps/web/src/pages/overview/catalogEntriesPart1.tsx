@@ -7,7 +7,7 @@ import {
   CDText,
   Badge,
 } from "@cinder-ui/core";
-import { ALL_ICONS } from "@tec-triad/iconforge-core";
+import { ICONFORGE_ICON_COUNT, ICONFORGE_STYLE_COUNT } from "@tec-triad/iconforge-core";
 import { IconForge } from "@tec-triad/iconforge-react";
 import type { CatalogCategory } from "./catalogTypes";
 
@@ -74,8 +74,8 @@ export const PART1_CATEGORIES: CatalogCategory[] = [
       },
       {
         name: "CDIconForge",
-        subtitle: `${ALL_ICONS.length} Icons · 6 Styles`,
-        desc: `Companion vector suite (${ALL_ICONS.length * 6} SVGs) covering SaaS, API, security, AI, analytics, finance, and logistics.`,
+        subtitle: `${ICONFORGE_ICON_COUNT} Icons · ${ICONFORGE_STYLE_COUNT} Styles`,
+        desc: `Companion vector suite (${ICONFORGE_ICON_COUNT * ICONFORGE_STYLE_COUNT} SVGs) covering SaaS, API, security, AI, analytics, finance, and logistics.`,
         path: "/icons",
         badge: "Studio",
         preview: (

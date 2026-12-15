@@ -83,6 +83,12 @@ npm run build
 
 ---
 
+## Contributor License Agreement (MIT)
+
+By submitting a pull request or contribution to this repository, you agree that your contributions are licensed under the project's [MIT License](LICENSE), and that you have the legal right to submit the code and assets under those terms. Contributors are encouraged to sign off commits (`git commit -s`) in accordance with the Developer Certificate of Origin (DCO).
+
+---
+
 ## Community and Questions
 
 If you have questions about design choices or implementation architecture, open an issue on GitHub or reach out via our community discussions.

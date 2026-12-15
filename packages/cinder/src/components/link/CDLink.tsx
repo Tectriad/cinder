@@ -1,6 +1,7 @@
 import { forwardRef, type ReactElement, type ReactNode, type MouseEvent } from "react";
 import { CDExternalLinkIcon } from "../icon";
 import { cn } from "../../utils/cn";
+import { sanitizeHref } from "../../utils/security";
 import type { CDLinkProps } from "./types";
 
 export const CDLink = forwardRef<HTMLAnchorElement, CDLinkProps>(
@@ -34,10 +35,10 @@ export const CDLink = forwardRef<HTMLAnchorElement, CDLinkProps>(
       }
     };
 
+    const safeHref: string | undefined = sanitizeHref(href);
     const resolvedTarget: string | undefined = external ? target || "_blank" : target;
-    const resolvedRel: string | undefined = external
-      ? rel || "noopener noreferrer"
-      : rel;
+    const resolvedRel: string | undefined =
+      resolvedTarget === "_blank" ? rel || "noopener noreferrer" : rel;
 
     const resolvedSuffix: ReactNode =
       suffixIcon !== undefined ? (
@@ -49,7 +50,7 @@ export const CDLink = forwardRef<HTMLAnchorElement, CDLinkProps>(
     return (
       <a
         ref={ref}
-        href={disabled ? undefined : href}
+        href={disabled ? undefined : safeHref}
         target={resolvedTarget}
         rel={resolvedRel}
         aria-disabled={disabled ? "true" : undefined}

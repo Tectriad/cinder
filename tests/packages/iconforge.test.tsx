@@ -3,6 +3,8 @@ import { render, screen } from "@testing-library/react";
 import {
   ALL_ICONS,
   ALL_ICON_CATEGORIES,
+  ICONFORGE_ICON_COUNT,
+  ICONFORGE_STYLE_COUNT,
   createZipArchive,
   downloadSvgFile,
   generateJsxSnippet,
@@ -29,6 +31,8 @@ import {
 describe("IconForge Core Engine", () => {
   it("exports curated icon registry and categories", () => {
     expect(ALL_ICONS.length).toBe(449);
+    expect(ICONFORGE_ICON_COUNT).toBe(ALL_ICONS.length);
+    expect(ICONFORGE_STYLE_COUNT).toBe(6);
     expect(ALL_ICON_CATEGORIES.length).toBeGreaterThan(15);
 
     const cat = getCategoryById("education");

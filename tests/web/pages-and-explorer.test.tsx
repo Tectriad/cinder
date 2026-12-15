@@ -29,7 +29,7 @@ describe("Web Docs Layout, Core Pages & IconForge Explorer", () => {
     );
 
     expect(screen.getByRole("heading", { name: "Getting Started" })).toBeInTheDocument();
-    expect(screen.getAllByText("v0.2.0").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("v0.2.1").length).toBeGreaterThan(0);
 
     const sidebarFilter = screen.getByPlaceholderText("Filter components...");
     fireEvent.change(sidebarFilter, { target: { value: "CDTimeline" } });

@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -7,6 +7,7 @@ const SUMMARY_PATH = path.resolve(ROOT_DIR, "coverage", "coverage-summary.json")
 const BASELINE_REL_PATH = ".github/coverage-baseline.json";
 const BASELINE_PATH = path.resolve(ROOT_DIR, BASELINE_REL_PATH);
 const METRICS = ["lines", "statements", "functions", "branches"];
+const SAFE_GIT_REF_RE = /^[A-Za-z0-9._/-]+$/;
 
 function readJson(filePath) {
   if (!fs.existsSync(filePath)) {
@@ -17,14 +18,15 @@ function readJson(filePath) {
 
 function readGitPreviousBaseline() {
   const candidates = [];
-  if (process.env.GITHUB_BASE_REF) {
-    candidates.push(`origin/${process.env.GITHUB_BASE_REF}`);
+  const baseRef = process.env.GITHUB_BASE_REF;
+  if (baseRef && SAFE_GIT_REF_RE.test(baseRef) && !baseRef.startsWith("-")) {
+    candidates.push(`origin/${baseRef}`);
   }
   candidates.push("HEAD~1", "origin/main");
 
   for (const ref of candidates) {
     try {
-      const raw = execSync(`git show ${ref}:${BASELINE_REL_PATH}`, {
+      const raw = execFileSync("git", ["show", `${ref}:${BASELINE_REL_PATH}`], {
         cwd: ROOT_DIR,
         stdio: ["ignore", "pipe", "ignore"],
       }).toString("utf8");

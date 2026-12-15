@@ -19,9 +19,9 @@ function renderWithProviders(ui: React.ReactElement) {
 }
 
 describe("Web Chrome, Shared Docs Components & Landing Page", () => {
-  it("renders Navbar with v0.2.0 badge, theme switch, and mobile drawer toggle", () => {
+  it("renders Navbar with v0.2.1 badge, theme switch, and mobile drawer toggle", () => {
     renderWithProviders(<Navbar />);
-    expect(screen.getByText("v0.2.0")).toBeInTheDocument();
+    expect(screen.getByText("v0.2.1")).toBeInTheDocument();
 
     fireEvent.click(screen.getByLabelText("Switch to light mode"));
     expect(screen.getByLabelText("Switch to dark mode")).toBeInTheDocument();
@@ -47,7 +47,7 @@ describe("Web Chrome, Shared Docs Components & Landing Page", () => {
       </div>,
     );
 
-    expect(screen.getByText("v0.2.0 Live")).toBeInTheDocument();
+    expect(screen.getByText("v0.2.1 Live")).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText("Toggle code"));
     expect(screen.getByText("<CDButton>Ok</CDButton>")).toBeInTheDocument();
 
@@ -60,28 +60,30 @@ describe("Web Chrome, Shared Docs Components & Landing Page", () => {
     expect(searchInput).toHaveValue("");
   });
 
-  it("renders HomePage and exercises interactive Landing sections", () => {
+  it("renders HomePage and exercises interactive Landing sections", async () => {
     renderWithProviders(<HomePage />);
 
-    expect(screen.getByText(/v0\.2\.0 Released/i)).toBeInTheDocument();
+    expect(screen.getByText(/v0\.2\.1 Released/i)).toBeInTheDocument();
 
     // Switch package manager snippet tab in LandingHero
     fireEvent.click(screen.getByRole("tab", { name: "pnpm" }));
     expect(screen.getByText("pnpm add @tec-triad/cinder-ui")).toBeInTheDocument();
 
-    // Switch JSX source tab in LandingLivePreview
-    fireEvent.click(screen.getByRole("tab", { name: /JSX Source/i }));
+    // Switch JSX source tab in lazy-loaded LandingLivePreview
+    const jsxTab = await screen.findByRole("tab", { name: /JSX Source/i });
+    fireEvent.click(jsxTab);
     expect(screen.getByText(/Cloud Gateway Node/)).toBeInTheDocument();
 
     // Filter Component Matrix & switch category pills
-    const filterInput = screen.getByLabelText("Filter components");
+    const filterInput = await screen.findByLabelText("Filter components");
     fireEvent.change(filterInput, { target: { value: "Timeline" } });
     expect(screen.getByText("Timeline")).toBeInTheDocument();
     fireEvent.change(filterInput, { target: { value: "" } });
     fireEvent.click(screen.getByRole("tab", { name: /Advanced & Data/i }));
 
     // Switch IconForge showcase styles
-    fireEvent.click(screen.getByRole("tab", { name: "Duotone" }));
+    const duotoneTab = await screen.findByRole("tab", { name: "Duotone" });
+    fireEvent.click(duotoneTab);
     expect(screen.getByText(/Duotone Style:/i)).toBeInTheDocument();
   });
 });

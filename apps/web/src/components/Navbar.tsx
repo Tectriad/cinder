@@ -10,7 +10,7 @@ import {
   CDSunIcon,
   CDMoonIcon,
 } from "@tec-triad/cinder-ui";
-import { ALL_ICONS } from "@tec-triad/iconforge-core";
+import { ICONFORGE_ICON_COUNT, ICONFORGE_STYLE_COUNT } from "@tec-triad/iconforge-core";
 import {
   AISparkle,
   Menu,
@@ -55,7 +55,7 @@ export function Navbar(): ReactElement {
           </div>
           <span className="brand-name">CINDER</span>
           <Badge variant="primary" size="sm" dot pulse>
-            v0.2.0
+            v0.2.1
           </Badge>
         </Link>
 
@@ -176,7 +176,7 @@ export function Navbar(): ReactElement {
                 </div>
                 <div className="mobile-nav-link-text">
                   <span className="mobile-nav-link-title">IconForge Studio</span>
-                  <span className="mobile-nav-link-sub">{ALL_ICONS.length} icons ({ALL_ICONS.length * 6} SVGs) in 6 styles</span>
+                  <span className="mobile-nav-link-sub">{ICONFORGE_ICON_COUNT} icons ({ICONFORGE_ICON_COUNT * ICONFORGE_STYLE_COUNT} SVGs) in {ICONFORGE_STYLE_COUNT} styles</span>
                 </div>
                 <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
               </Link>

@@ -1,4 +1,5 @@
 export * from "./types";
+export * from "./stats";
 export * from "./categories";
 export * from "./definitions";
 export * from "./search";

@@ -25,6 +25,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           "vendor-react": ["react", "react-dom", "react-router-dom"],
+          "vendor-charts": ["chart.js"],
+          "vendor-lottie": ["lottie-web/build/player/lottie_light"],
         },
       },
     },

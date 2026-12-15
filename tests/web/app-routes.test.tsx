@@ -5,6 +5,7 @@ import { ThemeProvider } from "@tec-triad/cinder-ui";
 import App from "../../apps/web/src/App";
 import { THEME_REFERENCES } from "../../apps/web/src/data/themes";
 import { IconBatchTray } from "../../apps/web/src/pages/icons/IconBatchTray";
+import { LegalNoticePage } from "../../apps/web/src/pages/LegalNoticePage";
 import { ALL_ICONS } from "@tec-triad/iconforge-core";
 
 describe("App Router, Themes Data & Icon Batch Tray", () => {
@@ -48,5 +49,18 @@ describe("App Router, Themes Data & Icon Batch Tray", () => {
     const clearBtn = screen.getByRole("button", { name: /Clear/i });
     fireEvent.click(clearBtn);
     expect(cleared).toBe(true);
+  });
+
+  it("renders LegalNoticePage disclosures cleanly", () => {
+    render(
+      <ThemeProvider defaultMode="dark">
+        <MemoryRouter>
+          <LegalNoticePage />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+    expect(screen.getByText(/Legal, Privacy & Trademark Notice/i)).toBeInTheDocument();
+    expect(screen.getByText(/MIT Open-Source License/i)).toBeInTheDocument();
+    expect(screen.getByText(/Trademarks & Third-Party Brand Icons/i)).toBeInTheDocument();
   });
 });

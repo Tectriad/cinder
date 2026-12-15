@@ -1,9 +1,11 @@
 import { lazy, Suspense, type ReactElement } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider, Spinner } from "@tec-triad/cinder-ui";
-import { HomePage } from "./pages/HomePage";
-import { DocsLayout } from "./layouts/DocsLayout";
 import { ScrollToTop } from "./components/ScrollToTop";
+
+// Lazy-loaded route containers and pages for optimal initial bundle performance
+const HomePage = lazy(() => import("./pages/HomePage").then((m) => ({ default: m.HomePage })));
+const DocsLayout = lazy(() => import("./layouts/DocsLayout").then((m) => ({ default: m.DocsLayout })));
 
 // Lazy-loaded routes for optimal initial bundle performance
 const GettingStartedDocPage = lazy(() => import("./pages/GettingStartedDocPage").then((m) => ({ default: m.GettingStartedDocPage })));
@@ -65,6 +67,7 @@ const FeedbackDocPage = lazy(() => import("./pages/components/FeedbackDocPage").
 const PromptInputDocPage = lazy(() => import("./pages/components/PromptInputDocPage").then((m) => ({ default: m.PromptInputDocPage })));
 const TimelineDocPage = lazy(() => import("./pages/components/TimelineDocPage").then((m) => ({ default: m.TimelineDocPage })));
 const ReleaseNotesPage = lazy(() => import("./pages/releases/ReleaseNotesPage").then((m) => ({ default: m.ReleaseNotesPage })));
+const LegalNoticePage = lazy(() => import("./pages/LegalNoticePage").then((m) => ({ default: m.LegalNoticePage })));
 
 function RouteLoadingFallback(): ReactElement {
   return (
@@ -223,6 +226,14 @@ export function App(): ReactElement {
             </Route>
             <Route path="/changelog" element={<DocsLayout />}>
               <Route index element={<ReleaseNotesPage />} />
+            </Route>
+
+            {/* Legal & Privacy Notice Routes */}
+            <Route path="/legal" element={<DocsLayout />}>
+              <Route index element={<LegalNoticePage />} />
+            </Route>
+            <Route path="/privacy" element={<DocsLayout />}>
+              <Route index element={<LegalNoticePage />} />
             </Route>
 
             {/* Fallback */}

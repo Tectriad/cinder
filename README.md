@@ -20,10 +20,10 @@ Documentation Portal: [https://cinderui.tectriad.in/](https://cinderui.tectriad.
 
 | Package | Version | Description |
 | :--- | :--- | :--- |
-| [`@tec-triad/cinder-ui`](packages/cinder) | `0.2.0` | Accessible React UI component library with Cinder Slate tokens |
-| [`@tec-triad/iconforge-core`](packages/iconforge-core) | `0.2.0` | Vector icon registry, geometry generators, and search engine |
-| [`@tec-triad/iconforge-react`](packages/iconforge-react) | `0.2.0` | Tree-shakable React icon components across 6 visual styles |
-| [`@tec-triad/iconforge-svg`](packages/iconforge-svg) | `0.2.0` | Framework-agnostic raw SVG vector icon assets |
+| [`@tec-triad/cinder-ui`](packages/cinder) | `0.2.1` | Accessible React UI component library with Cinder Slate tokens |
+| [`@tec-triad/iconforge-core`](packages/iconforge-core) | `0.2.1` | Vector icon registry, geometry generators, and search engine |
+| [`@tec-triad/iconforge-react`](packages/iconforge-react) | `0.2.1` | Tree-shakable React icon components across 6 visual styles |
+| [`@tec-triad/iconforge-svg`](packages/iconforge-svg) | `0.2.1` | Framework-agnostic raw SVG vector icon assets |
 | [`@cinder-ui/web`](apps/web) | Private | Interactive documentation portal and Icon Explorer studio |
 
 ---
@@ -128,11 +128,58 @@ npm run dev
 # Build all packages in topological order
 npm run build:packages
 
-# Typecheck all workspaces
+# Run security scan and typecheck all workspaces
+npm run security:scan
 npm run typecheck
+
+# Run full test suite with coverage and baseline gate
+npm run test:coverage
+npm run coverage:gate
 
 # Full monorepo production build
 npm run build
+```
+
+---
+
+## Publishing Packages
+
+Packages are published manually in dependency order (`iconforge-core` -> `iconforge-svg` -> `iconforge-react` -> `cinder-ui`) from a clean maintainer machine with npm Two-Factor Authentication (2FA) enabled for write actions.
+
+### 1. Authenticate and Check Account
+```bash
+npm login
+npm whoami
+```
+
+### 2. Verify Version Numbers and Dry Run
+Ensure the target version is synchronized across root `package.json` and all four package manifests (`packages/iconforge-core/package.json`, `packages/iconforge-svg/package.json`, `packages/iconforge-react/package.json`, and `packages/cinder/package.json`), then preview the publish tarballs:
+
+```bash
+npm run security:scan
+npm run typecheck
+npm run test:coverage
+npm run coverage:gate
+npm run build:packages
+
+# Dry-run single or all workspaces before uploading
+npm publish --workspace=@tec-triad/iconforge-core --access public --dry-run
+npm publish --workspace=@tec-triad/iconforge-svg --access public --dry-run
+npm publish --workspace=@tec-triad/iconforge-react --access public --dry-run
+npm publish --workspace=@tec-triad/cinder-ui --access public --dry-run
+```
+
+### 3. Publish to npm
+`npm run publish:packages` automatically runs the security scan, typecheck, test coverage suite, coverage baseline gate, and package build before publishing all four packages in topological order:
+
+```bash
+npm run publish:packages
+```
+
+### 4. Tag and Push the Release
+```bash
+git tag -a v0.2.1 -m "Release v0.2.1"
+git push origin v0.2.1
 ```
 
 ---
@@ -157,6 +204,9 @@ cinder/
 
 ---
 
-## License
+## License, Trademarks, and Legal Notice
 
-This project is licensed under the [MIT License](LICENSE).
+- **Open Source License**: Distributed under the [MIT License](LICENSE) (`Copyright (c) 2026 TecTriad`). See [NOTICE](NOTICE) for third-party dependency attributions.
+- **Trademarks**: `TecTriad`, `Cinder UI`, and `IconForge` are identifiers of TecTriad. Vector icons depicting third-party brands, platforms, or developer tools remain the trademarks of their respective owners and do not imply endorsement or affiliation.
+- **Privacy & Cookies**: The Cinder UI documentation portal does not use tracking cookies or user accounts; dark/light theme selection is saved locally in browser `localStorage`.
+- **Security**: Report vulnerabilities privately via [SECURITY.md](SECURITY.md).

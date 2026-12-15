@@ -1,4 +1,4 @@
-import { ALL_ICONS } from "@tec-triad/iconforge-core";
+import { ICONFORGE_ICON_COUNT, ICONFORGE_STYLE_COUNT } from "@tec-triad/iconforge-core";
 
 export interface ComponentNavItem {
   readonly name: string;
@@ -18,7 +18,7 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
     items: [
       { name: "Getting Started", subtitle: "Install & Setup", path: "/components/getting-started", badge: "Start" },
       { name: "Component Overview", subtitle: "Catalog & Matrix", path: "/components/overview" },
-      { name: "Release Notes", subtitle: "Changelog & versions", path: "/release-notes", badge: "v0.2.0" },
+      { name: "Release Notes", subtitle: "Changelog & versions", path: "/release-notes", badge: "v0.2.1" },
       { name: "Design Tokens", subtitle: "Cinder Slate Tokens", path: "/tokens" },
     ],
   },
@@ -28,7 +28,7 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
       { name: "CDButton", subtitle: "Action trigger", path: "/components/button" },
       { name: "CDFloatButton", subtitle: "Floating actions", path: "/components/float-button" },
       { name: "CDIcon", subtitle: "Vector iconography", path: "/components/icon" },
-      { name: "CDIconForge", subtitle: `${ALL_ICONS.length} Icons in 6 Styles`, path: "/icons", badge: "Studio" },
+      { name: "CDIconForge", subtitle: `${ICONFORGE_ICON_COUNT} Icons in ${ICONFORGE_STYLE_COUNT} Styles`, path: "/icons", badge: "Studio" },
       { name: "CDIconButton", subtitle: "Icon trigger", path: "/components/icon-button" },
       { name: "CDTypography", subtitle: "Text & headings", path: "/components/typography" },
     ],

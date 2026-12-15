@@ -24,12 +24,52 @@ export interface ReleaseNoteEntry {
  */
 export const RELEASE_NOTES: readonly ReleaseNoteEntry[] = [
   {
+    version: "0.2.1",
+    date: "2026-12-15",
+    title: "Security Hardening, Performance Optimization & Legal Compliance",
+    summary:
+      "Hardens HTML/URL sanitization, SVG escaping, and CI/CD security checks; reduces the showcase initial bundle by over 80% via lazy loading and tree-shaking; and adds complete MIT package licensing and legal disclosures.",
+    isLatest: true,
+    highlights: [
+      "HTML, paste, and protocol sanitization across CDEditor, CDLink, CDNavbar, and CDBreadcrumb",
+      "XML attribute escaping in iconforge-core svgGenerator and single-pass escaping in CDCodeEditor",
+      "Main showcase JS bundle cut from 1.54 MB to 240 KB via route, section, Lottie, and Chart.js splitting",
+      "Full MIT LICENSE, NOTICE, and package metadata included in all published npm tarballs",
+    ],
+    changes: [
+      {
+        kind: "fix",
+        title: "XSS & Attribute Sanitization",
+        summary:
+          "Added sanitizeHtml and sanitizeHref utilities and escaped SVG attributes in svgGenerator.",
+        packages: ["@tec-triad/cinder-ui", "@tec-triad/iconforge-core"],
+      },
+      {
+        kind: "improvement",
+        title: "Bundle Splitting & Runtime Speed",
+        summary:
+          "Lazy-loaded HomePage sections, DocsLayout, and Lottie emblem; added sideEffects flags and ICONFORGE_ICON_COUNT for tree-shaking; batched IconForge Explorer cards cleanly.",
+        href: "/icons",
+        linkLabel: "Open IconForge Explorer",
+        packages: ["@tec-triad/cinder-ui", "@tec-triad/iconforge-core"],
+      },
+      {
+        kind: "improvement",
+        title: "Licensing & Legal Notice",
+        summary:
+          "Added NOTICE attributions, per-package LICENSE files, and the /legal disclosure page.",
+        href: "/legal",
+        linkLabel: "View Legal Notice",
+        packages: ["@tec-triad/cinder-ui", "@tec-triad/iconforge-core", "@tec-triad/iconforge-react", "@tec-triad/iconforge-svg"],
+      },
+    ],
+  },
+  {
     version: "0.2.0",
     date: "2026-12-04",
     title: "AI Prompt Composer, Timeline, Mobile Polish & IconForge Revamp",
     summary:
       "Introduces CDPromptInput, CDTimeline, responsive mobile wrapping for FormBuilder and FilePicker, mobile navigation drawers across Docs and IconForge Explorer, and a curated 449-icon vector library.",
-    isLatest: true,
     highlights: [
       "New CDPromptInput component with attachments, model picker, MCP connections, and token meter",
       "New CDTimeline component supporting vertical, alternate, and horizontal event rails",
