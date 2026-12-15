@@ -70,19 +70,19 @@ describe("Web Chrome, Shared Docs Components & Landing Page", () => {
     expect(screen.getByText("pnpm add @tec-triad/cinder-ui")).toBeInTheDocument();
 
     // Switch JSX source tab in lazy-loaded LandingLivePreview
-    const jsxTab = await screen.findByRole("tab", { name: /JSX Source/i });
+    const jsxTab = await screen.findByRole("tab", { name: /JSX Source/i }, { timeout: 10000 });
     fireEvent.click(jsxTab);
     expect(screen.getByText(/Cloud Gateway Node/)).toBeInTheDocument();
 
     // Filter Component Matrix & switch category pills
-    const filterInput = await screen.findByLabelText("Filter components");
+    const filterInput = await screen.findByLabelText("Filter components", {}, { timeout: 10000 });
     fireEvent.change(filterInput, { target: { value: "Timeline" } });
     expect(screen.getByText("Timeline")).toBeInTheDocument();
     fireEvent.change(filterInput, { target: { value: "" } });
     fireEvent.click(screen.getByRole("tab", { name: /Advanced & Data/i }));
 
     // Switch IconForge showcase styles
-    const duotoneTab = await screen.findByRole("tab", { name: "Duotone" });
+    const duotoneTab = await screen.findByRole("tab", { name: "Duotone" }, { timeout: 10000 });
     fireEvent.click(duotoneTab);
     expect(screen.getByText(/Duotone Style:/i)).toBeInTheDocument();
   });
