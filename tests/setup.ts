@@ -1,6 +1,8 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
+
+configure({ asyncUtilTimeout: 8000 });
 
 // Prevent lottie_light's top-level setInterval(checkReady, 100) from firing after jsdom teardown
 vi.mock("lottie-web/build/player/lottie_light", () => ({

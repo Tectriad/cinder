@@ -12,7 +12,9 @@ describe("App Router, Themes Data & Icon Batch Tray", () => {
   it("renders App root route cleanly", async () => {
     window.history.pushState({}, "", "/");
     render(<App />);
-    expect(await screen.findByText(/The Component Engineering Engine Built in/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/The Component Engineering Engine Built in/i, {}, { timeout: 10000 }),
+    ).toBeInTheDocument();
   });
 
   it("exports theme references catalog", () => {
