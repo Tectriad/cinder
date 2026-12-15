@@ -1,5 +1,6 @@
 import { forwardRef, type ReactElement } from "react";
 import { cn } from "../../utils/cn";
+import { sanitizeHref } from "../../utils/security";
 import type { CDBreadcrumbItemProps } from "./types";
 
 export const CDBreadcrumbItem = forwardRef<HTMLLIElement, CDBreadcrumbItemProps>(
@@ -16,6 +17,8 @@ export const CDBreadcrumbItem = forwardRef<HTMLLIElement, CDBreadcrumbItemProps>
     }: CDBreadcrumbItemProps,
     ref
   ): ReactElement => {
+    const safeHref: string | undefined = sanitizeHref(href);
+
     return (
       <li
         ref={ref}
@@ -26,9 +29,9 @@ export const CDBreadcrumbItem = forwardRef<HTMLLIElement, CDBreadcrumbItemProps>
         )}
         {...restProps}
       >
-        {href && !active ? (
+        {safeHref && !active ? (
           <a
-            href={href}
+            href={safeHref}
             onClick={onClick}
             className="cinder-breadcrumb-link"
           >

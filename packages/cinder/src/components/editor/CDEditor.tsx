@@ -9,8 +9,10 @@ import {
   type ReactElement,
   type KeyboardEvent,
   type MouseEvent,
+  type ClipboardEvent,
 } from "react";
 import { cn } from "../../utils/cn";
+import { sanitizeHtml } from "../../utils/security";
 import type {
   CDEditorProps,
   CDEditorListType,
@@ -98,7 +100,7 @@ export const CDEditor = forwardRef<HTMLDivElement, CDEditorProps>(
     // Initial content setup
     useEffect(() => {
       if (!editorRef.current) return;
-      const initial: string = value !== undefined ? value : defaultValue;
+      const initial: string = sanitizeHtml(value !== undefined ? value : defaultValue);
       if (editorRef.current.innerHTML !== initial) {
         editorRef.current.innerHTML = initial;
         updateStats();
@@ -108,8 +110,9 @@ export const CDEditor = forwardRef<HTMLDivElement, CDEditorProps>(
     // Sync external value updates
     useEffect(() => {
       if (!editorRef.current || value === undefined) return;
-      if (editorRef.current.innerHTML !== value) {
-        editorRef.current.innerHTML = value;
+      const sanitized: string = sanitizeHtml(value);
+      if (editorRef.current.innerHTML !== sanitized) {
+        editorRef.current.innerHTML = sanitized;
         updateStats();
       }
     }, [value, updateStats]);
@@ -123,6 +126,16 @@ export const CDEditor = forwardRef<HTMLDivElement, CDEditorProps>(
         onChange(html);
       }
       checkMentionTrigger();
+    };
+
+    const handlePaste = (event: ClipboardEvent<HTMLDivElement>): void => {
+      if (disabled || readOnly) return;
+      const htmlData: string = event.clipboardData?.getData("text/html") || "";
+      if (!htmlData) return;
+      event.preventDefault();
+      const safeHtml: string = sanitizeHtml(htmlData);
+      document.execCommand("insertHTML", false, safeHtml);
+      handleInput();
     };
 
     // Command Formatting helper
@@ -405,6 +418,7 @@ export const CDEditor = forwardRef<HTMLDivElement, CDEditorProps>(
               maxHeight: maxHeightStyle,
             }}
             onInput={handleInput}
+            onPaste={handlePaste}
             onClick={handleSurfaceClick}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}

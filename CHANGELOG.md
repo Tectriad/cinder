@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.2.1] - 2026-12-15
+
+### Security
+- Purged unauthorized supply-chain modifications, removed `.github/workflows/publish.yml` in favor of hardened local publishing, and added `scripts/security-scan.mjs` to CI/CD.
+- Replaced shell-interpolated git lookup with `execFileSync` in `scripts/check-coverage-gate.mjs`.
+- Added HTML/paste sanitization (`sanitizeHtml`) in `CDEditor`, active-scheme sanitization (`sanitizeHref`) in `CDLink`, `CDNavbarItem`, `CDNavbarBrand`, and `CDBreadcrumbItem`, XML attribute escaping in `svgGenerator.ts`, single-pass escaping in `codeHighlight.ts`, and HTTP security headers/CSP in showcase configs.
+
+### Performance
+- Reduced showcase entry bundle from `1,542.50 kB` to `239.97 kB` via route and below-the-fold lazy loading, deferred `Chart.js` registration (`sideEffects` metadata), dynamic `lottie_light` loading in `CinderLogo`, lightweight `ICONFORGE_ICON_COUNT` exports, and progressive `IconExplorerPage` batching.
+
+### Legal & Compliance
+- Added `"license": "MIT"`, `"author"`, `"repository"`, `"homepage"`, `"bugs"`, `LICENSE`, and `NOTICE` files across all workspace packages, plus `/legal` disclosures on the showcase site.
+
+---
+
 ## [0.1.2] - 2026-11-28
 
 ### Security

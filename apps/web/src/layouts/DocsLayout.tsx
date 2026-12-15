@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type ChangeEvent, type ReactElement } from "react";
+import { useState, useEffect, useMemo, useRef, type ChangeEvent, type ReactElement } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   Badge,
@@ -6,7 +6,7 @@ import {
   CDIcons,
   useCinderTheme,
 } from "@cinder-ui/core";
-import { ALL_ICONS } from "@tec-triad/iconforge-core";
+import { ICONFORGE_ICON_COUNT, ICONFORGE_STYLE_COUNT } from "@tec-triad/iconforge-core";
 import {
   AISparkle,
   ArrowRight,
@@ -87,16 +87,20 @@ export function DocsLayout(): ReactElement {
     setIsMobileMenuOpen((prev: boolean): boolean => !prev);
   };
 
-  const filteredCategories: ComponentCategory[] = COMPONENT_CATEGORIES.map(
-    (cat: ComponentCategory): ComponentCategory => ({
-      ...cat,
-      items: cat.items.filter(
-        (item: ComponentNavItem): boolean =>
-          item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          item.subtitle.toLowerCase().includes(searchTerm.toLowerCase()),
-      ),
-    }),
-  ).filter((cat: ComponentCategory): boolean => cat.items.length > 0);
+  const filteredCategories = useMemo<ComponentCategory[]>(() => {
+    const query: string = searchTerm.toLowerCase();
+    if (!query) return [...COMPONENT_CATEGORIES];
+    return COMPONENT_CATEGORIES.map(
+      (cat: ComponentCategory): ComponentCategory => ({
+        ...cat,
+        items: cat.items.filter(
+          (item: ComponentNavItem): boolean =>
+            item.name.toLowerCase().includes(query) ||
+            item.subtitle.toLowerCase().includes(query),
+        ),
+      }),
+    ).filter((cat: ComponentCategory): boolean => cat.items.length > 0);
+  }, [searchTerm]);
 
   return (
     <div className="cinder-docs-layout">
@@ -132,7 +136,7 @@ export function DocsLayout(): ReactElement {
               type="button"
             >
               <span className="cinder-lib-tag">{activeLibrary}</span>
-              <span className="cinder-lib-version">v0.2.0</span>
+              <span className="cinder-lib-version">v0.2.1</span>
               <CDIcons.ChevronDown size={14} color="var(--cinder-muted)" />
             </button>
 
@@ -170,7 +174,7 @@ export function DocsLayout(): ReactElement {
                     </Badge>
                   </div>
                   <div style={{ fontSize: "11px", color: "var(--cinder-muted)" }}>
-                    {ALL_ICONS.length} Icons &middot; {ALL_ICONS.length * 6} SVGs in 6 Styles
+                    {ICONFORGE_ICON_COUNT} Icons &middot; {ICONFORGE_ICON_COUNT * ICONFORGE_STYLE_COUNT} SVGs in {ICONFORGE_STYLE_COUNT} Styles
                   </div>
                 </Link>
               </div>
@@ -242,7 +246,7 @@ export function DocsLayout(): ReactElement {
             </Link>
             <Link to="/icons" className="cinder-docs-mobile-nav-link">
               <AISparkle size={16} color="var(--cinder-primary)" aria-hidden="true" />
-              <span>IconForge Studio ({ALL_ICONS.length} Icons)</span>
+              <span>IconForge Studio ({ICONFORGE_ICON_COUNT} Icons)</span>
               <ArrowRight size={14} className="cinder-docs-mobile-nav-arrow" aria-hidden="true" />
             </Link>
             <Link to="/tokens" className="cinder-docs-mobile-nav-link">
@@ -252,7 +256,7 @@ export function DocsLayout(): ReactElement {
             </Link>
             <Link to="/release-notes" className="cinder-docs-mobile-nav-link">
               <Tag size={16} aria-hidden="true" />
-              <span>Release Notes (v0.2.0)</span>
+              <span>Release Notes (v0.2.1)</span>
               <ArrowRight size={14} className="cinder-docs-mobile-nav-arrow" aria-hidden="true" />
             </Link>
           </nav>

@@ -20,24 +20,33 @@ import {
 } from "chart.js";
 import type { CDChartLegendPosition, CDChartThemeMode } from "./types";
 
-// Register Chart.js required primitives
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  RadialLinearScale,
-  BarController,
-  BarElement,
-  PieController,
-  DoughnutController,
-  ArcElement,
-  LineController,
-  LineElement,
-  PointElement,
-  Filler,
-  Title,
-  Tooltip,
-  Legend
-);
+let chartsRegistered: boolean = false;
+
+/**
+ * Lazily registers Chart.js controllers and elements when a chart initializes,
+ * avoiding top-level side effects so non-chart bundles tree-shake Chart.js cleanly.
+ */
+export function ensureChartsRegistered(): void {
+  if (chartsRegistered) return;
+  ChartJS.register(
+    CategoryScale,
+    LinearScale,
+    RadialLinearScale,
+    BarController,
+    BarElement,
+    PieController,
+    DoughnutController,
+    ArcElement,
+    LineController,
+    LineElement,
+    PointElement,
+    Filler,
+    Title,
+    Tooltip,
+    Legend
+  );
+  chartsRegistered = true;
+}
 
 export const CINDER_CHART_COLORS: string[] = [
   "#3b82f6", // Royal Blue (Primary)
@@ -97,6 +106,7 @@ export interface ChartBaseConfig {
 export function createBaseChartOptions<TType extends ChartType = ChartType>(
   config: ChartBaseConfig
 ): ChartOptions<TType> {
+  ensureChartsRegistered();
   const {
     isDark,
     animate = true,

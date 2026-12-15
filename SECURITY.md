@@ -6,10 +6,11 @@ We actively maintain and provide security patches for the following versions of 
 
 | Package | Version | Supported |
 | :--- | :--- | :--- |
-| `@tec-triad/cinder-ui` | `0.1.x` | Supported |
-| `@tec-triad/iconforge-core` | `0.1.x` | Supported |
-| `@tec-triad/iconforge-react` | `0.1.x` | Supported |
-| `@tec-triad/iconforge-svg` | `0.1.x` | Supported |
+| `@tec-triad/cinder-ui` | `0.2.x` | Supported |
+| `@tec-triad/iconforge-core` | `0.2.x` | Supported |
+| `@tec-triad/iconforge-react` | `0.2.x` | Supported |
+| `@tec-triad/iconforge-svg` | `0.2.x` | Supported |
+| `*` | `0.1.x` | Security fixes only |
 
 ---
 

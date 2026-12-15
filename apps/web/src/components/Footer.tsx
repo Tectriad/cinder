@@ -24,7 +24,7 @@ export function Footer(): ReactElement {
             </p>
             <div className="footer-brand-badges">
               <Badge variant="success" size="sm" dot>
-                v0.2.0 Live
+                v0.2.1 Live
               </Badge>
               <Badge variant="primary" size="sm">
                 MIT Licensed
@@ -52,7 +52,7 @@ export function Footer(): ReactElement {
               <li><Link to="/components/getting-started" className="footer-link">Getting Started Guide</Link></li>
               <li><Link to="/icons" className="footer-link">IconForge Studio</Link></li>
               <li><Link to="/tokens" className="footer-link">Design Tokens</Link></li>
-              <li><Link to="/release-notes" className="footer-link">Release Notes (v0.2.0)</Link></li>
+              <li><Link to="/release-notes" className="footer-link">Release Notes (v0.2.1)</Link></li>
               <li>
                 <a
                   href="https://www.npmjs.com/package/@tec-triad/cinder-ui"
@@ -126,6 +126,7 @@ export function Footer(): ReactElement {
                   <ExternalLink size={12} aria-hidden="true" />
                 </a>
               </li>
+              <li><Link to="/legal" className="footer-link">Privacy &amp; Legal Notice</Link></li>
             </ul>
           </div>
         </div>

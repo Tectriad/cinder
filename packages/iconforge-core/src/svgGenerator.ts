@@ -18,24 +18,51 @@ const SVG_ATTR_MAP: Record<string, string> = {
   stopOpacity: "stop-opacity",
 };
 
+const SAFE_SVG_TAGS = new Set<string>([
+  "path",
+  "circle",
+  "rect",
+  "line",
+  "polyline",
+  "polygon",
+  "ellipse",
+  "g",
+  "defs",
+  "linearGradient",
+  "radialGradient",
+  "stop",
+  "title",
+]);
+
+function escapeXmlAttr(value: string | number): string {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function toSvgAttrName(attr: string): string {
   return SVG_ATTR_MAP[attr] || attr;
 }
 
 function nodeToXml(node: IconSvgNode, indent = "  "): string {
+  const safeTag = SAFE_SVG_TAGS.has(node.tag) ? node.tag : "path";
   const attrsString = Object.entries(node.attrs)
-    .map(([key, val]: [string, string | number]) => `${toSvgAttrName(key)}="${val}"`)
+    .filter(([key]: [string, string | number]) => !key.toLowerCase().startsWith("on"))
+    .map(([key, val]: [string, string | number]) => `${toSvgAttrName(key)}="${escapeXmlAttr(val)}"`)
     .join(" ");
 
   if (!node.children || node.children.length === 0) {
-    return `${indent}<${node.tag} ${attrsString} />`;
+    return `${indent}<${safeTag} ${attrsString} />`;
   }
 
   const childrenXml = node.children
     .map((child: IconSvgNode) => nodeToXml(child, `${indent}  `))
     .join("\n");
 
-  return `${indent}<${node.tag} ${attrsString}>\n${childrenXml}\n${indent}</${node.tag}>`;
+  return `${indent}<${safeTag} ${attrsString}>\n${childrenXml}\n${indent}</${safeTag}>`;
 }
 
 export function generateSvgString(
@@ -92,22 +119,28 @@ export function generateSvgString(
 
   const childrenXml = processedNodes.map((n: IconSvgNode) => nodeToXml(n, "  ")).join("\n");
 
+  const safeGradId = escapeXmlAttr(gradId);
+  const safeStart = escapeXmlAttr(gradientStart);
+  const safeEnd = escapeXmlAttr(gradientEnd);
+  const safeSize = escapeXmlAttr(size);
+  const safeViewBox = escapeXmlAttr(viewBox);
+
   let defsXml = "";
   if (variant === "gradient") {
     defsXml = `  <defs>
-    <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${gradientStart}" />
-      <stop offset="100%" stop-color="${gradientEnd}" />
+    <linearGradient id="${safeGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${safeStart}" />
+      <stop offset="100%" stop-color="${safeEnd}" />
     </linearGradient>
   </defs>\n`;
   }
 
-  const classAttr = className ? ` class="${className}"` : "";
+  const classAttr = className ? ` class="${escapeXmlAttr(className)}"` : "";
   const ariaAttr = ariaLabel
-    ? ` aria-label="${ariaLabel}" role="img"`
+    ? ` aria-label="${escapeXmlAttr(ariaLabel)}" role="img"`
     : ` aria-hidden="true"`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${viewBox}" fill="none"${classAttr}${ariaAttr}>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${safeSize}" height="${safeSize}" viewBox="${safeViewBox}" fill="none"${classAttr}${ariaAttr}>
 ${defsXml}${childrenXml}
 </svg>`;
 }

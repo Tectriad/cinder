@@ -1,5 +1,6 @@
 import { forwardRef, type ReactElement } from "react";
 import { cn } from "../../utils/cn";
+import { sanitizeHref } from "../../utils/security";
 import type { CDNavbarBrandProps } from "./types";
 
 export const CDNavbarBrand = forwardRef<HTMLDivElement, CDNavbarBrandProps>(
@@ -29,10 +30,12 @@ export const CDNavbarBrand = forwardRef<HTMLDivElement, CDNavbarBrandProps>(
       </>
     );
 
-    if (href) {
+    const safeHref: string | undefined = sanitizeHref(href);
+
+    if (safeHref) {
       return (
         <a
-          href={href}
+          href={safeHref}
           onClick={onClick}
           className={cn("cinder-navbar-brand", "cinder-navbar-brand-link", className)}
         >

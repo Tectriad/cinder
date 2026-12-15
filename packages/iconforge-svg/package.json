@@ -1,13 +1,26 @@
 {
   "name": "@tec-triad/iconforge-svg",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Framework-agnostic raw SVG vector icon assets for IconForge in 6 visual styles",
+  "license": "MIT",
+  "author": "TecTriad",
+  "homepage": "https://cinderui.tectriad.in/icons",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tectriad/cinder.git",
+    "directory": "packages/iconforge-svg"
+  },
+  "bugs": {
+    "url": "https://github.com/Tectriad/cinder/issues"
+  },
   "publishConfig": {
     "access": "public"
   },
   "files": [
     "svg",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "NOTICE"
   ],
   "scripts": {
     "build": "node scripts/generate-svgs.mjs",

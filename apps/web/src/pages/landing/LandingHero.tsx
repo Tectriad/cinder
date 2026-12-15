@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { Button, Badge, CDLayersIcon, CDCopyIcon } from "@tec-triad/cinder-ui";
-import { ALL_ICONS } from "@tec-triad/iconforge-core";
+import { ICONFORGE_ICON_COUNT, ICONFORGE_STYLE_COUNT } from "@tec-triad/iconforge-core";
 import { AISparkle, ArrowRight, Check, Terminal } from "@tec-triad/iconforge-react";
 
 type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
@@ -38,7 +38,7 @@ export function LandingHero(): ReactElement {
         {/* Pill Badge */}
         <div className="hero-pill-wrapper">
           <Badge variant="accent" size="md" dot pulse>
-            v0.2.0 Released &bull; 50+ Primitives &amp; IconForge
+            v0.2.1 Released &bull; 50+ Primitives &amp; IconForge
           </Badge>
         </div>
 
@@ -51,7 +51,7 @@ export function LandingHero(): ReactElement {
         {/* Hero Subtitle */}
         <p className="hero-subtitle">
           Obsidian slate surfaces, royal blue accents, strict polymorphic TypeScript primitives,
-          and {ALL_ICONS.length} multi-variant vector icons ({ALL_ICONS.length * 6} styled SVGs). Designed for enterprise workflows with zero compromise.
+          and {ICONFORGE_ICON_COUNT} multi-variant vector icons ({ICONFORGE_ICON_COUNT * ICONFORGE_STYLE_COUNT} styled SVGs). Designed for enterprise workflows with zero compromise.
         </p>
 
         {/* Interactive Install Snippet Switcher */}

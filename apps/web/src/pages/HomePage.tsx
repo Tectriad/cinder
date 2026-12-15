@@ -1,13 +1,28 @@
-import type { ReactElement } from "react";
+import { lazy, Suspense, type ReactElement } from "react";
 import { Navbar } from "../components/Navbar";
-import { Footer } from "../components/Footer";
 import { LandingHero } from "./landing/LandingHero";
-import { LandingLivePreview } from "./landing/LandingLivePreview";
-import { LandingComponentMatrix } from "./landing/LandingComponentMatrix";
-import { LandingIconForgeSection } from "./landing/LandingIconForgeSection";
-import { LandingTokensSection } from "./landing/LandingTokensSection";
-import { LandingMetricsSection } from "./landing/LandingMetricsSection";
-import { LandingCTASection } from "./landing/LandingCTASection";
+
+const LandingLivePreview = lazy(() =>
+  import("./landing/LandingLivePreview").then((m) => ({ default: m.LandingLivePreview })),
+);
+const LandingComponentMatrix = lazy(() =>
+  import("./landing/LandingComponentMatrix").then((m) => ({ default: m.LandingComponentMatrix })),
+);
+const LandingIconForgeSection = lazy(() =>
+  import("./landing/LandingIconForgeSection").then((m) => ({ default: m.LandingIconForgeSection })),
+);
+const LandingTokensSection = lazy(() =>
+  import("./landing/LandingTokensSection").then((m) => ({ default: m.LandingTokensSection })),
+);
+const LandingMetricsSection = lazy(() =>
+  import("./landing/LandingMetricsSection").then((m) => ({ default: m.LandingMetricsSection })),
+);
+const LandingCTASection = lazy(() =>
+  import("./landing/LandingCTASection").then((m) => ({ default: m.LandingCTASection })),
+);
+const Footer = lazy(() =>
+  import("../components/Footer").then((m) => ({ default: m.Footer })),
+);
 
 export function HomePage(): ReactElement {
   return (
@@ -15,14 +30,18 @@ export function HomePage(): ReactElement {
       <Navbar />
       <main id="main-content">
         <LandingHero />
-        <LandingLivePreview />
-        <LandingComponentMatrix />
-        <LandingIconForgeSection />
-        <LandingTokensSection />
-        <LandingMetricsSection />
-        <LandingCTASection />
+        <Suspense fallback={null}>
+          <LandingLivePreview />
+          <LandingComponentMatrix />
+          <LandingIconForgeSection />
+          <LandingTokensSection />
+          <LandingMetricsSection />
+          <LandingCTASection />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }

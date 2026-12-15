@@ -1,0 +1,29 @@
+Cinder UI & IconForge
+Copyright (c) 2026 TecTriad
+
+This project is licensed under the MIT License. See LICENSE for full license text.
+
+--------------------------------------------------------------------------------
+TRADEMARK & THIRD-PARTY BRANDS NOTICE
+--------------------------------------------------------------------------------
+The names "TecTriad", "Cinder UI", and "IconForge", as well as associated brand
+logos, are trademarks or identifiers of TecTriad. The MIT License grants rights
+to the source code and distributed vector/UI assets, not trademark rights.
+
+IconForge includes vector symbols representing third-party developer tools,
+programming languages, cloud platforms, databases, and design systems. All
+third-party company, product, and service names and marks belong strictly to
+their respective trademark owners. Inclusion in IconForge does not imply
+affiliation with, sponsorship by, or endorsement by any trademark holder. Users
+are responsible for adhering to each third-party owner's brand guidelines.
+
+--------------------------------------------------------------------------------
+THIRD-PARTY SOFTWARE ATTRIBUTIONS
+--------------------------------------------------------------------------------
+Distributed packages and showcase documentation build upon open-source software,
+including:
+- React & React DOM (Meta Platforms, Inc., MIT License)
+- Chart.js (Chart.js Contributors, MIT License)
+- clsx (Luke Edwards, MIT License)
+- lottie-web (Airbnb / Bodymovin Contributors, MIT License)
+- React Router (Remix Software / Shopify Inc., MIT License)

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, type ReactElement } from "react";
+import { useState, useEffect, useMemo, useDeferredValue, useRef, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import {
   AISparkle,
@@ -41,10 +41,14 @@ import type {
   IconCollectionId,
 } from "./types";
 
+const INITIAL_ICON_BATCH = 72;
+
 export function IconExplorerPage(): ReactElement {
   const { resolvedMode, setMode } = useCinderTheme();
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const [visibleLimit, setVisibleLimit] = useState<number>(INITIAL_ICON_BATCH);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
   useEffect((): (() => void) => {
     const handleKeyDown = (event: KeyboardEvent): void => {
@@ -70,10 +74,12 @@ export function IconExplorerPage(): ReactElement {
     favorites: [],
   });
 
+  const deferredSearchTerm: string = useDeferredValue(state.searchTerm);
+
   // Filtered icons across search, collection, category, and favorites
   const filteredIcons = useMemo<IconDefinition[]>(() => {
     const baseResults: IconDefinition[] = searchIcons({
-      query: state.searchTerm,
+      query: deferredSearchTerm,
       category: state.selectedCategory,
     });
 
@@ -95,7 +101,37 @@ export function IconExplorerPage(): ReactElement {
     }
 
     return baseResults;
-  }, [state.searchTerm, state.selectedCollection, state.selectedCategory, state.favorites]);
+  }, [deferredSearchTerm, state.selectedCollection, state.selectedCategory, state.favorites]);
+
+  useEffect((): void => {
+    setVisibleLimit(INITIAL_ICON_BATCH);
+  }, [deferredSearchTerm, state.selectedCollection, state.selectedCategory]);
+
+  useEffect((): (() => void) | undefined => {
+    const sentinel: HTMLDivElement | null = loadMoreRef.current;
+    if (!sentinel || visibleLimit >= filteredIcons.length || typeof IntersectionObserver === "undefined") {
+      return undefined;
+    }
+
+    const observer: IntersectionObserver = new IntersectionObserver(
+      (entries: IntersectionObserverEntry[]): void => {
+        if (entries.some((entry: IntersectionObserverEntry): boolean => entry.isIntersecting)) {
+          setVisibleLimit((prev: number): number =>
+            Math.min(prev + INITIAL_ICON_BATCH, filteredIcons.length),
+          );
+        }
+      },
+      { rootMargin: "240px" },
+    );
+
+    observer.observe(sentinel);
+    return (): void => observer.disconnect();
+  }, [visibleLimit, filteredIcons.length]);
+
+  const visibleIcons = useMemo<IconDefinition[]>(
+    () => filteredIcons.slice(0, visibleLimit),
+    [filteredIcons, visibleLimit],
+  );
 
   const handleSelectCollection = (collection: IconCollectionId): void => {
     setState((prev: IconExplorerState) => ({
@@ -329,7 +365,7 @@ export function IconExplorerPage(): ReactElement {
                   </button>
                 </div>
               ) : (
-                filteredIcons.map((icon: IconDefinition) => (
+                visibleIcons.map((icon: IconDefinition) => (
                   <IconCard
                     key={icon.name}
                     icon={icon}
@@ -354,6 +390,25 @@ export function IconExplorerPage(): ReactElement {
                 ))
               )}
             </div>
+
+            {visibleLimit < filteredIcons.length && (
+              <div
+                ref={loadMoreRef}
+                style={{ display: "flex", justifyContent: "center", padding: "24px 0 8px" }}
+              >
+                <button
+                  type="button"
+                  className="icon-empty-reset-btn"
+                  onClick={(): void =>
+                    setVisibleLimit((prev: number): number =>
+                      Math.min(prev + INITIAL_ICON_BATCH, filteredIcons.length),
+                    )
+                  }
+                >
+                  Load More ({filteredIcons.length - visibleLimit} remaining)
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </main>

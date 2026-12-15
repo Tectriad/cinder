@@ -2,7 +2,7 @@ import { useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { Card, Badge, Button } from "@tec-triad/cinder-ui";
 import { IconForge, ArrowRight } from "@tec-triad/iconforge-react";
-import { ALL_ICONS, type IconVariant } from "@tec-triad/iconforge-core";
+import { ICONFORGE_ICON_COUNT, ICONFORGE_STYLE_COUNT, type IconVariant } from "@tec-triad/iconforge-core";
 
 interface StyleOption {
   readonly id: IconVariant;
@@ -46,8 +46,8 @@ export function LandingIconForgeSection(): ReactElement {
   const activeStyleMeta: StyleOption =
     STYLES.find((s: StyleOption) => s.id === selectedStyle) || STYLES[0];
 
-  const totalIcons: number = ALL_ICONS.length;
-  const totalSvgs: number = totalIcons * 6;
+  const totalIcons: number = ICONFORGE_ICON_COUNT;
+  const totalSvgs: number = totalIcons * ICONFORGE_STYLE_COUNT;
 
   return (
     <section className="section iconforge-section" aria-labelledby="iconforge-heading">
