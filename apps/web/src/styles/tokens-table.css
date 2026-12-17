@@ -251,3 +251,14 @@
 .token-swatch-glass {
   background: repeating-conic-gradient(#808080 0% 25%, transparent 0% 50%) 50% / 8px 8px;
 }
+
+@media (max-width: 640px) {
+  .token-table-header,
+  .token-table-toolbar {
+    padding: 12px 14px;
+  }
+  .token-search-box {
+    width: 100%;
+    min-width: 0;
+  }
+}

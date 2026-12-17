@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import { Link } from "react-router-dom";
 import { Button, Badge } from "@tec-triad/cinder-ui";
-import { ArrowRight, AISparkle } from "@tec-triad/iconforge-react";
+import { ArrowRight, GitBranch } from "@tec-triad/iconforge-react";
 
 export function LandingCTASection(): ReactElement {
   return (
@@ -14,32 +14,42 @@ export function LandingCTASection(): ReactElement {
             </Badge>
 
             <h2 id="cta-heading" className="cta-title">
-              Ready to Accelerate Your Design Engineering?
+              Ready to build something better?
             </h2>
 
             <p className="cta-desc">
-              Install the foundational library or import IconForge vector icons into your next project.
-              Zero friction, completely customizable with Cinder Slate tokens.
+              Start building with Cinder and create interfaces that developers
+              and users love.
             </p>
 
             <div className="cta-actions">
               <Button
                 as={Link}
-                to="/components/overview"
+                to="/components/getting-started"
                 variant="primary"
                 size="lg"
                 rightIcon={<ArrowRight size={16} aria-hidden="true" />}
               >
-                Browse Documentation
+                Get Started
               </Button>
               <Button
                 as={Link}
-                to="/icons"
+                to="/components/overview"
                 variant="glass"
                 size="lg"
-                leftIcon={<AISparkle size={16} color="var(--cinder-primary)" aria-hidden="true" />}
               >
-                Open IconForge Studio
+                Explore Components
+              </Button>
+              <Button
+                as="a"
+                href="https://github.com/Tectriad/cinder"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outline"
+                size="lg"
+                leftIcon={<GitBranch size={16} aria-hidden="true" />}
+              >
+                Star on GitHub
               </Button>
             </div>
           </div>
