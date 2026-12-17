@@ -31,11 +31,11 @@ jobs:
           node-version: 20
           cache: npm
 
+      - name: Run repository security scan
+        run: node scripts/security-scan.mjs
+
       - name: Install dependencies
         run: npm ci
-
-      - name: Run repository security scan
-        run: npm run security:scan
 
       - name: Typecheck workspaces
         run: npm run typecheck
