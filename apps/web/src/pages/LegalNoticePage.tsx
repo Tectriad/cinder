@@ -19,9 +19,9 @@ export function LegalNoticePage(): ReactElement {
           </CDCardHeader>
           <CDCardContent>
             <p style={{ margin: 0, color: "var(--cinder-muted)", lineHeight: 1.7 }}>
-              Cinder UI (`@tec-triad/cinder-ui`) and IconForge packages
-              (`@tec-triad/iconforge-core`, `@tec-triad/iconforge-react`,
-              `@tec-triad/iconforge-svg`) are licensed under the MIT License (Copyright &copy; 2026
+              Cinder UI (<code>@tec-triad/cinder-ui</code>) and IconForge packages
+              (<code>@tec-triad/iconforge-core</code>, <code>@tec-triad/iconforge-react</code>,{" "}
+              <code>@tec-triad/iconforge-svg</code>) are licensed under the MIT License (Copyright &copy; 2026
               TecTriad). The software and documentation are provided &ldquo;as is&rdquo;, without
               warranty of any kind.
             </p>
@@ -36,9 +36,9 @@ export function LegalNoticePage(): ReactElement {
             <p style={{ margin: 0, color: "var(--cinder-muted)", lineHeight: 1.7 }}>
               This documentation showcase does not set tracking cookies, run analytics trackers, or
               require user accounts. Dark and light mode theme selection is stored exclusively in
-              local browser storage (`localStorage`). Typography stylesheets (`Plus Jakarta Sans`
-              and `JetBrains Mono`) are requested from Google Fonts (`fonts.googleapis.com` and
-              `fonts.gstatic.com`), and static assets are served via GitHub Pages.
+              local browser storage (<code>localStorage</code>). Typography stylesheets (Plus Jakarta Sans
+              and JetBrains Mono) are requested from Google Fonts (<code>fonts.googleapis.com</code> and{" "}
+              <code>fonts.gstatic.com</code>), and static assets are served via GitHub Pages.
             </p>
           </CDCardContent>
         </CDCard>

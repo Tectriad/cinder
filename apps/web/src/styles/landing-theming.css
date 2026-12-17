@@ -83,7 +83,7 @@
 
 .theme-preview-deck {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
   padding: 28px;
 }
@@ -441,7 +441,16 @@
 
 @media (max-width: 768px) {
   .theme-preview-deck {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+    gap: 16px;
+  }
+  .theme-live-preview-box {
+    padding: 16px;
+  }
+  .theme-presets-header,
+  .theme-card-footer {
+    padding: 14px 16px;
   }
   .theme-pillars-grid {
     grid-template-columns: 1fr;

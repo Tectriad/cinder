@@ -19,6 +19,8 @@ import {
   Flash,
 } from "@tec-triad/iconforge-react";
 
+import { LandingTokenScaleCards } from "./LandingTokenScaleCards";
+
 interface ThemePreset {
   readonly id: string;
   readonly name: string;
@@ -29,18 +31,18 @@ interface ThemePreset {
 
 const THEME_PRESETS: readonly ThemePreset[] = [
   {
-    id: "violet",
-    name: "Violet Nebula",
-    primaryColor: "#8b5cf6",
-    primaryHover: "#7c3aed",
-    description: "Modern electric violet brand highlights.",
-  },
-  {
     id: "slate",
     name: "Cinder Slate",
     primaryColor: "#3b82f6",
     primaryHover: "#2563eb",
     description: "Enterprise royal blue foundational tokens.",
+  },
+  {
+    id: "violet",
+    name: "Violet Nebula",
+    primaryColor: "#8b5cf6",
+    primaryHover: "#7c3aed",
+    description: "Modern electric violet brand highlights.",
   },
   {
     id: "emerald",
@@ -55,7 +57,7 @@ export function LandingTokensSection(): ReactElement {
   const { resolvedMode } = useCinderTheme();
   const isLight: boolean = resolvedMode === "light";
 
-  const [selectedPresetId, setSelectedPresetId] = useState<string>("violet");
+  const [selectedPresetId, setSelectedPresetId] = useState<string>("slate");
   const [isAutoMitigate, setIsAutoMitigate] = useState<boolean>(true);
   const [hasCopied, setHasCopied] = useState<boolean>(false);
 
@@ -104,6 +106,7 @@ export function LandingTokensSection(): ReactElement {
 
         {/* Interactive Theming Canvas */}
         <div className="theme-showcase-wrapper">
+          <LandingTokenScaleCards />
           <Card variant="surface" className="theme-presets-card">
             {/* Preset Selector Toolbar */}
             <div className="theme-presets-header">
