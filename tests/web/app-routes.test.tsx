@@ -13,7 +13,7 @@ describe("App Router, Themes Data & Icon Batch Tray", () => {
     window.history.pushState({}, "", "/");
     render(<App />);
     expect(
-      await screen.findByText(/Build better interfaces\./i, {}, { timeout: 10000 }),
+      await screen.findByText(/The Component Engineering Engine Built in/i, {}, { timeout: 10000 }),
     ).toBeInTheDocument();
   });
 

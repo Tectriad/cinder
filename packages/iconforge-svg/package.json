@@ -23,7 +23,7 @@
     "NOTICE"
   ],
   "scripts": {
-    "build": "node init && node scripts/generate-svgs.mjs",
+    "build": "node scripts/generate-svgs.mjs",
     "generate": "node scripts/generate-svgs.mjs"
   }
 }

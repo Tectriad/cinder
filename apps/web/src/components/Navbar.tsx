@@ -5,7 +5,6 @@ import {
   Badge,
   IconButton,
   useCinderTheme,
-  CINDER_VERSION,
   CDLayersIcon,
   CDBoxIcon,
   CDSunIcon,
@@ -18,8 +17,6 @@ import {
   XClose,
   ArrowRight,
   Tag,
-  GitBranch,
-  SlidersHorizontal,
 } from "@tec-triad/iconforge-react";
 import { CinderLogo } from "./CinderLogo";
 
@@ -28,19 +25,21 @@ export function Navbar(): ReactElement {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const location = useLocation();
 
+  // Close mobile drawer on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
-  }, [location.pathname, location.hash]);
+  }, [location.pathname]);
 
+  // Handle Escape key to dismiss mobile drawer
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === "Escape") {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape" && isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [isMobileMenuOpen]);
 
   const toggleTheme = (): void => {
     setMode(resolvedMode === "dark" ? "light" : "dark");
@@ -49,64 +48,58 @@ export function Navbar(): ReactElement {
   return (
     <header className="site-header">
       <div className="app-container site-nav">
-        {/* Left: Logo + Brand */}
-        <Link to="/" className="brand-wrapper" aria-label="Cinder UI Home">
+        {/* Brand */}
+        <Link to="/" className="brand-wrapper" aria-label="Cinder Home">
           <div className="brand-logo-icon">
             <CinderLogo size={32} />
           </div>
-          <span className="brand-name">CINDER UI</span>
+          <span className="brand-name">CINDER</span>
           <Badge variant="primary" size="sm" dot pulse>
-            v{CINDER_VERSION}
+            v0.2.1
           </Badge>
         </Link>
 
-        {/* Center Navigation Links */}
+        {/* Desktop Navigation Links */}
         <nav className="nav-links" aria-label="Main Navigation">
           <Link
-            to="/components/overview"
-            className={`nav-link ${location.pathname.startsWith("/components/overview") ? "nav-link-active" : ""}`}
+            to="/components/getting-started"
+            className={`nav-link ${location.pathname === "/components/getting-started" ? "nav-link-active" : ""}`}
           >
+            <AISparkle size={15} aria-hidden="true" />
+            <span>Docs</span>
+          </Link>
+          <Link
+            to="/components/overview"
+            className={`nav-link ${location.pathname.startsWith("/components") && location.pathname !== "/components/getting-started" ? "nav-link-active" : ""}`}
+          >
+            <CDBoxIcon size={15} aria-hidden="true" />
             <span>Components</span>
           </Link>
           <Link
-            to="/#why-cinder"
-            className={`nav-link ${location.pathname === "/" && location.hash === "#why-cinder" ? "nav-link-active" : ""}`}
+            to="/icons"
+            className={`nav-link ${location.pathname.startsWith("/icons") ? "nav-link-active" : ""}`}
           >
-            <span>Features</span>
+            <AISparkle size={15} color="var(--cinder-primary)" aria-hidden="true" />
+            <span>IconForge</span>
           </Link>
           <Link
-            to="/#playground"
-            className={`nav-link ${location.pathname === "/" && location.hash === "#playground" ? "nav-link-active" : ""}`}
+            to="/tokens"
+            className={`nav-link ${location.pathname.startsWith("/tokens") ? "nav-link-active" : ""}`}
           >
-            <span>Playground</span>
-          </Link>
-          <Link
-            to="/components/getting-started"
-            className={`nav-link ${location.pathname.startsWith("/components") && !location.pathname.startsWith("/components/overview") ? "nav-link-active" : ""}`}
-          >
-            <span>Documentation</span>
+            <CDLayersIcon size={15} aria-hidden="true" />
+            <span>Tokens</span>
           </Link>
           <Link
             to="/release-notes"
             className={`nav-link ${location.pathname.startsWith("/release-notes") || location.pathname.startsWith("/changelog") ? "nav-link-active" : ""}`}
           >
-            <span>Changelog</span>
+            <Tag size={15} aria-hidden="true" />
+            <span>Releases</span>
           </Link>
         </nav>
 
-        {/* Right Actions: GitHub, Theme Switcher, Get Started CTA */}
+        {/* Right CTA & Controls */}
         <div className="nav-right-actions">
-          <a
-            href="https://github.com/Tectriad/cinder"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-github-icon-link"
-            aria-label="Cinder UI GitHub repository"
-            title="GitHub Repository"
-          >
-            <GitBranch size={16} aria-hidden="true" />
-          </a>
-
           <IconButton
             icon={resolvedMode === "dark" ? <CDSunIcon size={16} /> : <CDMoonIcon size={16} />}
             aria-label={`Switch to ${resolvedMode === "dark" ? "light" : "dark"} mode`}
@@ -118,14 +111,15 @@ export function Navbar(): ReactElement {
 
           <Button
             as={Link}
-            to="/components/getting-started"
+            to="/components/overview"
             variant="primary"
             size="sm"
             className="nav-cta-btn"
           >
-            Get Started
+            Explore Primitives
           </Button>
 
+          {/* Mobile Menu Hamburger Button */}
           <button
             type="button"
             className="mobile-menu-toggle-btn"
@@ -143,7 +137,7 @@ export function Navbar(): ReactElement {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer Sheet */}
       {isMobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
@@ -154,46 +148,24 @@ export function Navbar(): ReactElement {
         >
           <div className="mobile-nav-drawer-content app-container">
             <nav className="mobile-nav-links" aria-label="Mobile Menu">
+              <Link to="/components/getting-started" className="mobile-nav-link">
+                <div className="mobile-nav-icon-box">
+                  <AISparkle size={18} color="var(--cinder-primary)" aria-hidden="true" />
+                </div>
+                <div className="mobile-nav-link-text">
+                  <span className="mobile-nav-link-title">Getting Started</span>
+                  <span className="mobile-nav-link-sub">Installation &amp; custom theming setup</span>
+                </div>
+                <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
+              </Link>
+
               <Link to="/components/overview" className="mobile-nav-link">
                 <div className="mobile-nav-icon-box">
                   <CDBoxIcon size={18} color="var(--cinder-primary)" aria-hidden="true" />
                 </div>
                 <div className="mobile-nav-link-text">
-                  <span className="mobile-nav-link-title">Components</span>
-                  <span className="mobile-nav-link-sub">Explore the component library</span>
-                </div>
-                <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
-              </Link>
-
-              <Link to="/#why-cinder" className="mobile-nav-link">
-                <div className="mobile-nav-icon-box">
-                  <AISparkle size={18} color="var(--cinder-primary)" aria-hidden="true" />
-                </div>
-                <div className="mobile-nav-link-text">
-                  <span className="mobile-nav-link-title">Features</span>
-                  <span className="mobile-nav-link-sub">Composability, types &amp; accessibility</span>
-                </div>
-                <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
-              </Link>
-
-              <Link to="/#playground" className="mobile-nav-link">
-                <div className="mobile-nav-icon-box">
-                  <SlidersHorizontal size={18} color="var(--cinder-primary)" aria-hidden="true" />
-                </div>
-                <div className="mobile-nav-link-text">
-                  <span className="mobile-nav-link-title">Playground</span>
-                  <span className="mobile-nav-link-sub">Live property controls &amp; JSX generator</span>
-                </div>
-                <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
-              </Link>
-
-              <Link to="/components/getting-started" className="mobile-nav-link">
-                <div className="mobile-nav-icon-box">
-                  <CDLayersIcon size={18} color="var(--cinder-primary)" aria-hidden="true" />
-                </div>
-                <div className="mobile-nav-link-text">
-                  <span className="mobile-nav-link-title">Documentation</span>
-                  <span className="mobile-nav-link-sub">Install, theming &amp; component APIs</span>
+                  <span className="mobile-nav-link-title">50+ Components</span>
+                  <span className="mobile-nav-link-sub">Full interactive primitive library</span>
                 </div>
                 <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
               </Link>
@@ -204,9 +176,18 @@ export function Navbar(): ReactElement {
                 </div>
                 <div className="mobile-nav-link-text">
                   <span className="mobile-nav-link-title">IconForge Studio</span>
-                  <span className="mobile-nav-link-sub">
-                    {ICONFORGE_ICON_COUNT} icons ({ICONFORGE_ICON_COUNT * ICONFORGE_STYLE_COUNT} SVGs)
-                  </span>
+                  <span className="mobile-nav-link-sub">{ICONFORGE_ICON_COUNT} icons ({ICONFORGE_ICON_COUNT * ICONFORGE_STYLE_COUNT} SVGs) in {ICONFORGE_STYLE_COUNT} styles</span>
+                </div>
+                <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
+              </Link>
+
+              <Link to="/tokens" className="mobile-nav-link">
+                <div className="mobile-nav-icon-box">
+                  <CDLayersIcon size={18} color="var(--cinder-primary)" aria-hidden="true" />
+                </div>
+                <div className="mobile-nav-link-text">
+                  <span className="mobile-nav-link-title">Design Tokens</span>
+                  <span className="mobile-nav-link-sub">Cinder Slate color and spacing system</span>
                 </div>
                 <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
               </Link>
@@ -216,15 +197,29 @@ export function Navbar(): ReactElement {
                   <Tag size={18} color="var(--cinder-primary)" aria-hidden="true" />
                 </div>
                 <div className="mobile-nav-link-text">
-                  <span className="mobile-nav-link-title">Changelog</span>
-                  <span className="mobile-nav-link-sub">v{CINDER_VERSION} releases &amp; history</span>
+                  <span className="mobile-nav-link-title">Release Notes</span>
+                  <span className="mobile-nav-link-sub">Version history starting at v0.2.0</span>
                 </div>
                 <ArrowRight size={14} className="mobile-nav-arrow" aria-hidden="true" />
               </Link>
             </nav>
 
+            {/* Quick Category Badges on Mobile */}
+            <div className="mobile-nav-quick-row">
+              <span className="mobile-nav-quick-title">Quick Primitives:</span>
+              <div className="mobile-nav-quick-chips">
+                <Link to="/components/button" className="mobile-quick-chip">Button</Link>
+                <Link to="/components/input" className="mobile-quick-chip">Input</Link>
+                <Link to="/components/badge" className="mobile-quick-chip">Badge</Link>
+                <Link to="/components/card" className="mobile-quick-chip">Card</Link>
+                <Link to="/components/modal" className="mobile-quick-chip">Modal</Link>
+                <Link to="/components/table" className="mobile-quick-chip">Table</Link>
+              </div>
+            </div>
+
+            {/* Mobile Footer Row */}
             <div className="mobile-nav-footer">
-              <span className="mobile-nav-version">@tec-triad/cinder-ui v{CINDER_VERSION}</span>
+              <span className="mobile-nav-version">Cinder UI &bull; @tec-triad/cinder-ui</span>
               <Button
                 variant="outline"
                 size="sm"

@@ -11,9 +11,9 @@ export interface ComponentCategory {
 
 export interface ComponentMeta {
   readonly name: string;
-  readonly href?: string;
+  readonly href: string;
   readonly description: string;
-  readonly status: "stable" | "new" | "updated" | "upcoming";
+  readonly status: "stable" | "new" | "updated";
 }
 
 export interface IconStyleMeta {

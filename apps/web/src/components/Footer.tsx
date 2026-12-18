@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { Link } from "react-router-dom";
-import { Badge, CINDER_VERSION } from "@tec-triad/cinder-ui";
+import { Badge } from "@tec-triad/cinder-ui";
 import { CinderLogo } from "./CinderLogo";
 import { ExternalLink } from "@tec-triad/iconforge-react";
 
@@ -8,6 +8,7 @@ export function Footer(): ReactElement {
   return (
     <footer className="site-footer" aria-label="Site Footer">
       <div className="app-container footer-container">
+        {/* Top 4-Column Grid */}
         <div className="footer-columns-grid">
           {/* Brand Pillar */}
           <div className="footer-brand-col">
@@ -18,12 +19,12 @@ export function Footer(): ReactElement {
               <span className="footer-brand-title">CINDER UI</span>
             </div>
             <p className="footer-brand-desc">
-              Developer-focused React component ecosystem engineered by TecTriad for accessible,
-              composable interfaces in Cinder Slate.
+              High-performance React component library and vector icon ecosystem engineered for
+              velocity, strict accessibility, and token-driven design in Cinder Slate.
             </p>
             <div className="footer-brand-badges">
               <Badge variant="success" size="sm" dot>
-                v{CINDER_VERSION} Live
+                v0.2.1 Live
               </Badge>
               <Badge variant="primary" size="sm">
                 MIT Licensed
@@ -31,22 +32,27 @@ export function Footer(): ReactElement {
             </div>
           </div>
 
-          {/* Resources */}
+          {/* Links Column 1: Component Library */}
           <div className="footer-col">
-            <h4 className="footer-col-title">Resources</h4>
+            <h4 className="footer-col-title">Components</h4>
             <ul className="footer-links-list">
-              <li><Link to="/components/getting-started" className="footer-link">Documentation</Link></li>
-              <li><Link to="/components/overview" className="footer-link">Components</Link></li>
-              <li><Link to="/#playground" className="footer-link">Playground</Link></li>
-              <li><Link to="/release-notes" className="footer-link">Changelog</Link></li>
-              <li><Link to="/tokens" className="footer-link">Design Tokens</Link></li>
+              <li><Link to="/components/overview" className="footer-link">All 50+ Components</Link></li>
+              <li><Link to="/components/button" className="footer-link">Button &amp; Actions</Link></li>
+              <li><Link to="/components/input" className="footer-link">Input &amp; Forms</Link></li>
+              <li><Link to="/components/card" className="footer-link">Cards &amp; Panels</Link></li>
+              <li><Link to="/components/modal" className="footer-link">Modals &amp; Drawers</Link></li>
+              <li><Link to="/components/table" className="footer-link">Data Grid &amp; Table</Link></li>
             </ul>
           </div>
 
-          {/* Packages */}
+          {/* Links Column 2: Ecosystem */}
           <div className="footer-col">
-            <h4 className="footer-col-title">Packages</h4>
+            <h4 className="footer-col-title">Ecosystem</h4>
             <ul className="footer-links-list">
+              <li><Link to="/components/getting-started" className="footer-link">Getting Started Guide</Link></li>
+              <li><Link to="/icons" className="footer-link">IconForge Studio</Link></li>
+              <li><Link to="/tokens" className="footer-link">Design Tokens</Link></li>
+              <li><Link to="/release-notes" className="footer-link">Release Notes (v0.2.1)</Link></li>
               <li>
                 <a
                   href="https://www.npmjs.com/package/@tec-triad/cinder-ui"
@@ -54,7 +60,7 @@ export function Footer(): ReactElement {
                   rel="noopener noreferrer"
                   className="footer-link footer-external-link"
                 >
-                  <span>@tec-triad/cinder-ui</span>
+                  <span>npm: @tec-triad/cinder-ui</span>
                   <ExternalLink size={12} aria-hidden="true" />
                 </a>
               </li>
@@ -65,19 +71,16 @@ export function Footer(): ReactElement {
                   rel="noopener noreferrer"
                   className="footer-link footer-external-link"
                 >
-                  <span>@tec-triad/iconforge-react</span>
+                  <span>npm: @tec-triad/iconforge-react</span>
                   <ExternalLink size={12} aria-hidden="true" />
                 </a>
-              </li>
-              <li>
-                <Link to="/icons" className="footer-link">IconForge Studio</Link>
               </li>
             </ul>
           </div>
 
-          {/* Community & Legal */}
+          {/* Links Column 3: Community & Governance */}
           <div className="footer-col">
-            <h4 className="footer-col-title">Community &amp; Legal</h4>
+            <h4 className="footer-col-title">Governance</h4>
             <ul className="footer-links-list">
               <li>
                 <a
@@ -86,29 +89,7 @@ export function Footer(): ReactElement {
                   rel="noopener noreferrer"
                   className="footer-link footer-external-link"
                 >
-                  <span>GitHub</span>
-                  <ExternalLink size={12} aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/Tectriad/cinder/issues"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-link footer-external-link"
-                >
-                  <span>Issues</span>
-                  <ExternalLink size={12} aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/Tectriad/cinder/discussions"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-link footer-external-link"
-                >
-                  <span>Discussions</span>
+                  <span>GitHub Repository</span>
                   <ExternalLink size={12} aria-hidden="true" />
                 </a>
               </li>
@@ -119,7 +100,18 @@ export function Footer(): ReactElement {
                   rel="noopener noreferrer"
                   className="footer-link footer-external-link"
                 >
-                  <span>Contributing</span>
+                  <span>Contributing Guidelines</span>
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Tectriad/cinder/blob/main/SECURITY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link footer-external-link"
+                >
+                  <span>Security Policy</span>
                   <ExternalLink size={12} aria-hidden="true" />
                 </a>
               </li>
@@ -130,7 +122,7 @@ export function Footer(): ReactElement {
                   rel="noopener noreferrer"
                   className="footer-link footer-external-link"
                 >
-                  <span>License (MIT)</span>
+                  <span>MIT License</span>
                   <ExternalLink size={12} aria-hidden="true" />
                 </a>
               </li>
@@ -139,10 +131,16 @@ export function Footer(): ReactElement {
           </div>
         </div>
 
+        {/* Bottom Bar */}
         <div className="footer-bottom-bar">
           <span className="footer-copy">
-            &copy; {new Date().getFullYear()} TecTriad. Built with precision in Cinder Slate.
+            &copy; {new Date().getFullYear()} TecTriad. Designed with precision in Cinder Slate.
           </span>
+          <div className="footer-bottom-meta">
+            <span className="footer-build-tag">Dual ESM / CJS</span>
+            <span className="footer-build-tag">Zero Emojis</span>
+            <span className="footer-build-tag">Strict TypeScript</span>
+          </div>
         </div>
       </div>
     </footer>

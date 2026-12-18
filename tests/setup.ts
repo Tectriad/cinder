@@ -17,18 +17,6 @@ vi.mock("lottie-web/build/player/lottie_light", () => ({
     })),
   },
 }));
-vi.mock("lottie-web/build/player/lottie_light.js", () => ({
-  default: {
-    loadAnimation: vi.fn(() => ({
-      addEventListener: vi.fn((event: string, cb: () => void) => {
-        if (event === "DOMLoaded") {
-          cb();
-        }
-      }),
-      destroy: vi.fn(),
-    })),
-  },
-}));
 
 // Provide in-memory Storage polyfill for Node + jsdom compatibility
 function createMemoryStorage(): Storage {

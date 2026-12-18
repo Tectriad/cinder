@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://cinderui.tectriad.in/sitemap.xml

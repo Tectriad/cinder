@@ -159,8 +159,6 @@
   gap: 10px;
   color: var(--cinder-text);
   font-size: 13px;
-  min-width: 0;
-  flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
