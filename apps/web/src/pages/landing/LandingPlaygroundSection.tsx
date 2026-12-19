@@ -226,7 +226,7 @@ export function LandingPlaygroundSection(): ReactElement {
                     size={size}
                     dot
                   >
-                    {labelText || "v0.2.1 Ready"}
+                    {labelText || "v1.0.0 Ready"}
                   </Badge>
                 )}
                 {selectedId === "input" && (

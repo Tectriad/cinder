@@ -24,12 +24,47 @@ export interface ReleaseNoteEntry {
  */
 export const RELEASE_NOTES: readonly ReleaseNoteEntry[] = [
   {
+    version: "1.0.0",
+    date: "2026-12-19",
+    title: "1.0.0 Release: Security Fixes & Full Dependency Modernization",
+    summary:
+      "Resolves all 8 npm audit vulnerabilities (including 2 critical tinypool advisories), removes deprecated transitive dependencies, shrinks the install tree from 272 to 176 packages, and upgrades React, Vite 8, TypeScript 6, tsup 9, Vitest 5, and jsdom 30.",
+    isLatest: true,
+    highlights: [
+      "Zero npm audit vulnerabilities (fixed esbuild, tinypool, vitest, @vitest/mocker, glob, test-exclude, and minimatch)",
+      "Removed deprecated whatwg-encoding@3.1.1 and glob@10.5.0 transitive packages",
+      "Upgraded Vite 8, @vitejs/plugin-react 6, tsup 9, TypeScript 6, Vitest 5, jsdom 30, React 19.3, Chart.js 4.6.3, and React Router 7.18.8",
+      "Deduplicated Vite/esbuild to a single install and updated CI and engines.node to Node 22+",
+    ],
+    changes: [
+      {
+        kind: "fix",
+        title: "Security Advisories & Deprecations Cleared",
+        summary:
+          "Patched esbuild (GHSA-g7r4-m6w7-qqqr) and removed vulnerable tinypool, @vitest/mocker, glob, test-exclude, and minimatch versions by upgrading Vitest and @vitest/coverage-v8 to 5.1.2. Replaced whatwg-encoding with @exodus/bytes via jsdom 30.0.1.",
+        packages: ["@tec-triad/cinder-ui", "@cinder-ui/web"],
+      },
+      {
+        kind: "improvement",
+        title: "Major Toolchain & Runtime Upgrades",
+        summary:
+          "Upgraded to React 19.3.1, Vite 8.4.4, @vitejs/plugin-react 6.3.1, tsup 9.0.0, TypeScript 6.0.3, Vitest 5.1.2, @testing-library/jest-dom 8.0.0, Chart.js 4.6.3, and React Router 7.18.8, cutting audited packages from 272 to 176.",
+        packages: ["@tec-triad/cinder-ui", "@tec-triad/iconforge-core", "@tec-triad/iconforge-react", "@cinder-ui/web"],
+      },
+      {
+        kind: "breaking",
+        title: "Minimum Node.js Version Raised",
+        summary:
+          "Updated engines.node to ^22.22.2 || ^24.15.0 || >=26.0.0 and migrated GitHub Actions deploy workflow to Node 22.",
+      },
+    ],
+  },
+  {
     version: "0.2.1",
     date: "2026-12-15",
     title: "Security Hardening, Performance Optimization & Legal Compliance",
     summary:
       "Hardens HTML/URL sanitization, SVG escaping, and CI/CD security checks; reduces the showcase initial bundle by over 80% via lazy loading and tree-shaking; and adds complete MIT package licensing and legal disclosures.",
-    isLatest: true,
     highlights: [
       "HTML, paste, and protocol sanitization across CDEditor, CDLink, CDNavbar, and CDBreadcrumb",
       "XML attribute escaping in iconforge-core svgGenerator and single-pass escaping in CDCodeEditor",

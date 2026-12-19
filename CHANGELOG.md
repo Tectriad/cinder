@@ -6,6 +6,41 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.0.0] - 2026-12-19
+
+### Security
+- Resolved all 8 `npm audit` vulnerabilities (1 low, 5 moderate, 2 critical) across dev and build tooling, bringing `npm audit` to `0 vulnerabilities`:
+  - `esbuild` (`0.27.7` -> `0.28.2`): patched Windows dev-server arbitrary file read (`GHSA-g7r4-m6w7-qqqr`).
+  - `tinypool` (removed via `vitest@5.1.2`): resolved 2 critical prototype pollution to RCE advisories (`GHSA-5gmw-xhrv-c9v3`, `GHSA-85c8-ppgw-ccpr`).
+  - `@vitest/mocker` / `vitest` (`3.2.7` -> `5.1.2`): resolved path traversal / arbitrary file read (`GHSA-82fw-gwwq-j7x9`) and unauthenticated mock registration code injection (`GHSA-qxg6-89mg-rqv8`).
+  - `glob` / `test-exclude` / `minimatch` (removed via `@vitest/coverage-v8@5.1.2`): resolved AbortSignal cancellation bypass (`GHSA-3g3m-2fjr-6pw4`), absolute `ignore` bypass (`GHSA-c6wh-w8c3-cv3g`), globparts DoS amplification (`GHSA-g3hv-75wg-m249`), and `minimatch.escape()` mismatch (`GHSA-c859-jr93-m5j4`).
+- Eliminated both deprecated transitive packages:
+  - `whatwg-encoding@3.1.1` replaced by `@exodus/bytes` via `jsdom@30.0.1`.
+  - `glob@10.5.0` removed via `@vitest/coverage-v8@5.1.2`.
+- Reduced audited dependency tree from 272 packages to 176 packages and deduplicated `vite` / `esbuild` to a single `esbuild@0.28.2` install (reducing `install-scripts` warnings from 3 to 2).
+
+### Changed
+- Bumped monorepo and all workspace packages to `1.0.0` (`@tec-triad/cinder-ui`, `@tec-triad/iconforge-core`, `@tec-triad/iconforge-react`, `@tec-triad/iconforge-svg`, and `@cinder-ui/web`), updated internal workspace dependency ranges to `^1.0.0`, and updated `CINDER_VERSION` and documentation version badges.
+- Upgraded runtime and UI dependencies:
+  - `react` / `react-dom`: `^19.0.0` -> `^19.3.1` (`@types/react`: `^19.3.4`, `@types/react-dom`: `^19.3.0`).
+  - `chart.js`: `^4.6.1` -> `^4.6.3`.
+  - `react-router-dom`: `^7.18.6` -> `^7.18.8`.
+- Upgraded build, typecheck, and test tooling:
+  - `vite`: `^6.1.0` -> `^8.4.4` (hoisted to root).
+  - `@vitejs/plugin-react`: `^4.3.4` -> `^6.3.1` (hoisted to root).
+  - `tsup`: `^8.3.6` -> `^9.0.0`.
+  - `typescript`: `^5.7.3` -> `^6.0.3` (held from `7.x` to preserve the compiler API required by `tsup@9` / `rollup-plugin-dts`).
+  - `vitest` / `@vitest/coverage-v8`: `^3.2.7` -> `^5.1.2`.
+  - `@testing-library/jest-dom`: `^6.9.1` -> `^8.0.0`.
+  - `@testing-library/user-event`: `^14.6.14` -> `^14.6.15`.
+  - `jsdom`: `^26.1.0` -> `~30.0.1` (pinned for `vitest@5.1.2` Blob compatibility with `URL.createObjectURL`).
+  - `@types/node`: `^26.6.11` -> `^26.6.12`.
+- Updated `engines.node` to `^22.22.2 || ^24.15.0 || >=26.0.0` and bumped `.github/workflows/deploy.yml` from Node `20` to Node `22`.
+- Updated `apps/web/vite.config.ts` `manualChunks` to a typed function for Vite 8 / Rolldown compatibility.
+- Added `"types": ["node"]` to `packages/cinder/tsconfig.json` and `--rootDir ..` to package `typecheck` scripts in `@tec-triad/cinder-ui` and `@tec-triad/iconforge-react` for TypeScript 6 compatibility.
+
+---
+
 ## [0.2.1] - 2026-12-15
 
 ### Security

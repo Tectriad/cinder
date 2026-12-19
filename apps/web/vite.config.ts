@@ -23,10 +23,22 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          "vendor-react": ["react", "react-dom", "react-router-dom"],
-          "vendor-charts": ["chart.js"],
-          "vendor-lottie": ["lottie-web/build/player/lottie_light"],
+        manualChunks(id: string): string | undefined {
+          if (id.includes("node_modules/lottie-web/")) {
+            return "vendor-lottie";
+          }
+          if (id.includes("node_modules/chart.js/")) {
+            return "vendor-charts";
+          }
+          if (
+            id.includes("node_modules/react/") ||
+            id.includes("node_modules/react-dom/") ||
+            id.includes("node_modules/react-router-dom/") ||
+            id.includes("node_modules/react-router/")
+          ) {
+            return "vendor-react";
+          }
+          return undefined;
         },
       },
     },

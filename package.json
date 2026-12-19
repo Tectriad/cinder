@@ -1,6 +1,6 @@
 {
   "name": "cinder-monorepo",
-  "version": "0.2.1",
+  "version": "1.0.0",
   "private": true,
   "license": "MIT",
   "author": "TecTriad",
@@ -34,15 +34,17 @@
     "clean": "rm -rf node_modules packages/*/dist packages/*/node_modules apps/*/dist apps/*/node_modules"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.14",
-    "@vitest/coverage-v8": "^3.2.7",
-    "jsdom": "^26.1.0",
-    "typescript": "^5.7.3",
-    "vitest": "^3.2.7"
+    "@testing-library/user-event": "^14.6.15",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "~30.0.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   }
 }

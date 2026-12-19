@@ -1,6 +1,6 @@
 {
   "name": "@tec-triad/iconforge-core",
-  "version": "0.2.1",
+  "version": "1.0.0",
   "description": "Core icon definitions, metadata, SVG generation, and search engine for the IconForge ecosystem",
   "license": "MIT",
   "author": "TecTriad",
@@ -41,7 +41,7 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "tsup": "^8.3.6",
-    "typescript": "^5.7.3"
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3"
   }
 }
