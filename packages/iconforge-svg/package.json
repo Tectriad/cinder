@@ -1,6 +1,6 @@
 {
   "name": "@tec-triad/iconforge-svg",
-  "version": "0.2.1",
+  "version": "1.0.0",
   "description": "Framework-agnostic raw SVG vector icon assets for IconForge in 6 visual styles",
   "license": "MIT",
   "author": "TecTriad",

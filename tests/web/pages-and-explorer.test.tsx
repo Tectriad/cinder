@@ -29,7 +29,7 @@ describe("Web Docs Layout, Core Pages & IconForge Explorer", () => {
     );
 
     expect(screen.getByRole("heading", { name: "Getting Started" })).toBeInTheDocument();
-    expect(screen.getAllByText("v0.2.1").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("v1.0.0").length).toBeGreaterThan(0);
 
     const sidebarFilter = screen.getByPlaceholderText("Filter components...");
     fireEvent.change(sidebarFilter, { target: { value: "CDTimeline" } });
@@ -56,6 +56,8 @@ describe("Web Docs Layout, Core Pages & IconForge Explorer", () => {
     expect(screen.getByText("CDTextArea Circular Clear Button Geometry")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Breaking" }));
+    expect(screen.getByText("Minimum Node.js Version Raised")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "v0.2.1" }));
     expect(screen.getByText("No matching release entries")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Reset Filters" }));
   });

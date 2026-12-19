@@ -20,10 +20,10 @@ Documentation Portal: [https://cinderui.tectriad.in/](https://cinderui.tectriad.
 
 | Package | Version | Description |
 | :--- | :--- | :--- |
-| [`@tec-triad/cinder-ui`](packages/cinder) | `0.2.1` | Accessible React UI component library with Cinder Slate tokens |
-| [`@tec-triad/iconforge-core`](packages/iconforge-core) | `0.2.1` | Vector icon registry, geometry generators, and search engine |
-| [`@tec-triad/iconforge-react`](packages/iconforge-react) | `0.2.1` | Tree-shakable React icon components across 6 visual styles |
-| [`@tec-triad/iconforge-svg`](packages/iconforge-svg) | `0.2.1` | Framework-agnostic raw SVG vector icon assets |
+| [`@tec-triad/cinder-ui`](packages/cinder) | `1.0.0` | Accessible React UI component library with Cinder Slate tokens |
+| [`@tec-triad/iconforge-core`](packages/iconforge-core) | `1.0.0` | Vector icon registry, geometry generators, and search engine |
+| [`@tec-triad/iconforge-react`](packages/iconforge-react) | `1.0.0` | Tree-shakable React icon components across 6 visual styles |
+| [`@tec-triad/iconforge-svg`](packages/iconforge-svg) | `1.0.0` | Framework-agnostic raw SVG vector icon assets |
 | [`@cinder-ui/web`](apps/web) | Private | Interactive documentation portal and Icon Explorer studio |
 
 ---
@@ -178,8 +178,8 @@ npm run publish:packages
 
 ### 4. Tag and Push the Release
 ```bash
-git tag -a v0.2.1 -m "Release v0.2.1"
-git push origin v0.2.1
+git tag -a v1.0.0 -m "Release v1.0.0"
+git push origin v1.0.0
 ```
 
 ---

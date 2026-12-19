@@ -90,7 +90,7 @@ export function LandingShowcaseSection(): ReactElement {
 
   const buttonsSnippet = `<Button variant="primary" onClick={run}>Deploy</Button>
 <Button variant="outline" isLoading={loading}>Syncing</Button>
-<Badge variant="success" dot pulse>v0.2.1 Live</Badge>`;
+<Badge variant="success" dot pulse>v1.0.0 Live</Badge>`;
 
   const formSnippet = `<CDInput value={val} onChange={setVal} prefix={<Search size={14} />} />
 <CDSelect value={region} onChange={setRegion} options={regions} showSearch />

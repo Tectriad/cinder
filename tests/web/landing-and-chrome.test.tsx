@@ -19,9 +19,9 @@ function renderWithProviders(ui: React.ReactElement) {
 }
 
 describe("Web Chrome, Shared Docs Components & Landing Page", () => {
-  it("renders Navbar with v0.2.1 badge, theme switch, and mobile drawer toggle", () => {
+  it("renders Navbar with v1.0.0 badge, theme switch, and mobile drawer toggle", () => {
     renderWithProviders(<Navbar />);
-    expect(screen.getByText("v0.2.1")).toBeInTheDocument();
+    expect(screen.getByText("v1.0.0")).toBeInTheDocument();
 
     fireEvent.click(screen.getByLabelText("Switch to light mode"));
     expect(screen.getByLabelText("Switch to dark mode")).toBeInTheDocument();
@@ -57,7 +57,7 @@ describe("Web Chrome, Shared Docs Components & Landing Page", () => {
       </div>,
     );
 
-    expect(screen.getByText("v0.2.1 Live")).toBeInTheDocument();
+    expect(screen.getByText("v1.0.0 Live")).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText("Toggle code"));
     expect(screen.getByText("<CDButton>Ok</CDButton>")).toBeInTheDocument();
 
@@ -73,7 +73,7 @@ describe("Web Chrome, Shared Docs Components & Landing Page", () => {
   it("renders HomePage and exercises interactive Landing sections", async () => {
     renderWithProviders(<HomePage />);
 
-    expect(screen.getAllByText("v0.2.1").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("v1.0.0").length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText(/Build better interfaces\./i)).toBeInTheDocument();
 
     // Switch package manager snippet tab in LandingHero

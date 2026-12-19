@@ -5,7 +5,7 @@
  * Features: Accessible, Polymorphic, Token-Driven Primitives
  */
 
-export const CINDER_VERSION = "0.2.1";
+export const CINDER_VERSION = "1.0.0";
 
 export * from "./types";
 export * from "./tokens";

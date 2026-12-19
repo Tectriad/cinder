@@ -35,8 +35,8 @@ function ThemeProbe() {
 }
 
 describe("Core Package Version, Utils & Theme", () => {
-  it("exports CINDER_VERSION 0.2.1 and cn utility", () => {
-    expect(CINDER_VERSION).toBe("0.2.1");
+  it("exports CINDER_VERSION 1.0.0 and cn utility", () => {
+    expect(CINDER_VERSION).toBe("1.0.0");
     expect(cn("a", false, undefined, "b", { c: true, d: false })).toBe("a b c");
   });
 

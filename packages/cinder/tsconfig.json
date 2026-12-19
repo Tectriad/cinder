@@ -5,6 +5,7 @@
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
+    "types": ["node"],
     "paths": {
       "@tec-triad/iconforge-core": ["../iconforge-core/src/index.ts"],
       "@tec-triad/iconforge-react": ["../iconforge-react/src/index.ts"]

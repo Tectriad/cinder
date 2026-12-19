@@ -18,7 +18,7 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
     items: [
       { name: "Getting Started", subtitle: "Install & Setup", path: "/components/getting-started", badge: "Start" },
       { name: "Component Overview", subtitle: "Catalog & Matrix", path: "/components/overview" },
-      { name: "Release Notes", subtitle: "Changelog & versions", path: "/release-notes", badge: "v0.2.1" },
+      { name: "Release Notes", subtitle: "Changelog & versions", path: "/release-notes", badge: "v1.0.0" },
       { name: "Design Tokens", subtitle: "Cinder Slate Tokens", path: "/tokens" },
     ],
   },

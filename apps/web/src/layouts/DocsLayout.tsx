@@ -136,7 +136,7 @@ export function DocsLayout(): ReactElement {
               type="button"
             >
               <span className="cinder-lib-tag">{activeLibrary}</span>
-              <span className="cinder-lib-version">v0.2.1</span>
+              <span className="cinder-lib-version">v1.0.0</span>
               <CDIcons.ChevronDown size={14} color="var(--cinder-muted)" />
             </button>
 
@@ -256,7 +256,7 @@ export function DocsLayout(): ReactElement {
             </Link>
             <Link to="/release-notes" className="cinder-docs-mobile-nav-link">
               <Tag size={16} aria-hidden="true" />
-              <span>Release Notes (v0.2.1)</span>
+              <span>Release Notes (v1.0.0)</span>
               <ArrowRight size={14} className="cinder-docs-mobile-nav-arrow" aria-hidden="true" />
             </Link>
           </nav>
