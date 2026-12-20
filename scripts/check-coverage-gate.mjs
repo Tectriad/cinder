@@ -52,19 +52,26 @@ function main() {
     process.exit(1);
   }
 
+  const currentEngine = String(workspaceBaseline.engine ?? "vitest-v8-3");
   const previousGit = readGitPreviousBaseline();
+  const previousEngine = previousGit ? String(previousGit.scores.engine ?? "vitest-v8-3") : null;
+  const enginesMatch = Boolean(previousGit && previousEngine === currentEngine);
   const effectiveBaseline = {};
   for (const metric of METRICS) {
     const localVal = Number(workspaceBaseline[metric] ?? 0);
-    const gitVal = previousGit ? Number(previousGit.scores[metric] ?? 0) : 0;
+    const gitVal = enginesMatch ? Number(previousGit.scores[metric] ?? 0) : 0;
     effectiveBaseline[metric] = Math.max(localVal, gitVal);
   }
 
   console.log("\n=== Cinder Coverage Gate ===");
-  if (previousGit) {
-    console.log(`Comparing against max(.github/coverage-baseline.json, ${previousGit.ref})`);
+  if (enginesMatch) {
+    console.log(`Comparing against max(.github/coverage-baseline.json, ${previousGit.ref}) [engine: ${currentEngine}]`);
+  } else if (previousGit) {
+    console.log(
+      `Coverage engine changed (${previousEngine} -> ${currentEngine}); using .github/coverage-baseline.json`,
+    );
   } else {
-    console.log("Comparing against .github/coverage-baseline.json");
+    console.log(`Comparing against .github/coverage-baseline.json [engine: ${currentEngine}]`);
   }
   console.log("Metric       | Current | Required | Delta   | Status");
   console.log("-------------|---------|----------|---------|-------");
